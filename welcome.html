@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>心屿 Xinyu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <style>
+    :root {
+      --sunset-purple: #A855F7;
+      --sunset-pink: #F472B6;
+      --sunset-orange: #FB923C;
+      --text-white: #FAF9F6;
+      --text-ghost: rgba(255, 255, 255, 0.7);
+      --text-faint: rgba(255, 255, 255, 0.6);
+      --text-whisper: rgba(255, 255, 255, 0.5);
+      --text-arrow: rgba(255, 255, 255, 0.4);
+      --border-subtle: rgba(255, 255, 255, 0.3);
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      background: linear-gradient(
+        135deg,
+        var(--sunset-purple) 0%,
+        var(--sunset-pink) 50%,
+        var(--sunset-orange) 100%
+      );
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      color: var(--text-white);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      cursor: pointer;
+      transition: opacity 1s ease-out;
+      position: relative;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.12);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .welcome-wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 15vh 5vw 30vh;
+      text-align: center;
+    }
+
+    .brand-badge {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: clamp(0.7rem, 1.2vw, 0.9rem);
+      letter-spacing: 0.15em;
+      color: var(--text-ghost);
+      margin-bottom: clamp(6rem, 12vh, 10rem);
+      animation: fadeIn 1.5s ease-out 0.1s both;
+      text-transform: none;
+    }
+
+    .title-decoration {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: clamp(1.5rem, 3vh, 2.5rem);
+      animation: fadeIn 1.5s ease-out 0.3s both;
+      width: 60%;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .title-decoration .wave-line {
+      height: 0.5px;
+      background: rgba(255, 255, 255, 0.35);
+      width: calc(100% - 12px);
+    }
+
+    .title-decoration .wave-dot {
+      width: 5px;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-left: 4px;
+    }
+
+    .main-title {
+      font-family: 'Playfair Display', 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-size: clamp(2.5rem, 5vw, 6rem);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-white);
+      line-height: 1.15;
+      margin-bottom: clamp(2rem, 4vh, 3.5rem);
+      animation: fadeInUp 1.5s ease-out 0.5s both;
+    }
+
+    .invitation-text {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: clamp(0.9rem, 1.8vw, 1.4rem);
+      line-height: 1.5;
+      letter-spacing: 0.03em;
+      color: var(--text-faint);
+      margin-bottom: clamp(3rem, 6vh, 5rem);
+      max-width: 560px;
+      animation: fadeInUp 1.5s ease-out 0.7s both;
+    }
+
+    .enter-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: clamp(280px, 35vw, 480px);
+      animation: fadeInUp 1.5s ease-out 0.9s both;
+    }
+
+    .enter-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-white);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 0.95rem;
+      height: 40px;
+      padding: 0 4px;
+      text-align: left;
+      outline: none;
+      transition: border-color 0.3s ease;
+      letter-spacing: 0.02em;
+    }
+
+    .enter-input::placeholder {
+      color: var(--text-whisper);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+    }
+
+    .enter-input:focus {
+      border-bottom-color: #FFFFFF;
+    }
+
+    .enter-arrow {
+      font-size: 1rem;
+      color: var(--text-arrow);
+      margin-left: 8px;
+      cursor: pointer;
+      transition: color 0.3s ease, transform 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .enter-arrow:hover {
+      color: rgba(255, 255, 255, 0.7);
+      transform: translateX(4px);
+    }
+
+    .vol-badge {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-whisper);
+      z-index: 2;
+      animation: fadeIn 2s ease-out 1.2s both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(36px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .welcome-wrapper {
+        padding: 12vh 6vw 28vh;
+      }
+
+      .main-title {
+        font-size: clamp(2rem, 7vw, 3.5rem);
+        letter-spacing: 0.2em;
+      }
+
+      .invitation-text {
+        font-size: clamp(0.8rem, 3.5vw, 1rem);
+        max-width: 90vw;
+      }
+
+      .enter-section {
+        width: clamp(240px, 75vw, 360px);
+      }
+
+      .vol-badge {
+        bottom: 16px;
+        right: 16px;
+        font-size: 10px;
+      }
+
+      .title-decoration {
+        width: 70%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .brand-badge {
+        margin-bottom: 5rem;
+      }
+
+      .main-title {
+        font-size: clamp(1.7rem, 8vw, 2.4rem);
+        letter-spacing: 0.15em;
+      }
+
+      .enter-section {
+        width: clamp(220px, 80vw, 320px);
+      }
+
+      .enter-input {
+        font-size: 0.85rem;
+        height: 36px;
+      }
+
+      .title-decoration {
+        width: 75%;
+      }
+    }
+
+    @media (min-width: 1600px) {
+      .main-title {
+        font-size: 5.5rem;
+      }
+
+      .invitation-text {
+        font-size: 1.3rem;
+      }
+
+      .enter-section {
+        width: 420px;
+      }
+    }
+  </style>
+</head>
+<body id="welcome-body">
+  <div class="welcome-wrapper">
+    <div class="brand-badge">心屿 Xinyu</div>
+
+    <div class="title-decoration">
+      <span class="wave-line"></span>
+      <span class="wave-dot"></span>
+    </div>
+
+    <h1 class="main-title">What The Heart Forgot</h1>
+
+    <p class="invitation-text">
+      Yesterday, your heart forgot something.<br>
+      Tell us a feeling. We'll show you where it went.
+    </p>
+
+    <div class="enter-section">
+      <input
+        type="text"
+        class="enter-input"
+        placeholder="e.g., a sunday afternoon, a name you can't say"
+      >
+      <i class="fa-solid fa-chevron-right enter-arrow"></i>
+    </div>
+  </div>
+
+  <p class="vol-badge">VOL. I &mdash; EDITION OF MAY 2026</p>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var body = document.getElementById('welcome-body');
+      if (!body) return;
+
+      function enterIsland() {
+        body.style.opacity = '0';
+        setTimeout(function () {
+          window.location.href = 'index.html';
+        }, 1000);
+      }
+
+      body.addEventListener('click', function (e) {
+        if (!e.target.classList.contains('enter-input')) {
+          enterIsland();
+        }
+      });
+
+      var arrow = document.querySelector('.enter-arrow');
+      if (arrow) {
+        arrow.addEventListener('click', function (e) {
+          e.stopPropagation();
+          enterIsland();
+        });
+      }
+
+      var input = document.querySelector('.enter-input');
+      if (input) {
+        input.addEventListener('keypress', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            enterIsland();
+          }
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === ' ' && document.activeElement !== input) {
+          e.preventDefault();
+          enterIsland();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

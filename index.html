@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>心屿</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      border-radius: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(to bottom, #F9F6F2, #EDE8E2);
+      background-attachment: fixed;
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      color: #3C2E2A;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    @keyframes breathe {
+      0%, 100% { opacity: 0.12; }
+      50% { opacity: 0.4; }
+    }
+
+    @keyframes breatheWide {
+      0%, 100% { opacity: 0.08; }
+      50% { opacity: 0.3; }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(32px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .site-header {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 100px 24px 56px;
+      text-align: center;
+    }
+
+    .site-header__breath-line {
+      width: 1px;
+      height: 56px;
+      background: #3C2E2A;
+      margin: 0 auto 48px;
+      animation: breathe 5s ease-in-out infinite;
+    }
+
+    .site-header__title {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 400;
+      color: #3C2E2A;
+      line-height: 1.15;
+      letter-spacing: 0.05em;
+      margin-bottom: 24px;
+      animation: fadeInUp 1.2s ease-out;
+    }
+
+    .site-header__subtitle {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: #3C2E2A;
+      opacity: 0.45;
+      line-height: 1.8;
+      letter-spacing: 0.08em;
+      animation: fadeInUp 1.2s ease-out 0.25s both;
+    }
+
+    .site-header__divider {
+      width: 48px;
+      height: 1px;
+      background: #E2DCD6;
+      margin: 56px auto 0;
+    }
+
+    .articles-container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+    }
+
+    .article-card {
+      display: flex;
+      gap: 32px;
+      padding: 36px 0;
+      border-bottom: 1px solid #E2DCD6;
+      transition: opacity 0.6s ease-out;
+    }
+
+    .article-card:last-child {
+      border-bottom: none;
+    }
+
+    .article-card--daily {
+      background: none;
+      padding: 44px 0 36px;
+      position: relative;
+    }
+
+    .article-card__daily-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #3C2E2A;
+      opacity: 0.5;
+      border: 1px solid #E2DCD6;
+      padding: 5px 16px;
+      margin-bottom: 24px;
+    }
+
+    .article-card__cover {
+      flex-shrink: 0;
+      width: 180px;
+      height: 126px;
+      overflow: hidden;
+    }
+
+    .article-card__cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%);
+      transition: filter 0.8s ease-out;
+    }
+
+    .article-card:hover .article-card__cover img {
+      filter: grayscale(0);
+    }
+
+    .article-card--daily .article-card__cover {
+      width: 260px;
+      height: 180px;
+    }
+
+    .article-card__body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .article-card__title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: #3C2E2A;
+      line-height: 1.45;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: opacity 0.6s ease-out;
+    }
+
+    .article-card__title:hover {
+      opacity: 0.65;
+    }
+
+    .article-card--daily .article-card__title {
+      font-size: 1.55rem;
+      margin-bottom: 12px;
+    }
+
+    .article-card__summary {
+      font-size: 0.875rem;
+      font-weight: 300;
+      color: #3C2E2A;
+      opacity: 0.6;
+      line-height: 1.7;
+    }
+
+    .article-card__read-btn {
+      align-self: flex-start;
+      margin-top: 16px;
+      padding: 8px 20px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      color: #3C2E2A;
+      opacity: 0.5;
+      background: transparent;
+      border: 1px solid #E2DCD6;
+      transition: opacity 0.6s ease-out, border-color 0.6s ease-out;
+    }
+
+    .article-card__read-btn:hover {
+      opacity: 1;
+      border-color: #3C2E2A;
+    }
+
+    .article-card__full {
+      font-size: 0.875rem;
+      font-weight: 300;
+      color: #3C2E2A;
+      line-height: 1.9;
+      margin-top: 16px;
+    }
+
+    .articles-section-separator {
+      height: 1px;
+      background: #E2DCD6;
+      margin: 40px 0 24px;
+    }
+
+    .articles-section-label {
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #3C2E2A;
+      opacity: 0.4;
+      margin-bottom: 12px;
+    }
+
+    .notes-panel {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid #E2DCD6;
+    }
+
+    .notes-panel__textarea {
+      width: 100%;
+      min-height: 80px;
+      padding: 14px 0;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: #3C2E2A;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #E2DCD6;
+      outline: none;
+      resize: none;
+      overflow: hidden;
+      line-height: 1.8;
+      transition: border-bottom-color 0.6s ease-out;
+    }
+
+    .notes-panel__textarea::placeholder {
+      color: #B0A89E;
+      font-style: italic;
+      opacity: 0.7;
+      transition: color 0.6s ease-out;
+    }
+
+    .notes-panel__textarea:hover {
+      border-bottom-color: #B0A89E;
+      background: rgba(60, 46, 42, 0.02);
+    }
+
+    .notes-panel__textarea:hover::placeholder {
+      color: #8A7A72;
+    }
+
+    .notes-panel__textarea:focus {
+      border-bottom-color: #3C2E2A;
+    }
+
+    .notes-panel__actions {
+      display: flex;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .notes-panel__btn {
+      padding: 7px 20px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #3C2E2A;
+      opacity: 0.5;
+      transition: opacity 0.6s ease-out;
+    }
+
+    .notes-panel__btn:hover {
+      opacity: 1;
+    }
+
+    .notes-panel__btn--save {
+      background: #3C2E2A;
+      color: #F9F6F2;
+      opacity: 1;
+      transition: opacity 0.6s ease-out;
+    }
+
+    .notes-panel__btn--save:hover {
+      opacity: 0.8;
+    }
+
+
+
+    .notes-toast {
+      position: fixed;
+      top: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 10px 24px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      color: #F9F6F2;
+      background: #3C2E2A;
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s ease-out;
+    }
+
+    .notes-toast--visible {
+      opacity: 1;
+    }
+
+    .notes-toast--error {
+      background: #C06050;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(60, 46, 42, 0.6);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.8s ease-out, visibility 0.8s ease-out;
+      padding: 24px;
+    }
+
+    .modal-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-card {
+      position: relative;
+      width: 90%;
+      max-width: 600px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 3rem 2.5rem;
+      background: #F9F6F2;
+      border: 1px solid #E2DCD6;
+      opacity: 0;
+      transition: opacity 0.8s ease-out;
+    }
+
+    .modal-overlay.is-open .modal-card {
+      opacity: 1;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 300;
+      color: #3C2E2A;
+      opacity: 0.35;
+      background: none;
+      border: none;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0;
+      transition: opacity 0.6s ease-out;
+    }
+
+    .modal-close:hover {
+      opacity: 0.7;
+    }
+
+    .modal-cover {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      max-height: 45vh;
+      object-fit: contain;
+      filter: grayscale(100%);
+      margin-bottom: 32px;
+      transition: filter 0.6s ease-out;
+    }
+
+    .modal-cover:hover {
+      filter: grayscale(0);
+    }
+
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: #3C2E2A;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .modal-body {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: #3C2E2A;
+      line-height: 2.1;
+    }
+
+    .modal-body::first-letter {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 400;
+      line-height: 0.8;
+      float: left;
+      margin-right: 8px;
+      margin-top: 4px;
+    }
+
+    body.has-modal {
+      overflow: hidden;
+    }
+
+    .site-footer {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+      text-align: center;
+    }
+
+    .site-footer__breath {
+      width: 100%;
+      height: 1px;
+      background: #E2DCD6;
+      margin-bottom: 40px;
+      animation: breatheWide 6s ease-in-out infinite;
+    }
+
+    .site-footer__text {
+      font-size: 0.8rem;
+      font-weight: 300;
+      color: #3C2E2A;
+      opacity: 0.35;
+      letter-spacing: 0.08em;
+    }
+
+    .message-list {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+    }
+
+    .message-list__header {
+      margin-bottom: 32px;
+    }
+
+    .message-list__title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: #3C2E2A;
+      margin-bottom: 10px;
+    }
+
+    .message-list__subtitle {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: #3C2E2A;
+      opacity: 0.45;
+      line-height: 1.7;
+      font-style: italic;
+    }
+
+    .message-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid #E2DCD6;
+      transition: opacity 0.6s ease-out;
+    }
+
+    .message-item:last-child {
+      border-bottom: none;
+    }
+
+    .message-item__content {
+      flex: 1;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: #3C2E2A;
+      line-height: 1.7;
+      padding-right: 20px;
+      word-break: break-word;
+    }
+
+    .message-item__content-zh {
+      font-weight: 300;
+    }
+
+    .message-item__content-en {
+      font-weight: 300;
+      font-style: italic;
+      opacity: 0.6;
+    }
+
+    .message-item__delete {
+      flex-shrink: 0;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: #8A7A72;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.6s ease-out, visibility 0.6s ease-out, color 0.6s ease-out;
+    }
+
+    .message-item:hover .message-item__delete {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .message-item__delete:hover {
+      color: #3C2E2A;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .message-item--removing {
+      opacity: 0;
+    }
+
+    @media (max-width: 640px) {
+      .site-header {
+        padding: 64px 24px 40px;
+      }
+
+      .site-header__breath-line {
+        height: 40px;
+        margin-bottom: 32px;
+      }
+
+      .site-header__title {
+        font-size: 2.5rem;
+      }
+
+      .site-header__subtitle {
+        font-size: 0.8rem;
+      }
+
+      .article-card {
+        flex-direction: column;
+        gap: 20px;
+        padding: 28px 0;
+      }
+
+      .article-card--daily {
+        padding: 36px 0 28px;
+      }
+
+      .article-card__cover,
+      .article-card--daily .article-card__cover {
+        width: 100%;
+        height: 200px;
+      }
+
+      .modal-overlay {
+        padding: 12px;
+        align-items: flex-end;
+      }
+
+      .modal-card {
+        width: 100%;
+        max-height: 90vh;
+        padding: 2rem 1.5rem;
+      }
+
+      .modal-cover {
+        max-height: 35vh;
+      }
+
+      .modal-title {
+        font-size: 1.3rem;
+      }
+
+      .modal-body {
+        font-size: 0.875rem;
+      }
+
+      .site-footer {
+        padding-bottom: 56px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__breath-line"></div>
+    <h1 class="site-header__title">心屿</h1>
+    <p class="site-header__subtitle">在心海的岛屿上，与自己温柔相遇</p>
+    <div class="site-header__divider"></div>
+  </header>
+
+  <div class="articles-container" id="articles-container"></div>
+
+  <section class="message-list" id="message-list" aria-label="留言列表">
+    <div class="message-list__header">
+      <h2 class="message-list__title">轻语</h2>
+      <p class="message-list__subtitle">Whispers in the dark &mdash; each voice fades, but never forgotten.</p>
+    </div>
+    <div class="message-item" data-message-id="1">
+      <div class="message-item__content">
+        <span class="message-item__content-zh">今天冥想时感受到了久违的平静。</span>
+        <span class="message-item__content-en">Breathe in, breathe out — the simplest rhythm is always the most healing.</span>
+      </div>
+      <button class="message-item__delete" type="button" aria-label="删除留言">Delete</button>
+    </div>
+    <div class="message-item" data-message-id="2">
+      <div class="message-item__content">
+        <span class="message-item__content-zh">凌晨三点醒来，窗外的月光很亮。</span>
+        <span class="message-item__content-en">Insomnia has its own kind of poetry.</span>
+      </div>
+      <button class="message-item__delete" type="button" aria-label="删除留言">Delete</button>
+    </div>
+    <div class="message-item" data-message-id="3">
+      <div class="message-item__content">
+        <span class="message-item__content-zh">终于对老板说了"不"。</span>
+        <span class="message-item__content-en">Setting boundaries isn't losing love, it's finding yourself.</span>
+      </div>
+      <button class="message-item__delete" type="button" aria-label="删除留言">Delete</button>
+    </div>
+    <div class="message-item" data-message-id="4">
+      <div class="message-item__content">
+        <span class="message-item__content-zh">今天什么也没做，但感觉很好。</span>
+        <span class="message-item__content-en">Doing nothing is sometimes everything.</span>
+      </div>
+      <button class="message-item__delete" type="button" aria-label="删除留言">Delete</button>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="site-footer__breath"></div>
+    <p class="site-footer__text">安静地阅读，温柔地觉察</p>
+  </footer>
+
+  <div class="modal-overlay" id="article-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-card" role="document">
+      <button class="modal-close" aria-label="关闭" type="button">&times;</button>
+      <img class="modal-cover" id="modal-cover" src="" alt="" />
+      <h2 class="modal-title" id="modal-title"></h2>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="articles.js"></script>
+  <script src="notes.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var list = document.getElementById('message-list');
+      if (!list) return;
+
+      list.addEventListener('click', function (e) {
+        var deleteBtn = e.target.closest('.message-item__delete');
+        if (!deleteBtn) return;
+
+        var item = deleteBtn.closest('.message-item');
+        if (!item) return;
+
+        item.classList.add('message-item--removing');
+
+        item.addEventListener('transitionend', function handler() {
+          item.removeEventListener('transitionend', handler);
+          item.remove();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
