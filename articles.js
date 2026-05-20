@@ -57,6 +57,17 @@ const articles = [
   }
 ];
 
+var decorativeQuotes = {
+  1: '// on anxiety',
+  2: '// the heart\'s pattern',
+  3: '// present moment',
+  4: '// thought & being',
+  5: '// the feeling of feelings',
+  6: '// tender, inward',
+  7: '// the quiet hours',
+  8: '// drawn lines'
+};
+
 function getDailyArticle() {
   const dateStr = new Date().toDateString();
   let hash = 0;
@@ -86,12 +97,27 @@ function renderArticles() {
   var moreLabel = document.createElement('div');
   moreLabel.className = 'articles-section-label';
   moreLabel.textContent = '更多文章';
+
+  var moreSub = document.createElement('span');
+  moreSub.className = 'articles-section-sub';
+  moreSub.textContent = 'more from the island';
+  moreLabel.appendChild(moreSub);
   container.appendChild(moreLabel);
 
   var others = articles.filter(function (a) { return a.id !== daily.id; });
-  others.forEach(function (article) {
+  others.forEach(function (article, index) {
     var card = createArticleCard(article, false);
     container.appendChild(card);
+
+    if (index === 2) {
+      var specialSep = document.createElement('div');
+      specialSep.className = 'articles-section-separator articles-section-separator--special';
+      var sepText = document.createElement('span');
+      sepText.className = 'articles-section-separator__text';
+      sepText.textContent = '—— 潮汐之间 ——';
+      specialSep.appendChild(sepText);
+      container.appendChild(specialSep);
+    }
   });
 
   if (typeof XinyuNotes !== 'undefined') {
@@ -144,7 +170,7 @@ function createArticleCard(article, isDaily) {
   if (isDaily) {
     const badge = document.createElement('span');
     badge.className = 'article-card__daily-badge';
-    badge.textContent = '今日推荐';
+    badge.textContent = '今日回声';
     card.appendChild(badge);
   }
 
@@ -160,10 +186,24 @@ function createArticleCard(article, isDaily) {
   const body = document.createElement('div');
   body.className = 'article-card__body';
 
+  var seqNum = article.id;
+  var seqEl = document.createElement('span');
+  seqEl.className = 'article-card__sequence';
+  seqEl.textContent = (seqNum < 10 ? '0' : '') + seqNum;
+  body.appendChild(seqEl);
+
   const titleEl = document.createElement('h3');
   titleEl.className = 'article-card__title';
   titleEl.textContent = article.title;
   body.appendChild(titleEl);
+
+  var quoteEl = document.createElement('p');
+  quoteEl.className = 'article-card__decorative-quote';
+  if (article.id % 2 === 0) {
+    quoteEl.classList.add('article-card__decorative-quote--italic');
+  }
+  quoteEl.textContent = decorativeQuotes[article.id] || '';
+  body.appendChild(quoteEl);
 
   const summaryEl = document.createElement('p');
   summaryEl.className = 'article-card__summary';
@@ -172,9 +212,15 @@ function createArticleCard(article, isDaily) {
 
   var readBtn = document.createElement('button');
   readBtn.className = 'article-card__read-btn';
-  readBtn.textContent = '阅读全文';
   readBtn.type = 'button';
   readBtn.setAttribute('data-article-id', article.id);
+
+  var btnText = document.createTextNode('Read full story');
+  var btnArrow = document.createElement('span');
+  btnArrow.className = 'article-card__read-btn__arrow';
+  btnArrow.textContent = ' →';
+  readBtn.appendChild(btnText);
+  readBtn.appendChild(btnArrow);
   body.appendChild(readBtn);
 
   card.appendChild(body);

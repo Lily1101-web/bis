@@ -23,23 +23,13 @@
 
     body {
       min-height: 100vh;
-      background: linear-gradient(to bottom, #F9F6F2, #EDE8E2);
+      background: #F5F5F0;
       background-attachment: fixed;
       font-family: 'Inter', sans-serif;
       font-weight: 300;
-      color: #3C2E2A;
+      color: #3A3A3A;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-    }
-
-    @keyframes breathe {
-      0%, 100% { opacity: 0.12; }
-      50% { opacity: 0.4; }
-    }
-
-    @keyframes breatheWide {
-      0%, 100% { opacity: 0.08; }
-      50% { opacity: 0.3; }
     }
 
     @keyframes fadeInUp {
@@ -53,47 +43,241 @@
       }
     }
 
-    .site-header {
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 100px 24px 56px;
+    @keyframes waveFlow {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 0.7; }
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    /* ====== Poetic Navigation ====== */
+    .poetic-nav {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 36px 24px 0;
+      background: #F8F7F2;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .poetic-nav__top-line {
+      font-size: 9px;
+      font-weight: 300;
+      letter-spacing: 3px;
+      color: #888888;
+      opacity: 0.7;
+      text-transform: lowercase;
+      margin-bottom: 6px;
       text-align: center;
     }
 
-    .site-header__breath-line {
-      width: 1px;
-      height: 56px;
-      background: #3C2E2A;
-      margin: 0 auto 48px;
-      animation: breathe 5s ease-in-out infinite;
+    .poetic-nav__brand-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 640px;
     }
 
-    .site-header__title {
+    .poetic-nav__brand {
       font-family: 'Playfair Display', serif;
-      font-size: 3.5rem;
+      font-size: 28px;
       font-weight: 400;
-      color: #3C2E2A;
+      color: #2C2C2C;
+      letter-spacing: 0.08em;
+      line-height: 1;
+    }
+
+    .poetic-nav__module {
+      font-size: 11px;
+      font-weight: 300;
+      color: #888888;
+      opacity: 0.8;
+      letter-spacing: 0.1em;
+      line-height: 1;
+      padding-bottom: 2px;
+    }
+
+    .poetic-nav__items {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 24px;
+      padding-bottom: 40px;
+    }
+
+    .poetic-nav__item {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      color: #6A6A6A;
+      opacity: 0.35;
+      cursor: pointer;
+      padding: 6px 4px;
+      transition: opacity 0.2s ease-out, color 0.2s ease-out;
+      text-transform: lowercase;
+      border-left: 3px solid transparent;
+    }
+
+    .poetic-nav__item:hover {
+      opacity: 1;
+      color: #7A8FA6;
+    }
+
+    .poetic-nav__item--active {
+      color: #9BB88B;
+      opacity: 1;
+      font-weight: 400;
+      border-bottom: none;
+      border-left: 3px solid #9BB88B;
+      padding-left: 12px;
+    }
+
+    .poetic-nav__item--active .poetic-nav__en {
+      color: #9BB88B;
+      opacity: 1;
+    }
+
+    .poetic-nav__en {
+      display: block;
+      font-size: 8px;
+      font-weight: 300;
+      letter-spacing: 1px;
+      color: #6A6A6A;
+      opacity: 0.35;
+      margin-top: 3px;
+      transition: opacity 0.2s ease-out, color 0.2s ease-out;
+      text-transform: lowercase;
+    }
+
+    .poetic-nav__item:hover .poetic-nav__en {
+      color: #7A8FA6;
+      opacity: 1;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 15vh 24px 0;
+      position: relative;
+    }
+
+    .hero__decoration {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+
+    .hero__wave-line {
+      width: 100px;
+      height: 28px;
+      animation: waveFlow 5s ease-in-out infinite;
+    }
+
+    .hero__wave-dot {
+      width: 5px;
+      height: 5px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      margin-top: -6px;
+      animation: dotPulse 4s ease-in-out infinite;
+    }
+
+    .hero__title {
+      font-family: 'Playfair Display', serif;
+      font-size: 72px;
+      font-weight: 400;
+      color: #FFFFFF;
       line-height: 1.15;
-      letter-spacing: 0.05em;
-      margin-bottom: 24px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-align: center;
       animation: fadeInUp 1.2s ease-out;
     }
 
-    .site-header__subtitle {
-      font-size: 0.9rem;
+    .hero__subtitle {
+      font-size: 14px;
       font-weight: 300;
-      color: #3C2E2A;
-      opacity: 0.45;
-      line-height: 1.8;
-      letter-spacing: 0.08em;
-      animation: fadeInUp 1.2s ease-out 0.25s both;
+      color: #FFFFFF;
+      opacity: 0.6;
+      letter-spacing: 0.2em;
+      margin-top: 12px;
+      animation: fadeInUp 1.2s ease-out 0.2s both;
     }
 
-    .site-header__divider {
-      width: 48px;
-      height: 1px;
-      background: #E2DCD6;
-      margin: 56px auto 0;
+    .hero__guide {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 15vh;
+    }
+
+    .hero__guide-text {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #FFFFFF;
+      opacity: 0.7;
+      text-align: center;
+      max-width: 520px;
+      animation: fadeInUp 1.2s ease-out 0.4s both;
+    }
+
+    .hero__input-wrap {
+      margin-top: 28px;
+      width: 100%;
+      max-width: 420px;
+      animation: fadeInUp 1.2s ease-out 0.6s both;
+    }
+
+    .hero__input {
+      width: 100%;
+      padding: 12px 0;
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      font-weight: 300;
+      color: #FFFFFF;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+      outline: none;
+      text-align: left;
+      transition: border-bottom-color 0.6s ease-out;
+    }
+
+    .hero__input::placeholder {
+      color: rgba(255, 255, 255, 0.4);
+      font-style: italic;
+    }
+
+    .hero__input:hover {
+      border-bottom-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .hero__input:focus {
+      border-bottom-color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* ====== Articles Section ====== */
+    .articles-section-wrapper {
+      background: #FDFBF7;
+      padding-top: 1px;
+      color: #3A3A3A;
     }
 
     .articles-container {
@@ -106,12 +290,17 @@
       display: flex;
       gap: 32px;
       padding: 36px 0;
-      border-bottom: 1px solid #E2DCD6;
-      transition: opacity 0.6s ease-out;
+      border-bottom: 1px solid #C5CDD2;
+      transition: opacity 0.2s ease-out;
+    }
+
+    .article-card:first-child {
+      padding-top: 0;
     }
 
     .article-card:last-child {
       border-bottom: none;
+      padding-bottom: 48px;
     }
 
     .article-card--daily {
@@ -120,17 +309,31 @@
       position: relative;
     }
 
+    .article-card--daily:first-child {
+      padding-top: 0;
+    }
+
     .article-card__daily-badge {
       display: inline-block;
       font-size: 0.7rem;
       font-weight: 400;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: #3C2E2A;
-      opacity: 0.5;
-      border: 1px solid #E2DCD6;
+      color: #6A6A6A;
+      opacity: 0.7;
+      border: 1px solid #C5CDD2;
       padding: 5px 16px;
       margin-bottom: 24px;
+    }
+
+    .article-card__sequence {
+      font-size: 0.7rem;
+      font-weight: 300;
+      letter-spacing: 2px;
+      color: #888888;
+      opacity: 0.5;
+      margin-bottom: 8px;
+      line-height: 1;
     }
 
     .article-card__cover {
@@ -145,11 +348,13 @@
       height: 100%;
       object-fit: cover;
       filter: grayscale(100%);
-      transition: filter 0.8s ease-out;
+      transition: filter 0.3s ease-out, transform 0.3s ease-out;
+      transform: scale(1);
     }
 
     .article-card:hover .article-card__cover img {
-      filter: grayscale(0);
+      filter: grayscale(0) saturate(1.1);
+      transform: scale(1.02);
     }
 
     .article-card--daily .article-card__cover {
@@ -166,13 +371,13 @@
 
     .article-card__title {
       font-family: 'Playfair Display', serif;
-      font-size: 1.2rem;
+      font-size: 1.35rem;
       font-weight: 400;
-      color: #3C2E2A;
+      color: #2C2C2C;
       line-height: 1.45;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
       cursor: pointer;
-      transition: opacity 0.6s ease-out;
+      transition: opacity 0.2s ease-out;
     }
 
     .article-card__title:hover {
@@ -180,51 +385,103 @@
     }
 
     .article-card--daily .article-card__title {
-      font-size: 1.55rem;
+      font-size: 1.65rem;
+      margin-bottom: 8px;
+    }
+
+    .article-card__decorative-quote {
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 3px;
+      color: #888888;
+      opacity: 0.7;
       margin-bottom: 12px;
+      text-transform: lowercase;
+      line-height: 1;
+    }
+
+    .article-card__decorative-quote--italic {
+      font-style: italic;
+      letter-spacing: 2px;
     }
 
     .article-card__summary {
       font-size: 0.875rem;
       font-weight: 300;
-      color: #3C2E2A;
-      opacity: 0.6;
-      line-height: 1.7;
+      color: #555555;
+      line-height: 1.75;
     }
 
     .article-card__read-btn {
       align-self: flex-start;
       margin-top: 16px;
-      padding: 8px 20px;
+      padding: 0;
       font-family: 'Inter', sans-serif;
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       font-weight: 400;
       letter-spacing: 0.06em;
       cursor: pointer;
-      color: #3C2E2A;
-      opacity: 0.5;
+      color: #6A6A6A;
+      opacity: 0.4;
       background: transparent;
-      border: 1px solid #E2DCD6;
-      transition: opacity 0.6s ease-out, border-color 0.6s ease-out;
+      border: none;
+      text-decoration: none;
+      transition: opacity 0.2s ease-out, color 0.2s ease-out;
     }
 
     .article-card__read-btn:hover {
       opacity: 1;
-      border-color: #3C2E2A;
+      color: #9BB88B;
+    }
+
+    .article-card__read-btn__arrow {
+      display: inline-block;
+      transition: transform 0.2s ease-out;
+    }
+
+    .article-card__read-btn:hover .article-card__read-btn__arrow {
+      transform: translateX(4px);
     }
 
     .article-card__full {
       font-size: 0.875rem;
       font-weight: 300;
-      color: #3C2E2A;
+      color: #555555;
       line-height: 1.9;
       margin-top: 16px;
     }
 
     .articles-section-separator {
       height: 1px;
-      background: #E2DCD6;
+      background: #C5CDD2;
       margin: 40px 0 24px;
+    }
+
+    .articles-section-separator--special {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: auto;
+      background: none;
+      margin: 32px 0;
+      gap: 12px;
+    }
+
+    .articles-section-separator--special::before,
+    .articles-section-separator--special::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: #C5CDD2;
+    }
+
+    .articles-section-separator__text {
+      font-size: 0.65rem;
+      font-weight: 300;
+      letter-spacing: 2px;
+      color: #6A6A6A;
+      opacity: 0.4;
+      white-space: nowrap;
     }
 
     .articles-section-label {
@@ -232,53 +489,84 @@
       font-weight: 400;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #3C2E2A;
-      opacity: 0.4;
+      color: #6A6A6A;
+      opacity: 0.7;
       margin-bottom: 12px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
     }
 
+    .articles-section-sub {
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      opacity: 0.5;
+      text-transform: lowercase;
+      display: block;
+      color: #888888;
+    }
+
+    /* ====== Notes ====== */
     .notes-panel {
       margin-top: 24px;
       padding-top: 20px;
-      border-top: 1px solid #E2DCD6;
+      border-top: 1px solid #C5CDD2;
+      position: relative;
     }
 
     .notes-panel__textarea {
       width: 100%;
-      min-height: 80px;
-      padding: 14px 0;
+      height: 40px;
+      padding: 14px 24px 14px 0;
       font-family: 'Inter', sans-serif;
       font-size: 0.85rem;
       font-weight: 300;
-      color: #3C2E2A;
+      color: #3A3A3A;
       background: transparent;
       border: none;
-      border-bottom: 1px solid #E2DCD6;
+      border-bottom: 1px solid #C5CDD2;
       outline: none;
       resize: none;
       overflow: hidden;
       line-height: 1.8;
-      transition: border-bottom-color 0.6s ease-out;
+      transition: height 0.3s ease-out, border-bottom-color 0.2s ease-out;
     }
 
     .notes-panel__textarea::placeholder {
-      color: #B0A89E;
+      color: #888888;
       font-style: italic;
       opacity: 0.7;
-      transition: color 0.6s ease-out;
+      transition: color 0.2s ease-out;
     }
 
     .notes-panel__textarea:hover {
-      border-bottom-color: #B0A89E;
-      background: rgba(60, 46, 42, 0.02);
+      height: 120px;
+      border-bottom-color: #7A8FA6;
     }
 
     .notes-panel__textarea:hover::placeholder {
-      color: #8A7A72;
+      color: #6A6A6A;
     }
 
     .notes-panel__textarea:focus {
-      border-bottom-color: #3C2E2A;
+      height: 120px;
+      border-bottom-color: #7A8FA6;
+    }
+
+    .notes-panel__expand-hint {
+      position: absolute;
+      right: 0;
+      top: 66px;
+      font-size: 10px;
+      color: #888888;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease-out;
+    }
+
+    .notes-panel:hover .notes-panel__expand-hint {
+      opacity: 0.5;
     }
 
     .notes-panel__actions {
@@ -297,9 +585,9 @@
       border: none;
       outline: none;
       background: transparent;
-      color: #3C2E2A;
-      opacity: 0.5;
-      transition: opacity 0.6s ease-out;
+      color: #6A6A6A;
+      opacity: 0.7;
+      transition: opacity 0.2s ease-out, color 0.2s ease-out;
     }
 
     .notes-panel__btn:hover {
@@ -307,18 +595,26 @@
     }
 
     .notes-panel__btn--save {
-      background: #3C2E2A;
-      color: #F9F6F2;
-      opacity: 1;
-      transition: opacity 0.6s ease-out;
+      color: #9BB88B;
+      opacity: 0.8;
+      transition: opacity 0.2s ease-out, color 0.2s ease-out;
     }
 
     .notes-panel__btn--save:hover {
-      opacity: 0.8;
+      opacity: 1;
+      color: #9BB88B;
     }
 
+    .notes-panel__btn--clear {
+      color: #7A8FA6;
+    }
 
+    .notes-panel__btn--clear:hover {
+      opacity: 1;
+      color: #7A8FA6;
+    }
 
+    /* ====== Toast ====== */
     .notes-toast {
       position: fixed;
       top: 32px;
@@ -329,12 +625,12 @@
       font-size: 0.8rem;
       font-weight: 300;
       letter-spacing: 0.04em;
-      color: #F9F6F2;
-      background: #3C2E2A;
+      color: #FDFBF7;
+      background: #3A3A3A;
       z-index: 9999;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.6s ease-out;
+      transition: opacity 0.3s ease-out;
     }
 
     .notes-toast--visible {
@@ -342,9 +638,10 @@
     }
 
     .notes-toast--error {
-      background: #C06050;
+      background: #7A8FA6;
     }
 
+    /* ====== Modal ====== */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -352,12 +649,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(60, 46, 42, 0.6);
+      background: rgba(0, 0, 0, 0.5);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.8s ease-out, visibility 0.8s ease-out;
+      transition: opacity 0.4s ease-out, visibility 0.4s ease-out;
       padding: 24px;
     }
 
@@ -372,11 +669,10 @@
       max-width: 600px;
       max-height: 85vh;
       overflow-y: auto;
-      padding: 3rem 2.5rem;
-      background: #F9F6F2;
-      border: 1px solid #E2DCD6;
+      padding: 2rem;
+      background: #FDFBF7;
       opacity: 0;
-      transition: opacity 0.8s ease-out;
+      transition: opacity 0.4s ease-out;
     }
 
     .modal-overlay.is-open .modal-card {
@@ -394,18 +690,18 @@
       justify-content: center;
       font-size: 1.4rem;
       font-weight: 300;
-      color: #3C2E2A;
-      opacity: 0.35;
+      color: #6A6A6A;
+      opacity: 0.5;
       background: none;
       border: none;
       cursor: pointer;
       line-height: 1;
       padding: 0;
-      transition: opacity 0.6s ease-out;
+      transition: opacity 0.2s ease-out;
     }
 
     .modal-close:hover {
-      opacity: 0.7;
+      opacity: 0.8;
     }
 
     .modal-cover {
@@ -416,7 +712,7 @@
       object-fit: contain;
       filter: grayscale(100%);
       margin-bottom: 32px;
-      transition: filter 0.6s ease-out;
+      transition: filter 0.3s ease-out;
     }
 
     .modal-cover:hover {
@@ -427,7 +723,7 @@
       font-family: 'Playfair Display', serif;
       font-size: 1.5rem;
       font-weight: 400;
-      color: #3C2E2A;
+      color: #2C2C2C;
       line-height: 1.5;
       margin-bottom: 24px;
     }
@@ -436,7 +732,7 @@
       font-family: 'Inter', sans-serif;
       font-size: 0.95rem;
       font-weight: 300;
-      color: #3C2E2A;
+      color: #555555;
       line-height: 2.1;
     }
 
@@ -454,33 +750,13 @@
       overflow: hidden;
     }
 
-    .site-footer {
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 0 24px 80px;
-      text-align: center;
-    }
-
-    .site-footer__breath {
-      width: 100%;
-      height: 1px;
-      background: #E2DCD6;
-      margin-bottom: 40px;
-      animation: breatheWide 6s ease-in-out infinite;
-    }
-
-    .site-footer__text {
-      font-size: 0.8rem;
-      font-weight: 300;
-      color: #3C2E2A;
-      opacity: 0.35;
-      letter-spacing: 0.08em;
-    }
-
+    /* ====== Messages ====== */
     .message-list {
       max-width: 640px;
       margin: 0 auto;
-      padding: 0 24px 60px;
+      padding: 48px 24px 60px;
+      color: #3A3A3A;
+      border-top: 1px solid #C5CDD2;
     }
 
     .message-list__header {
@@ -491,15 +767,14 @@
       font-family: 'Playfair Display', serif;
       font-size: 1.3rem;
       font-weight: 400;
-      color: #3C2E2A;
+      color: #2C2C2C;
       margin-bottom: 10px;
     }
 
     .message-list__subtitle {
       font-size: 0.85rem;
       font-weight: 300;
-      color: #3C2E2A;
-      opacity: 0.45;
+      color: #888888;
       line-height: 1.7;
       font-style: italic;
     }
@@ -509,8 +784,8 @@
       justify-content: space-between;
       align-items: center;
       padding: 16px 0;
-      border-bottom: 1px solid #E2DCD6;
-      transition: opacity 0.6s ease-out;
+      border-bottom: 1px solid #C5CDD2;
+      transition: opacity 0.3s ease-out;
     }
 
     .message-item:last-child {
@@ -522,7 +797,7 @@
       font-family: 'Inter', sans-serif;
       font-size: 0.9rem;
       font-weight: 300;
-      color: #3C2E2A;
+      color: #3A3A3A;
       line-height: 1.7;
       padding-right: 20px;
       word-break: break-word;
@@ -535,7 +810,7 @@
     .message-item__content-en {
       font-weight: 300;
       font-style: italic;
-      opacity: 0.6;
+      color: #888888;
     }
 
     .message-item__delete {
@@ -544,14 +819,14 @@
       font-size: 0.7rem;
       font-weight: 400;
       letter-spacing: 0.06em;
-      color: #8A7A72;
+      color: #888888;
       background: none;
       border: none;
       cursor: pointer;
       padding: 4px 0;
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.6s ease-out, visibility 0.6s ease-out, color 0.6s ease-out;
+      transition: opacity 0.2s ease-out, visibility 0.2s ease-out, color 0.2s ease-out;
     }
 
     .message-item:hover .message-item__delete {
@@ -560,7 +835,7 @@
     }
 
     .message-item__delete:hover {
-      color: #3C2E2A;
+      color: #7A8FA6;
       text-decoration: underline;
       text-underline-offset: 3px;
     }
@@ -569,27 +844,97 @@
       opacity: 0;
     }
 
+    /* ====== Poetic Verse (bottom corner) ====== */
+    .poetic-verse {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      font-size: 9px;
+      font-weight: 300;
+      font-style: italic;
+      color: #CCCCCC;
+      letter-spacing: 0.06em;
+      text-align: right;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .site-footer {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      text-align: right;
+      z-index: 10;
+    }
+
+    .site-footer__text {
+      font-size: 10px;
+      font-weight: 300;
+      color: #888888;
+      letter-spacing: 0.06em;
+    }
+
     @media (max-width: 640px) {
-      .site-header {
-        padding: 64px 24px 40px;
+      .poetic-nav {
+        padding: 28px 20px 0;
       }
 
-      .site-header__breath-line {
-        height: 40px;
-        margin-bottom: 32px;
+      .poetic-nav__brand {
+        font-size: 22px;
       }
 
-      .site-header__title {
-        font-size: 2.5rem;
+      .poetic-nav__module {
+        font-size: 10px;
       }
 
-      .site-header__subtitle {
-        font-size: 0.8rem;
+      .poetic-nav__items {
+        gap: 4px;
+        margin-top: 18px;
+      }
+
+      .poetic-nav__item {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        padding: 5px 3px;
+      }
+
+      .poetic-nav__en {
+        font-size: 7px;
+      }
+
+      .poetic-nav__top-line {
+        font-size: 8px;
+        letter-spacing: 2px;
+      }
+
+      .hero {
+        padding: 12vh 24px 0;
+      }
+
+      .hero__title {
+        font-size: 42px;
+      }
+
+      .hero__subtitle {
+        font-size: 13px;
+      }
+
+      .hero__guide-text {
+        font-size: 14px;
+      }
+
+      .hero__input {
+        font-size: 14px;
+      }
+
+      .hero__wave-line {
+        width: 70px;
+        height: 22px;
       }
 
       .article-card {
         flex-direction: column;
-        gap: 20px;
+        gap: 24px;
         padding: 28px 0;
       }
 
@@ -603,6 +948,14 @@
         height: 200px;
       }
 
+      .article-card__title {
+        font-size: 1.2rem;
+      }
+
+      .article-card--daily .article-card__title {
+        font-size: 1.35rem;
+      }
+
       .modal-overlay {
         padding: 12px;
         align-items: flex-end;
@@ -611,7 +964,7 @@
       .modal-card {
         width: 100%;
         max-height: 90vh;
-        padding: 2rem 1.5rem;
+        padding: 2rem;
       }
 
       .modal-cover {
@@ -627,60 +980,89 @@
       }
 
       .site-footer {
-        padding-bottom: 56px;
+        bottom: 16px;
+        right: 16px;
+      }
+
+      .poetic-verse {
+        bottom: 42px;
+        right: 16px;
+        font-size: 8px;
       }
     }
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="site-header__breath-line"></div>
-    <h1 class="site-header__title">心屿</h1>
-    <p class="site-header__subtitle">在心海的岛屿上，与自己温柔相遇</p>
-    <div class="site-header__divider"></div>
-  </header>
+  <!-- ====== 顶部诗意导航栏 ====== -->
+  <nav class="poetic-nav" aria-label="主导航">
+    <p class="poetic-nav__top-line">where memories find their shore</p>
+    <div class="poetic-nav__brand-row">
+      <span class="poetic-nav__brand">心屿 ·</span>
+      <span class="poetic-nav__module">今日回声</span>
+    </div>
+    <div class="poetic-nav__items">
+      <span class="poetic-nav__item poetic-nav__item--active">
+        / 潮汐书简 /<span class="poetic-nav__en">tides & letters</span>
+      </span>
+      <span class="poetic-nav__item">
+        / 情绪潮汐 /<span class="poetic-nav__en">mood tides</span>
+      </span>
+      <span class="poetic-nav__item">
+        / 回声树洞 /<span class="poetic-nav__en">echo hollow</span>
+      </span>
+      <span class="poetic-nav__item">
+        / 心岛测度 /<span class="poetic-nav__en">isle measure</span>
+      </span>
+      <span class="poetic-nav__item">
+        / 我的港湾 /<span class="poetic-nav__en">my haven</span>
+      </span>
+    </div>
+  </nav>
 
-  <div class="articles-container" id="articles-container"></div>
+  <div class="articles-section-wrapper">
+    <div class="articles-container" id="articles-container"></div>
 
-  <section class="message-list" id="message-list" aria-label="留言列表">
-    <div class="message-list__header">
-      <h2 class="message-list__title">轻语</h2>
-      <p class="message-list__subtitle">Whispers in the dark &mdash; each voice fades, but never forgotten.</p>
-    </div>
-    <div class="message-item" data-message-id="1">
-      <div class="message-item__content">
-        <span class="message-item__content-zh">今天冥想时感受到了久违的平静。</span>
-        <span class="message-item__content-en">Breathe in, breathe out — the simplest rhythm is always the most healing.</span>
+    <section class="message-list" id="message-list" aria-label="留言列表">
+      <div class="message-list__header">
+        <h2 class="message-list__title">轻语</h2>
+        <p class="message-list__subtitle">Whispers in the dark &mdash; each voice fades, but never forgotten.</p>
       </div>
-      <button class="message-item__delete" type="button" aria-label="删除留言">Delete</button>
-    </div>
-    <div class="message-item" data-message-id="2">
-      <div class="message-item__content">
-        <span class="message-item__content-zh">凌晨三点醒来，窗外的月光很亮。</span>
-        <span class="message-item__content-en">Insomnia has its own kind of poetry.</span>
+      <div class="message-item" data-message-id="1">
+        <div class="message-item__content">
+          <span class="message-item__content-zh">今天冥想时感受到了久违的平静。</span>
+          <span class="message-item__content-en">Breathe in, breathe out — the simplest rhythm is always the most healing.</span>
+        </div>
+        <button class="message-item__delete" type="button" aria-label="删除留言">Delete</button>
       </div>
-      <button class="message-item__delete" type="button" aria-label="删除留言">Delete</button>
-    </div>
-    <div class="message-item" data-message-id="3">
-      <div class="message-item__content">
-        <span class="message-item__content-zh">终于对老板说了"不"。</span>
-        <span class="message-item__content-en">Setting boundaries isn't losing love, it's finding yourself.</span>
+      <div class="message-item" data-message-id="2">
+        <div class="message-item__content">
+          <span class="message-item__content-zh">凌晨三点醒来，窗外的月光很亮。</span>
+          <span class="message-item__content-en">Insomnia has its own kind of poetry.</span>
+        </div>
+        <button class="message-item__delete" type="button" aria-label="删除留言">Delete</button>
       </div>
-      <button class="message-item__delete" type="button" aria-label="删除留言">Delete</button>
-    </div>
-    <div class="message-item" data-message-id="4">
-      <div class="message-item__content">
-        <span class="message-item__content-zh">今天什么也没做，但感觉很好。</span>
-        <span class="message-item__content-en">Doing nothing is sometimes everything.</span>
+      <div class="message-item" data-message-id="3">
+        <div class="message-item__content">
+          <span class="message-item__content-zh">终于对老板说了"不"。</span>
+          <span class="message-item__content-en">Setting boundaries isn't losing love, it's finding yourself.</span>
+        </div>
+        <button class="message-item__delete" type="button" aria-label="删除留言">Delete</button>
       </div>
-      <button class="message-item__delete" type="button" aria-label="删除留言">Delete</button>
-    </div>
-  </section>
+      <div class="message-item" data-message-id="4">
+        <div class="message-item__content">
+          <span class="message-item__content-zh">今天什么也没做，但感觉很好。</span>
+          <span class="message-item__content-en">Doing nothing is sometimes everything.</span>
+        </div>
+        <button class="message-item__delete" type="button" aria-label="删除留言">Delete</button>
+      </div>
+    </section>
+  </div>
 
   <footer class="site-footer">
-    <div class="site-footer__breath"></div>
-    <p class="site-footer__text">安静地阅读，温柔地觉察</p>
+    <p class="site-footer__text">VOL. I — EDITION OF MAY 2026</p>
   </footer>
+
+  <p class="poetic-verse">"the sea remembers every shore."</p>
 
   <div class="modal-overlay" id="article-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
     <div class="modal-card" role="document">
@@ -698,22 +1080,24 @@
       'use strict';
 
       var list = document.getElementById('message-list');
-      if (!list) return;
+      if (list) {
+        list.addEventListener('click', function (e) {
+          var deleteBtn = e.target.closest('.message-item__delete');
+          if (!deleteBtn) return;
 
-      list.addEventListener('click', function (e) {
-        var deleteBtn = e.target.closest('.message-item__delete');
-        if (!deleteBtn) return;
+          var item = deleteBtn.closest('.message-item');
+          if (!item) return;
 
-        var item = deleteBtn.closest('.message-item');
-        if (!item) return;
+          item.classList.add('message-item--removing');
 
-        item.classList.add('message-item--removing');
-
-        item.addEventListener('transitionend', function handler() {
-          item.removeEventListener('transitionend', handler);
-          item.remove();
+          item.addEventListener('transitionend', function handler() {
+            item.removeEventListener('transitionend', handler);
+            item.remove();
+          });
         });
-      });
+      }
+
+      
     })();
   </script>
 </body>

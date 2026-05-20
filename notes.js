@@ -99,7 +99,7 @@
 
     var textarea = document.createElement('textarea');
     textarea.className = 'notes-panel__textarea';
-    textarea.placeholder = '写下你的私人笔记...';
+    textarea.placeholder = '写下浮现的思绪... / let the heart speak';
     textarea.rows = 4;
 
     var actions = document.createElement('div');
@@ -107,12 +107,24 @@
 
     var saveBtn = document.createElement('button');
     saveBtn.className = 'notes-panel__btn notes-panel__btn--save';
-    saveBtn.textContent = 'save';
+    saveBtn.textContent = '保存笔记';
     saveBtn.type = 'button';
 
+    var clearBtn = document.createElement('button');
+    clearBtn.className = 'notes-panel__btn notes-panel__btn--clear';
+    clearBtn.textContent = '清除笔记';
+    clearBtn.type = 'button';
+
     actions.appendChild(saveBtn);
+    actions.appendChild(clearBtn);
 
     wrapper.appendChild(textarea);
+
+    var expandHint = document.createElement('span');
+    expandHint.className = 'notes-panel__expand-hint';
+    expandHint.textContent = '...';
+    wrapper.appendChild(expandHint);
+
     wrapper.appendChild(actions);
     container.appendChild(wrapper);
 
@@ -146,6 +158,19 @@
         debounceTimer = null;
       }
       doSave();
+    });
+
+    clearBtn.addEventListener('click', function () {
+      if (debounceTimer) {
+        clearTimeout(debounceTimer);
+        debounceTimer = null;
+      }
+
+      var hadContent = clearNote(articleId);
+      textarea.value = '';
+      if (hadContent) {
+        showToast('笔记已清除', false);
+      }
     });
   }
 
