@@ -250,7 +250,7 @@ function initModal() {
   }
 
   function openModal(article) {
-    coverEl.src = article.coverImageUrl || '';
+    if (article.coverImageUrl) { coverEl.src = article.coverImageUrl; } else { coverEl.removeAttribute('src'); }
     coverEl.alt = article.title || '';
     titleEl.textContent = article.title || '';
     bodyEl.textContent = article.fullContent || article.summary || '';

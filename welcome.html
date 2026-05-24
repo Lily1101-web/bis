@@ -22,20 +22,24 @@
 
     body {
       min-height: 100%;
-      background: linear-gradient(
-        170deg,
-        #7B3F9E 0%,
-        #C8507A 40%,
-        #E8825B 70%,
-        #F4A85A 100%
-      );
-      background-attachment: fixed;
+      background-color: #F5F5F0;
       font-family: 'Inter', sans-serif;
       font-weight: 300;
-      color: #FFFFFF;
+      color: #3C2E2A;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(#D0C8C0 0.5px, transparent 0.5px);
+      background-size: 24px 24px;
+      opacity: 0.2;
+      pointer-events: none;
+      z-index: 0;
     }
 
     @keyframes fadeInUp {
@@ -50,100 +54,115 @@
     }
 
     @keyframes waveShimmer {
-      0%, 100% { opacity: 0.35; }
-      50% { opacity: 0.55; }
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.7; }
     }
 
-    @keyframes dotGlow {
-      0%, 100% { opacity: 0.4; }
-      50% { opacity: 0.7; }
+    @keyframes starGlow {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 0.8; }
     }
 
     .page {
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 15vh 24px 60px;
+      padding: 12vh 24px 80px;
       min-height: 100vh;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card {
+      background: #FDFBF7;
+      border: 1px solid #D0D6DC;
+      padding: 2.5rem;
+      max-width: 640px;
+      width: 100%;
+      margin-left: auto;
+      margin-right: auto;
       position: relative;
     }
 
     .decoration {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 120px;
-      margin-bottom: 36px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      margin-bottom: 24px;
       animation: fadeInUp 1.4s ease-out;
     }
 
     .decoration__wave {
-      flex: 1;
       height: 1px;
-      background: rgba(255, 255, 255, 0.5);
+      background: #A89A8A;
       animation: waveShimmer 5s ease-in-out infinite;
-      position: relative;
     }
 
-    .decoration__wave::before {
-      content: '';
-      position: absolute;
-      top: -2px;
-      left: 0;
-      right: 0;
-      height: 1px;
-      background: rgba(255, 255, 255, 0.5);
-      border-radius: 50%;
-      transform: scaleY(0.4);
+    .decoration__wave--top {
+      width: 60px;
     }
 
-    .decoration__dot {
-      width: 6px;
-      height: 6px;
-      background: rgba(255, 255, 255, 0.5);
-      border-radius: 50%;
-      flex-shrink: 0;
-      margin-left: 6px;
-      animation: dotGlow 4s ease-in-out infinite;
+    .decoration__wave--bottom {
+      width: 40px;
+      animation-delay: 0.4s;
+    }
+
+    .decoration__star {
+      color: #9BB88B;
+      font-size: 10px;
+      line-height: 1;
+      margin-top: 6px;
+      animation: starGlow 4s ease-in-out infinite;
     }
 
     .title {
       font-family: 'Playfair Display', serif;
       font-weight: 400;
-      font-size: clamp(2.2rem, 5.5vw, 5.5rem);
-      color: #FFFFFF;
-      letter-spacing: 0.22em;
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      color: #2C2C2C;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      text-align: center;
+      text-align: left;
       line-height: 1.2;
       animation: fadeInUp 1.4s ease-out 0.15s both;
     }
 
-    .subtitle {
-      font-size: 12px;
+    .title-whisper {
+      font-size: 9px;
       font-weight: 300;
-      color: #FFFFFF;
-      opacity: 0.5;
-      letter-spacing: 0.2em;
-      margin-top: 12px;
+      color: #A89A8A;
+      letter-spacing: 3px;
+      text-transform: lowercase;
+      text-align: left;
+      margin-top: 8px;
+      animation: fadeInUp 1.4s ease-out 0.25s both;
+    }
+
+    .subtitle {
+      font-size: 10px;
+      font-weight: 300;
+      color: #A89A8A;
+      letter-spacing: 4px;
+      text-align: left;
+      margin-top: 2px;
       animation: fadeInUp 1.4s ease-out 0.3s both;
     }
 
     .guide {
-      margin-top: clamp(80px, 12vh, 140px);
+      margin-top: 60px;
       display: flex;
       flex-direction: column;
-      align-items: center;
+      align-items: flex-start;
       animation: fadeInUp 1.4s ease-out 0.45s both;
     }
 
     .guide__text {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 300;
       line-height: 1.6;
-      color: #FFFFFF;
-      opacity: 0.7;
-      text-align: center;
+      color: #5A4A42;
+      text-align: left;
       max-width: 480px;
     }
 
@@ -151,112 +170,169 @@
       margin-top: 32px;
       width: 100%;
       max-width: 420px;
+      margin-left: 10%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .input-wrap__field {
-      width: 100%;
-      padding: 14px 0;
+      flex: 1;
+      padding: 12px 0;
       font-family: 'Inter', sans-serif;
       font-size: 16px;
       font-weight: 300;
-      color: #FFFFFF;
+      color: #3C2E2A;
       background: transparent;
       border: none;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+      border-bottom: 1px solid #D0D6DC;
       outline: none;
       text-align: left;
-      transition: border-bottom-color 0.5s ease;
+      transition: border-bottom-color 0.4s ease, box-shadow 0.4s ease;
     }
 
     .input-wrap__field::placeholder {
-      color: rgba(255, 255, 255, 0.35);
+      color: #B8A99A;
       font-style: italic;
     }
 
     .input-wrap__field:hover {
-      border-bottom-color: rgba(255, 255, 255, 0.45);
+      border-bottom-color: #A89A8A;
     }
 
     .input-wrap__field:focus {
-      border-bottom-color: rgba(255, 255, 255, 0.75);
+      border-bottom-color: #7A8FA6;
+      box-shadow: 0 1px 0 #7A8FA6;
+    }
+
+    .input-wrap__inspire {
+      flex-shrink: 0;
+      background: none;
+      border: none;
+      color: #9BB88B;
+      font-size: 18px;
+      cursor: pointer;
+      padding: 4px 2px;
+      line-height: 1;
+      transition: transform 0.3s ease, color 0.3s ease;
+      outline: none;
+    }
+
+    .input-wrap__inspire:hover {
+      transform: translateX(4px);
+      color: #7A8FA6;
+    }
+
+    .input-wrap__inspire:active {
+      transform: translateX(6px);
+    }
+
+    .card-signature {
+      position: absolute;
+      bottom: 1rem;
+      right: 1.5rem;
+      font-family: 'Brush Script MT', 'KaiTi', 'STKaiti', cursive;
+      font-size: 8px;
+      color: #D4C5B9;
+      animation: fadeInUp 1.4s ease-out 0.75s both;
     }
 
     .version {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
+      margin-top: 80px;
+      align-self: flex-end;
       font-size: 10px;
       font-weight: 300;
-      color: #FFFFFF;
-      opacity: 0.4;
+      color: #B8A99A;
+      opacity: 0.6;
       letter-spacing: 0.08em;
-      z-index: 10;
+      text-align: right;
       animation: fadeInUp 1.4s ease-out 0.6s both;
     }
 
     @media (max-width: 640px) {
       .page {
-        padding: 15vh 20px 60px;
+        padding: 10vh 16px 60px;
+      }
+
+      .card {
+        width: 92%;
+        padding: 1.5rem;
       }
 
       .title {
-        font-size: clamp(1.8rem, 8vw, 3rem);
-        letter-spacing: 0.16em;
+        font-size: clamp(2rem, 8vw, 3rem);
+        letter-spacing: 0.08em;
+      }
+
+      .title-whisper {
+        font-size: 8px;
+        letter-spacing: 2px;
       }
 
       .subtitle {
-        font-size: 11px;
-        letter-spacing: 0.16em;
+        font-size: 9px;
+        letter-spacing: 3px;
       }
 
       .guide {
-        margin-top: clamp(60px, 10vh, 100px);
+        margin-top: 40px;
       }
 
       .guide__text {
-        font-size: 13px;
+        font-size: 14px;
         max-width: 100%;
-        padding: 0 8px;
       }
 
       .input-wrap {
         max-width: 100%;
-        padding: 0 8px;
+        margin-left: 4%;
         margin-top: 28px;
       }
 
       .input-wrap__field {
         font-size: 15px;
-        padding: 12px 0;
+        padding: 10px 0;
       }
 
-      .decoration {
-        width: 90px;
-        margin-bottom: 28px;
+      .decoration__wave--top {
+        width: 48px;
       }
 
-      .decoration__dot {
-        width: 5px;
-        height: 5px;
+      .decoration__wave--bottom {
+        width: 32px;
+      }
+
+      .decoration__star {
+        font-size: 9px;
+        margin-top: 4px;
       }
 
       .version {
-        bottom: 16px;
-        right: 16px;
+        margin-top: 60px;
+        font-size: 9px;
+      }
+
+      .card-signature {
+        bottom: 0.5rem;
+        right: 0.75rem;
       }
     }
 
     @media (min-width: 1400px) {
+      .card {
+        max-width: 640px;
+      }
+
       .title {
-        font-size: 5.5rem;
+        font-size: 4.5rem;
       }
 
       .guide__text {
-        font-size: 15px;
+        font-size: 16px;
       }
 
       .guide {
-        margin-top: 140px;
+        margin-top: 70px;
       }
     }
   </style>
@@ -264,30 +340,40 @@
 <body>
   <div class="page">
 
-    <div class="decoration" aria-hidden="true">
-      <span class="decoration__wave"></span>
-      <span class="decoration__dot"></span>
-    </div>
+    <div class="card">
 
-    <h1 class="title">What the Heart Forgot</h1>
-
-    <p class="subtitle">心屿 Xinyu</p>
-
-    <div class="guide">
-      <p class="guide__text">
-        Yesterday, your heart forgot something.<br>
-        Tell us a feeling. We'll show you where it went.
-      </p>
-
-      <div class="input-wrap">
-        <input
-          type="text"
-          class="input-wrap__field"
-          placeholder="e.g., a sunday afternoon, a name you've never had."
-          id="feeling-input"
-          autocomplete="off"
-        >
+      <div class="decoration" aria-hidden="true">
+        <span class="decoration__wave decoration__wave--top"></span>
+        <span class="decoration__wave decoration__wave--bottom"></span>
+        <span class="decoration__star">✧</span>
       </div>
+
+      <h1 class="title">What the Heart Forgot</h1>
+
+      <p class="title-whisper">where memories find their shore</p>
+
+      <p class="subtitle">/ xinyu &middot; heart island /</p>
+
+      <div class="guide">
+        <p class="guide__text">
+          Yesterday, your heart forgot something.<br>
+          Tell us a feeling. We'll show you where it went.
+        </p>
+
+        <div class="input-wrap">
+          <input
+            type="text"
+            class="input-wrap__field"
+            placeholder="写下感受... / let the heart speak"
+            id="feeling-input"
+            autocomplete="off"
+          >
+          <button class="input-wrap__inspire" id="inspire-btn" aria-label="灵感提交">&rarr;</button>
+        </div>
+      </div>
+
+      <p class="card-signature">&mdash;&mdash; 心屿 &middot; 初版</p>
+
     </div>
 
     <p class="version">VOL. I &mdash; EDITION OF MAY 2026</p>
@@ -299,21 +385,35 @@
       'use strict';
 
       var input = document.getElementById('feeling-input');
+      var inspireBtn = document.getElementById('inspire-btn');
       if (!input) return;
+
+      function submitFeeling() {
+        var value = input.value.trim();
+        if (value) {
+          console.log('[心屿] 用户输入的感受:', value);
+          alert('心屿记住了你的感受：\n\n"' + value + '"\n\n它已经被心屿记住了。');
+          input.value = '';
+          window.location.href = 'index.html';
+        } else {
+          console.log('[心屿] 用户按下了回车，但未输入内容。');
+          alert('请先写下你的感受。');
+        }
+      }
 
       input.addEventListener('keydown', function (e) {
         if (e.key === 'Enter') {
           e.preventDefault();
-          var value = input.value.trim();
-          if (value) {
-            console.log('[心屿] 用户输入的感受:', value);
-            alert('你写下的感受：\n\n"' + value + '"\n\n它已经被心屿记住了。');
-          } else {
-            console.log('[心屿] 用户按下了回车，但未输入内容。');
-            alert('请先写下你的感受。');
-          }
+          submitFeeling();
         }
       });
+
+      if (inspireBtn) {
+        inspireBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          submitFeeling();
+        });
+      }
     })();
   </script>
 </body>
