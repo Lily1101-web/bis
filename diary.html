@@ -4,9 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>心情日记 · 心屿 Xinyu</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     *,
     *::before,
@@ -30,7 +27,7 @@
         #F4A85A 100%
       );
       background-attachment: fixed;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
       font-weight: 300;
       color: #FFFFFF;
       -webkit-font-smoothing: antialiased;
@@ -108,7 +105,7 @@
     }
 
     .diary__title {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Playfair Display', 'Noto Serif SC', 'STSong', 'Songti SC', serif;
       font-weight: 400;
       font-size: clamp(1.6rem, 4vw, 3rem);
       color: #FFFFFF;
@@ -157,7 +154,7 @@
       align-items: center;
       gap: 6px;
       padding: 12px 14px;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
       font-size: 12px;
       font-weight: 300;
       color: #FFFFFF;
@@ -210,7 +207,7 @@
       width: 100%;
       min-height: 160px;
       padding: 16px 18px;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
       font-size: 15px;
       font-weight: 300;
       color: #FFFFFF;
@@ -262,7 +259,7 @@
     .diary__submit-btn {
       width: 100%;
       padding: 14px 0;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
       font-size: 14px;
       font-weight: 400;
       letter-spacing: 0.08em;
@@ -324,7 +321,7 @@
       left: 50%;
       transform: translateX(-50%) translateY(-120px);
       padding: 12px 28px;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
       font-size: 13px;
       font-weight: 300;
       letter-spacing: 0.04em;
@@ -391,7 +388,7 @@
     }
 
     .diary__dialog-title {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Playfair Display', 'Noto Serif SC', 'STSong', 'Songti SC', serif;
       font-size: 1.1rem;
       font-weight: 500;
       color: #3C2E2A;
@@ -414,7 +411,7 @@
     .diary__dialog-btn {
       flex: 1;
       padding: 10px 0;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
       font-size: 13px;
       font-weight: 400;
       letter-spacing: 0.06em;
@@ -569,7 +566,7 @@
     <p class="diary__subtitle">Mood Diary</p>
 
     <div class="diary__section">
-      <p class="diary__section-label">今天的心情</p>
+      <p class="diary__section-label">今天的心�?/p>
       <div class="diary__emotions" id="emotion-buttons">
         <button
           class="diary__emotion-btn"
@@ -579,7 +576,7 @@
         >
           <span class="diary__emotion-emoji">&#x1F60A;</span>
           <span class="diary__emotion-label">愉悦</span>
-          <span class="diary__emotion-score">5分</span>
+          <span class="diary__emotion-score">5�?/span>
         </button>
         <button
           class="diary__emotion-btn"
@@ -589,7 +586,7 @@
         >
           <span class="diary__emotion-emoji">&#x1F610;</span>
           <span class="diary__emotion-label">平静</span>
-          <span class="diary__emotion-score">4分</span>
+          <span class="diary__emotion-score">4�?/span>
         </button>
         <button
           class="diary__emotion-btn"
@@ -599,7 +596,7 @@
         >
           <span class="diary__emotion-emoji">&#x1F61E;</span>
           <span class="diary__emotion-label">低落</span>
-          <span class="diary__emotion-score">3分</span>
+          <span class="diary__emotion-score">3�?/span>
         </button>
         <button
           class="diary__emotion-btn"
@@ -609,7 +606,7 @@
         >
           <span class="diary__emotion-emoji">&#x1F620;</span>
           <span class="diary__emotion-label">烦躁</span>
-          <span class="diary__emotion-score">2分</span>
+          <span class="diary__emotion-score">2�?/span>
         </button>
         <button
           class="diary__emotion-btn"
@@ -619,7 +616,7 @@
         >
           <span class="diary__emotion-emoji">&#x1F634;</span>
           <span class="diary__emotion-label">疲惫</span>
-          <span class="diary__emotion-score">1分</span>
+          <span class="diary__emotion-score">1�?/span>
         </button>
       </div>
     </div>
@@ -630,11 +627,11 @@
         <textarea
           class="diary__textarea"
           id="diary-content"
-          placeholder="今天发生了什么？写下你想记住的一切……"
+          placeholder="今天发生了什么？写下你想记住的一切…�?
           maxlength="200"
           rows="5"
         ></textarea>
-        <p class="diary__char-count" id="char-count">剩余 200 字</p>
+        <p class="diary__char-count" id="char-count">剩余 200 �?/p>
       </div>
     </div>
 
@@ -682,13 +679,11 @@
       var confirmOk = document.getElementById('confirm-ok');
       var infoBar = document.getElementById('info-bar');
 
-      /* ───────── 状态变量 ───────── */
-      var selectedEmotion = null;   // 当前选中的心情分数
-      var pendingSave = false;       // 是否等待覆盖确认
-      var toastTimer = null;         // Toast 自动隐藏定时器
-
+      /* ───────── 状态变�?───────── */
+      var selectedEmotion = null;   // 当前选中的心情分�?      var pendingSave = false;       // 是否等待覆盖确认
+      var toastTimer = null;         // Toast 自动隐藏定时�?
       /**
-       * 获取今天的 localStorage 键名
+       * 获取今天�?localStorage 键名
        * 格式：xinyu_diary_YYYY-MM-DD
        * @returns {string}
        */
@@ -714,8 +709,7 @@
 
       /**
        * 将日记记录保存到 localStorage
-       * @param {string} dateStr - 日期字符串
-       * @param {number} emotionValue - 心情分值 (1-5)
+       * @param {string} dateStr - 日期字符�?       * @param {number} emotionValue - 心情分�?(1-5)
        * @param {string} content - 日记内容
        * @returns {boolean} 是否保存成功
        */
@@ -737,8 +731,7 @@
       }
 
       /**
-       * 从 localStorage 加载今天的日记记录
-       * @returns {object|null} 记录对象或 null
+       * �?localStorage 加载今天的日记记�?       * @returns {object|null} 记录对象�?null
        */
       function loadTodayRecord() {
         try {
@@ -757,8 +750,7 @@
       }
 
       /**
-       * 检查今天是否已有记录
-       * @returns {boolean}
+       * 检查今天是否已有记�?       * @returns {boolean}
        */
       function hasTodayRecord() {
         return loadTodayRecord() !== null;
@@ -769,7 +761,7 @@
        */
       function updateCharCount() {
         var remaining = 200 - diaryContent.value.length;
-        charCount.textContent = '剩余 ' + remaining + ' 字';
+        charCount.textContent = '剩余 ' + remaining + ' �?;
 
         if (remaining <= 30) {
           charCount.classList.add('diary__char-count--warn');
@@ -781,8 +773,7 @@
       /**
        * 显示 Toast 通知
        * @param {string} message - 提示文字
-       * @param {boolean} [isError] - 是否为错误提示
-       */
+       * @param {boolean} [isError] - 是否为错误提�?       */
       function showToast(message, isError) {
         if (toastTimer) {
           clearTimeout(toastTimer);
@@ -813,8 +804,7 @@
       }
 
       /**
-       * 表单验证：确保已选择心情且日记内容非空
-       * @returns {boolean}
+       * 表单验证：确保已选择心情且日记内容非�?       * @returns {boolean}
        */
       function validateForm() {
         if (!selectedEmotion) {
@@ -842,7 +832,7 @@
         var saved = saveDiaryRecord(dateStr, selectedEmotion, content);
 
         if (saved) {
-          showToast('今日心情已记录 &#10003;');
+          showToast('今日心情已记�?&#10003;');
           updateInfoBar();
         } else {
           showToast('保存失败，请稍后重试', true);
@@ -851,8 +841,7 @@
 
       /**
        * 提交入口：先验证表单，检测当天是否已记录
-       * 若已有记录则弹出覆盖确认对话框
-       */
+       * 若已有记录则弹出覆盖确认对话�?       */
       function handleSubmit() {
         if (!validateForm()) return;
 
@@ -876,9 +865,7 @@
       }
 
       /**
-       * 选中某个情绪按钮，更新 UI 状态
-       * @param {number} value - 心情分值
-       */
+       * 选中某个情绪按钮，更�?UI 状�?       * @param {number} value - 心情分�?       */
       function selectEmotion(value) {
         selectedEmotion = value;
 
@@ -896,8 +883,7 @@
       }
 
       /**
-       * 将已有记录恢复到表单中
-       * @param {object} record - 日记记录对象
+       * 将已有记录恢复到表单�?       * @param {object} record - 日记记录对象
        */
       function restoreRecord(record) {
         selectEmotion(record.emotion);
@@ -916,15 +902,14 @@
             1: '&#x1F634; 疲惫'
           };
           var emotionDisplay = emotionNames[record.emotion] || '';
-          infoBar.innerHTML = '今日已记录 &middot; ' + emotionDisplay;
+          infoBar.innerHTML = '今日已记�?&middot; ' + emotionDisplay;
         } else {
           infoBar.innerHTML = '';
         }
       }
 
       /**
-       * 页面初始化：加载已有记录、绑定事件
-       */
+       * 页面初始化：加载已有记录、绑定事�?       */
       function initPage() {
         var todayRecord = loadTodayRecord();
         if (todayRecord) {

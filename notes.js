@@ -107,12 +107,12 @@
 
     var saveBtn = document.createElement('button');
     saveBtn.className = 'notes-panel__btn notes-panel__btn--save';
-    saveBtn.textContent = '保存笔记';
+    saveBtn.textContent = '收好这份心情';
     saveBtn.type = 'button';
 
     var clearBtn = document.createElement('button');
     clearBtn.className = 'notes-panel__btn notes-panel__btn--clear';
-    clearBtn.textContent = '清除笔记';
+    clearBtn.textContent = '轻轻擦去烦恼';
     clearBtn.type = 'button';
 
     actions.appendChild(saveBtn);

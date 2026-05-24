@@ -4,9 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>心情日记 · 心屿 Xinyu</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+  <!--
+    若网络可访问 Google Fonts，可取消注释以下三行获得更佳排版效果：
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+  -->
   <style>
     /* ====== CSS 设计令牌 (Design Tokens) ====== */
     :root {
@@ -40,9 +43,9 @@
       --emotion-tired:   rgba(232, 224, 240, 0.25);
 
       /* 排版 */
-      --font-sans:  'Inter', sans-serif;
-      --font-serif: 'Crimson Text', 'Playfair Display', serif;
-      --font-display: 'Playfair Display', serif;
+      --font-sans:  'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+      --font-serif: 'Crimson Text', 'Playfair Display', 'Noto Serif SC', 'STSong', 'Songti SC', 'SimSun', serif;
+      --font-display: 'Playfair Display', 'Noto Serif SC', 'STSong', 'Songti SC', serif;
 
       --text-xs:   0.625rem;
       --text-sm:   0.75rem;
@@ -428,6 +431,33 @@
       color: var(--color-subtle);
       letter-spacing: 0.12em;
       margin-bottom: 28px;
+    }
+
+    .mood-weather-bar {
+      display: none;
+    }
+
+    .mood-card__weather {
+      font-size: var(--text-sm);
+      font-weight: 300;
+      color: var(--color-subtle);
+      opacity: 0.6;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .mood-card__weather--loading {
+      animation: fadeIn 1.5s ease-in-out infinite alternate;
+    }
+
+    .mood-card__weather--error {
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .mood-card__weather--error:hover {
+      opacity: 0.8;
     }
 
     .mood-weather-sticker {
@@ -1122,7 +1152,7 @@
       <a class="poetic-nav__item poetic-nav__item--active" href="mood.html">
         / 心情日记 /<span class="poetic-nav__en">mood diary</span>
       </a>
-      <a class="poetic-nav__item" href="#" role="button" aria-disabled="true" title="即将上线">
+      <a class="poetic-nav__item" href="treehole.html">
         / 回声树洞 /<span class="poetic-nav__en">echo hollow</span>
       </a>
       <a class="poetic-nav__item" href="#" role="button" aria-disabled="true" title="即将上线">
@@ -1146,6 +1176,7 @@
         <div class="mood-card__title-wrap">
           <h1 class="mood-card__title">心情日记</h1>
           <span class="mood-card__date" id="title-date"></span>
+          <span class="mood-card__weather mood-card__weather--loading" id="weather-text" aria-live="polite">天气加载中...</span>
         </div>
       </div>
       <p class="mood-card__subtitle">Mood Diary</p>
@@ -1257,6 +1288,7 @@
       var canvasWrap = document.getElementById('canvas-wrap');
       var titleDate = document.getElementById('title-date');
       var weatherSticker = document.getElementById('weather-sticker');
+      var weatherText = document.getElementById('weather-text');
 
       /* ───────── 状态 ───────── */
       var selectedEmotion = 4;
@@ -1264,6 +1296,13 @@
       var chartPointsCache = [];
       var isSaving = false;
       var prevFocusedElement = null;
+
+      /* ───────── 工具函数 ───────── */
+      function escapeHTML(str) {
+        var div = document.createElement('div');
+        div.appendChild(document.createTextNode(str));
+        return div.innerHTML;
+      }
 
       /* ───────── 标题日期 & 天气 ───────── */
 
@@ -1276,9 +1315,181 @@
         return '\u{1F4C5} ' + mm + '/' + dd + ' \u661F\u671F' + days[d];
       }
 
+      /*
+       * WMO 天气码 → 中文描述 + Emoji 图标
+       * 参考: https://open-meteo.com/en/docs#weathervariables
+       */
+      var WMO_MAP = {
+        0:  { desc: '\u6674\u5929',        emoji: '\u2600\uFE0F' },
+        1:  { desc: '\u6674\u95F4\u591A\u4E91', emoji: '\u{1F324}\uFE0F' },
+        2:  { desc: '\u9634\u5929',        emoji: '\u2601\uFE0F' },
+        3:  { desc: '\u591A\u4E91',        emoji: '\u26C5' },
+        45: { desc: '\u96FE',             emoji: '\u{1F32B}\uFE0F' },
+        48: { desc: '\u96FE',             emoji: '\u{1F32B}\uFE0F' },
+        51: { desc: '\u6BDB\u6BDB\u96E8', emoji: '\u{1F326}\uFE0F' },
+        53: { desc: '\u5C0F\u96E8',       emoji: '\u{1F326}\uFE0F' },
+        55: { desc: '\u4E2D\u96E8',       emoji: '\u{1F327}\uFE0F' },
+        61: { desc: '\u96E8',             emoji: '\u{1F327}\uFE0F' },
+        63: { desc: '\u4E2D\u96E8',       emoji: '\u{1F327}\uFE0F' },
+        65: { desc: '\u5927\u96E8',       emoji: '\u{1F327}\uFE0F' },
+        71: { desc: '\u96EA',             emoji: '\u{1F328}\uFE0F' },
+        73: { desc: '\u4E2D\u96EA',       emoji: '\u{1F328}\uFE0F' },
+        75: { desc: '\u5927\u96EA',       emoji: '\u2744\uFE0F' },
+        80: { desc: '\u9635\u96E8',       emoji: '\u{1F327}\uFE0F' },
+        81: { desc: '\u9635\u96E8',       emoji: '\u{1F327}\uFE0F' },
+        82: { desc: '\u66B4\u96E8',       emoji: '\u26C8\uFE0F' },
+        95: { desc: '\u96F7\u66B4',       emoji: '\u26C8\uFE0F' },
+        96: { desc: '\u96F7\u66B4',       emoji: '\u26C8\uFE0F' },
+        99: { desc: '\u96F7\u66B4',       emoji: '\u26C8\uFE0F' }
+      };
+
+      function getWeatherInfo(code) {
+        return WMO_MAP[code] || { desc: '\u672A\u77E5', emoji: '\u2600\uFE0F' };
+      }
+
+      /* ───────── 天气缓存 ───────── */
+      var WEATHER_CACHE_KEY = 'xinyu_weather_cache';
+      var WEATHER_CACHE_TTL = 30 * 60 * 1000;
+
+      function getCachedWeather() {
+        try {
+          var raw = localStorage.getItem(WEATHER_CACHE_KEY);
+          if (!raw) return null;
+          var cache = JSON.parse(raw);
+          if (Date.now() - cache._ts > WEATHER_CACHE_TTL) return null;
+          return cache;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function setCachedWeather(data) {
+        try {
+          data._ts = Date.now();
+          localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify(data));
+        } catch (e) {}
+      }
+
+      /* ───────── 天气渲染 ───────── */
+      function renderWeather(data) {
+        var info = getWeatherInfo(data.weatherCode);
+        weatherSticker.textContent = info.emoji;
+        weatherSticker.title = info.desc;
+
+        weatherText.classList.remove('mood-card__weather--loading');
+        weatherText.classList.remove('mood-card__weather--error');
+        weatherText.textContent = ' \u00B7 ' + info.desc + ' \u00B7 ' + data.temp + '\u00B0C';
+      }
+
+      function renderWeatherLoading() {
+        weatherText.classList.add('mood-card__weather--loading');
+        weatherText.classList.remove('mood-card__weather--error');
+        weatherText.textContent = '\u5929\u6C14\u52A0\u8F7D\u4E2D...';
+      }
+
+      function renderWeatherError() {
+        weatherText.classList.remove('mood-card__weather--loading');
+        weatherText.classList.add('mood-card__weather--error');
+        weatherText.textContent = '\u00B7 \u5929\u6C14\u6682\u4E0D\u53EF\u7528';
+        weatherText.title = '\u70B9\u51FB\u91CD\u8BD5';
+
+        var fallback = ['\u2600\uFE0F', '\u26C5', '\u2601\uFE0F', '\u{1F327}\uFE0F', '\u{1F326}\uFE0F', '\u2600\uFE0F'];
+        weatherSticker.textContent = fallback[Math.floor(Math.random() * fallback.length)];
+
+        weatherText.addEventListener('click', function retryHandler() {
+          weatherText.removeEventListener('click', retryHandler);
+          renderWeatherLoading();
+          initWeather();
+        });
+      }
+
+      /* ───────── 网络请求 ───────── */
+
+      function fetchWithTimeout(url, options, timeoutMs) {
+        var controller = new AbortController();
+        var timer = setTimeout(function () {
+          controller.abort();
+        }, timeoutMs || 8000);
+        var opts = options || {};
+        opts.signal = controller.signal;
+        return fetch(url, opts).then(function (res) {
+          clearTimeout(timer);
+          return res;
+        }, function (err) {
+          clearTimeout(timer);
+          throw err;
+        });
+      }
+
+      function fetchIPLocation() {
+        function tryAPI(url) {
+          return fetchWithTimeout(url, null, 8000)
+            .then(function (res) {
+              if (!res.ok) throw new Error('IP API error: ' + res.status);
+              return res.json();
+            })
+            .then(function (json) {
+              var lat = json.latitude !== undefined ? json.latitude : json.lat;
+              var lon = json.longitude !== undefined ? json.longitude : json.lon;
+              if (lat === undefined || lon === undefined) {
+                throw new Error('IP location missing coordinates');
+              }
+              return { lat: lat, lon: lon };
+            });
+        }
+
+        return tryAPI('https://ipapi.co/json/')
+          .catch(function () {
+            return tryAPI('https://ip-api.com/json/');
+          });
+      }
+
+      function fetchWeatherData(lat, lon) {
+        var url = 'https://api.open-meteo.com/v1/forecast' +
+          '?latitude=' + lat + '&longitude=' + lon +
+          '&current_weather=true&timezone=auto';
+
+        return fetchWithTimeout(url, null, 8000)
+          .then(function (res) {
+            if (!res.ok) throw new Error('Weather API error: ' + res.status);
+            return res.json();
+          })
+          .then(function (json) {
+            var cw = json.current_weather;
+            if (!cw) throw new Error('Missing current_weather in response');
+            return {
+              temp: Math.round(cw.temperature),
+              weatherCode: cw.weathercode
+            };
+          });
+      }
+
+      /* ───────── 主入口 ───────── */
+      function initWeather() {
+        var cached = getCachedWeather();
+        if (cached) {
+          renderWeather(cached);
+          return;
+        }
+
+        renderWeatherLoading();
+
+        fetchIPLocation()
+          .then(function (loc) {
+            return fetchWeatherData(loc.lat, loc.lon);
+          })
+          .then(function (weather) {
+            setCachedWeather(weather);
+            renderWeather(weather);
+          })
+          .catch(function () {
+            renderWeatherError();
+          });
+      }
+
+      /* ───────── 兼容旧接口 ───────── */
       function pickWeather() {
-        var options = ['\u2600\uFE0F', '\u26C5', '\u2601\uFE0F', '\u{1F327}\uFE0F', '\u{1F326}\uFE0F', '\u2600\uFE0F'];
-        return options[Math.floor(Math.random() * options.length)];
+        return ['\u2600\uFE0F', '\u26C5', '\u2601\uFE0F', '\u{1F327}\uFE0F'][Math.floor(Math.random() * 4)];
       }
 
       /* ───────── 数据读写 ───────── */
@@ -1877,7 +2088,7 @@
 
       /* ───────── 初始化 ───────── */
       titleDate.textContent = formatTitleDate();
-      weatherSticker.textContent = pickWeather();
+      initWeather();
       restoreTodayRecord();
       updateInfoBar();
       updateCharCount();

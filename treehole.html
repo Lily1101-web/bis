@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>回声树洞 · 心屿 Xinyu</title>
+  <link rel="icon" href="data:,">
+  <style>
+    /* ====== CSS 设计令牌 ====== */
+    :root {
+      --color-bg:        #F5F5F0;
+      --color-card:      #FDFBF7;
+      --color-nav-bg:    #F8F7F2;
+      --color-text:      #3C2E2A;
+      --color-subtle:    #5A4A42;
+      --color-muted:     #888888;
+      --color-hint:      #A89A8A;
+      --color-border:    #D0D6DC;
+      --color-divider:   #EDE8E2;
+      --color-accent:    #7A8FA6;
+      --color-accent-hover: #6B7F99;
+      --color-green:     #9BB88B;
+      --color-warm-bg:   #F9F6F2;
+      --color-error:     #C06050;
+
+      --font-sans:   'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+      --font-display: 'Playfair Display', 'Noto Serif SC', 'STSong', 'Songti SC', serif;
+
+      --text-xs:   0.625rem;
+      --text-sm:   0.75rem;
+      --text-base: 0.875rem;
+      --text-md:   1rem;
+    }
+
+    /* ====== 全局重置 ====== */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--color-bg);
+      background-attachment: fixed;
+      font-family: var(--font-sans);
+      font-weight: 300;
+      color: var(--color-text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(#D0C8C0 0.5px, transparent 0.5px);
+      background-size: 24px 24px;
+      opacity: 0.3;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ====== 动画关键帧 ====== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes waveFlow {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 0.7; }
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    /* ====== Reduced Motion ====== */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* ====== 全局 Focus-Visible ====== */
+    :focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    /* ====== Poetic Navigation ====== */
+    .poetic-nav {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 36px 24px 0;
+      background: var(--color-nav-bg);
+      z-index: 1;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .poetic-nav__top-line {
+      font-size: 9px;
+      font-weight: 300;
+      letter-spacing: 3px;
+      color: var(--color-muted);
+      opacity: 0.7;
+      text-transform: lowercase;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .poetic-nav__brand-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 640px;
+    }
+
+    .poetic-nav__brand {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 400;
+      color: #2C2C2C;
+      letter-spacing: 0.08em;
+      line-height: 1;
+    }
+
+    .poetic-nav__module {
+      font-size: 11px;
+      font-weight: 300;
+      color: var(--color-muted);
+      opacity: 0.8;
+      letter-spacing: 0.1em;
+      line-height: 1;
+      padding-bottom: 2px;
+    }
+
+    .poetic-nav__items {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 24px;
+      padding-bottom: 40px;
+    }
+
+    .poetic-nav__item {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      color: #6A6A6A;
+      opacity: 0.35;
+      cursor: pointer;
+      padding: 6px 4px;
+      transition: opacity 0.2s ease, color 0.2s ease;
+      text-transform: lowercase;
+      border-left: 3px solid transparent;
+      text-decoration: none;
+    }
+
+    .poetic-nav__item:hover {
+      opacity: 1;
+      color: var(--color-accent);
+    }
+
+    .poetic-nav__item--active {
+      color: var(--color-green);
+      opacity: 1;
+      font-weight: 400;
+      border-left: 3px solid var(--color-green);
+      padding-left: 12px;
+    }
+
+    .poetic-nav__item--active .poetic-nav__en {
+      color: var(--color-green);
+      opacity: 1;
+    }
+
+    .poetic-nav__en {
+      display: block;
+      font-size: 8px;
+      font-weight: 300;
+      letter-spacing: 1px;
+      color: #6A6A6A;
+      opacity: 0.35;
+      margin-top: 3px;
+      transition: opacity 0.2s ease, color 0.2s ease;
+      text-transform: lowercase;
+    }
+
+    .poetic-nav__item:hover .poetic-nav__en {
+      color: var(--color-accent);
+      opacity: 1;
+    }
+
+    /* ====== 主内容区域 ====== */
+    .treehole-main {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 24px 60px;
+    }
+
+    .treehole-card {
+      width: 100%;
+      max-width: 720px;
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      padding: 2rem;
+      animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+
+    /* ====== 装饰区域 ====== */
+    .treehole-decoration {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .treehole-decoration__wave {
+      width: 120px;
+      height: 32px;
+      animation: waveFlow 5s ease-in-out infinite;
+    }
+
+    .treehole-decoration__diamond {
+      font-size: 10px;
+      color: var(--color-hint);
+      margin-top: 4px;
+      opacity: 0.6;
+    }
+
+    /* ====== 标题区域 ====== */
+    .treehole-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .treehole-header__title {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 400;
+      color: #2C2C2C;
+      letter-spacing: 0.08em;
+      line-height: 1.3;
+    }
+
+    .treehole-header__subtitle {
+      font-size: 11px;
+      font-weight: 300;
+      color: var(--color-muted);
+      letter-spacing: 2px;
+      text-transform: lowercase;
+      margin-top: 6px;
+      opacity: 0.7;
+    }
+
+    /* ====== 留言列表 ====== */
+    .treehole-messages {
+      margin-bottom: 40px;
+    }
+
+    .treehole-messages__empty {
+      text-align: center;
+      padding: 48px 24px;
+      color: var(--color-hint);
+      font-size: var(--text-base);
+      line-height: 1.8;
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    .treehole-messages__empty-icon {
+      font-size: 32px;
+      display: block;
+      margin-bottom: 12px;
+      opacity: 0.5;
+    }
+
+    .treehole-message {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--color-divider);
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    .treehole-message:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .treehole-message__user {
+      background: var(--color-warm-bg);
+      padding: 14px 16px;
+      position: relative;
+      font-size: var(--text-base);
+      line-height: 1.7;
+      color: var(--color-text);
+    }
+
+    .treehole-message__user::before {
+      content: '\201C';
+      font-family: var(--font-display);
+      font-size: 28px;
+      color: var(--color-hint);
+      opacity: 0.5;
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      line-height: 1;
+    }
+
+    .treehole-message__reply {
+      padding: 14px 16px 14px 16px;
+      margin-top: 10px;
+      border-left: 2px solid var(--color-green);
+      font-size: var(--text-base);
+      line-height: 1.7;
+      color: var(--color-subtle);
+      font-style: italic;
+    }
+
+    .treehole-message__reply-sprout {
+      font-size: 11px;
+      opacity: 0.5;
+    }
+
+    .treehole-message__time {
+      text-align: right;
+      font-size: 10px;
+      color: var(--color-hint);
+      margin-top: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ====== 输入区域 ====== */
+    .treehole-composer {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .treehole-composer__label {
+      font-size: var(--text-sm);
+      font-weight: 400;
+      color: var(--color-subtle);
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    .treehole-composer__textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 12px;
+      font-family: var(--font-sans);
+      font-size: var(--text-base);
+      font-weight: 300;
+      color: var(--color-text);
+      background: transparent;
+      border: 1px solid var(--color-border);
+      resize: vertical;
+      transition: border-color 0.2s ease;
+      line-height: 1.7;
+    }
+
+    .treehole-composer__textarea:focus {
+      outline: none;
+      border-color: var(--color-accent);
+    }
+
+    .treehole-composer__textarea::placeholder {
+      color: var(--color-hint);
+      opacity: 0.6;
+    }
+
+    .treehole-composer__footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .treehole-composer__count {
+      font-size: 10px;
+      color: var(--color-hint);
+      letter-spacing: 0.5px;
+    }
+
+    .treehole-composer__count--over {
+      color: var(--color-error);
+    }
+
+    .treehole-composer__submit {
+      padding: 10px 28px;
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: 400;
+      color: #FFFFFF;
+      background: var(--color-accent);
+      border: none;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .treehole-composer__submit:hover {
+      background: var(--color-accent-hover);
+      transform: scale(0.97);
+    }
+
+    .treehole-composer__submit:active {
+      transform: scale(0.95);
+    }
+
+    .treehole-composer__submit:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* ====== AI 加载指示器 ====== */
+    .treehole-composer__loading {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 10px 0;
+      font-size: var(--text-sm);
+      color: var(--color-accent);
+      letter-spacing: 1px;
+    }
+
+    .treehole-composer__loading--visible {
+      display: flex;
+    }
+
+    .treehole-composer__loading-dots {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .treehole-composer__loading-dot {
+      width: 5px;
+      height: 5px;
+      background: var(--color-accent);
+      animation: dotPulse 1.4s ease-in-out infinite;
+    }
+
+    .treehole-composer__loading-dot:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .treehole-composer__loading-dot:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    /* ====== Toast 通知 ====== */
+    .treehole-toast {
+      position: fixed;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%) translateY(0);
+      background: var(--color-text);
+      color: #FDFBF7;
+      padding: 10px 24px;
+      font-size: var(--text-sm);
+      letter-spacing: 1px;
+      z-index: 100;
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      pointer-events: none;
+    }
+
+    .treehole-toast--visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-10px);
+      pointer-events: auto;
+    }
+
+    /* ====== Footer ====== */
+    .site-footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 32px 24px 40px;
+    }
+
+    .site-footer__text {
+      font-size: 9px;
+      font-weight: 300;
+      letter-spacing: 3px;
+      color: var(--color-muted);
+      opacity: 0.5;
+      text-transform: uppercase;
+    }
+
+    .poetic-verse {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-style: italic;
+      color: var(--color-hint);
+      opacity: 0.5;
+      padding-bottom: 32px;
+    }
+
+    /* ====== 响应式 ====== */
+    @media (max-width: 640px) {
+      .poetic-nav {
+        padding: 24px 16px 0;
+      }
+
+      .poetic-nav__brand {
+        font-size: 24px;
+      }
+
+      .poetic-nav__items {
+        gap: 2px;
+        padding-bottom: 28px;
+      }
+
+      .poetic-nav__item {
+        font-size: 11px;
+        letter-spacing: 1px;
+        padding: 4px 2px;
+      }
+
+      .treehole-card {
+        width: 94%;
+        padding: 1.25rem;
+      }
+
+      .treehole-header__title {
+        font-size: 26px;
+      }
+
+      .treehole-composer__textarea {
+        font-size: 14px;
+      }
+
+      .treehole-message__user,
+      .treehole-message__reply {
+        font-size: var(--text-sm);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ====== 顶部诗意导航栏 ====== -->
+  <nav class="poetic-nav" aria-label="主导航">
+    <p class="poetic-nav__top-line">where memories find their shore</p>
+    <div class="poetic-nav__brand-row">
+      <span class="poetic-nav__brand">心屿 ·</span>
+      <span class="poetic-nav__module">回声树洞</span>
+    </div>
+    <div class="poetic-nav__items">
+      <a class="poetic-nav__item" href="index.html">
+        / 潮汐书简 /<span class="poetic-nav__en">tides &amp; letters</span>
+      </a>
+      <a class="poetic-nav__item" href="mood.html">
+        / 情绪潮汐 /<span class="poetic-nav__en">mood tides</span>
+      </a>
+      <span class="poetic-nav__item poetic-nav__item--active">
+        / 回声树洞 /<span class="poetic-nav__en">echo hollow</span>
+      </span>
+      <span class="poetic-nav__item">
+        / 心岛测度 /<span class="poetic-nav__en">isle measure</span>
+      </span>
+      <span class="poetic-nav__item">
+        / 我的港湾 /<span class="poetic-nav__en">my haven</span>
+      </span>
+    </div>
+  </nav>
+
+  <!-- ====== 主内容区域 ====== -->
+  <main class="treehole-main">
+    <div class="treehole-card">
+      <!-- 装饰波浪线 + 菱形 -->
+      <div class="treehole-decoration">
+        <svg class="treehole-decoration__wave" viewBox="0 0 120 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 16 Q15 4 30 16 Q45 28 60 16 Q75 4 90 16 Q105 28 120 16" stroke="#D0D6DC" stroke-width="0.8" fill="none"/>
+          <path d="M0 20 Q15 8 30 20 Q45 32 60 20 Q75 8 90 20 Q105 32 120 20" stroke="#D0D6DC" stroke-width="0.5" fill="none" opacity="0.5"/>
+        </svg>
+        <span class="treehole-decoration__diamond" aria-hidden="true">&#9670;</span>
+      </div>
+
+      <!-- 标题 -->
+      <header class="treehole-header">
+        <h1 class="treehole-header__title">树洞 · 回声</h1>
+        <p class="treehole-header__subtitle">Treehole Whispers</p>
+      </header>
+
+      <!-- 留言列表 -->
+      <section class="treehole-messages" id="treehole-messages" aria-label="留言列表"></section>
+
+      <!-- 输入区域 -->
+      <div class="treehole-composer">
+        <p class="treehole-composer__label">你的匿名倾诉</p>
+        <textarea
+          class="treehole-composer__textarea"
+          id="treehole-textarea"
+          placeholder="在这里写下你想说的话..."
+          maxlength="200"
+          aria-label="留言输入框"
+        ></textarea>
+        <div class="treehole-composer__footer">
+          <span class="treehole-composer__count" id="treehole-char-count">0 / 200 字</span>
+          <button class="treehole-composer__submit" id="treehole-submit" type="button">匿名倾诉</button>
+        </div>
+        <div class="treehole-composer__loading" id="treehole-loading">
+          <span>AI 正在倾听...</span>
+          <span class="treehole-composer__loading-dots">
+            <span class="treehole-composer__loading-dot"></span>
+            <span class="treehole-composer__loading-dot"></span>
+            <span class="treehole-composer__loading-dot"></span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p class="site-footer__text">VOL. I — EDITION OF MAY 2026</p>
+  </footer>
+  <p class="poetic-verse">"every whisper finds its echo."</p>
+
+  <!-- Toast -->
+  <div class="treehole-toast" id="treehole-toast" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'treehole_messages';
+      var MAX_CHARS = 200;
+
+      /*
+       * ========================================
+       * 小米 MiMo API 配置
+       *
+       * 注意：API Key 仅用于前端演示，生产环境应移至后端代理
+       * ========================================
+       */
+      var API_KEY = 'sk-cj7xct509oybrljkxnp1ziwete1rwk8ggs59eh21ipys1ufh';
+      var API_ENDPOINT = 'https://token-plan-cn.xiaomimimo.com/v1';
+      var API_MODEL = 'mimo-v2-pro';
+      var API_TIMEOUT_MS = 10000;
+
+      var SYSTEM_PROMPT = '你是"心屿"树洞的陪伴者，一个温暖、诗意、善解人意的心理陪伴者。请根据用户的留言内容，生成一段50-100字的独特回复，包含共情共鸣、情绪命名、以及一句小而可行的行动建议。回复要真诚、不重复、有个性，像朋友聊天一样自然，避免说教和套话。';
+
+      /*
+       * ========================================
+       * fetchAIReply (userMessage) — 真实 AI API 调用
+       *
+       * 调用小米 MiMo 大模型生成 AI 回复
+       * 失败时抛出错误，由调用方决定降级策略
+       * ========================================
+       */
+      async function fetchAIReply(userMessage) {
+        var controller = new AbortController();
+        var timeoutId = setTimeout(function () {
+          controller.abort();
+        }, API_TIMEOUT_MS);
+
+        try {
+          var response = await fetch(API_ENDPOINT + '/chat/completions', {
+            method: 'POST',
+            headers: {
+              'Authorization': 'Bearer ' + API_KEY,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              model: API_MODEL,
+              messages: [
+                { role: 'system', content: SYSTEM_PROMPT },
+                { role: 'user', content: userMessage }
+              ]
+            }),
+            signal: controller.signal
+          });
+
+          clearTimeout(timeoutId);
+
+          if (!response.ok) {
+            var statusCode = response.status;
+            var statusText = response.statusText;
+
+            var errorBody = '';
+            try {
+              var errorJson = await response.json();
+              errorBody = JSON.stringify(errorJson);
+            } catch (e) {
+              try {
+                errorBody = await response.text();
+              } catch (e2) {
+                errorBody = '(无法读取响应体)';
+              }
+            }
+
+            var httpErrMsg = 'HTTP ' + statusCode + ' ' + statusText;
+            console.error('[fetchAIReply] ' + httpErrMsg);
+            console.error('[fetchAIReply] 响应体: ' + errorBody);
+
+            if (statusCode === 401) {
+              console.error('[fetchAIReply] ⚠️ API Key 无效或已过期，请检查 API_KEY 变量');
+            } else if (statusCode === 403) {
+              console.error('[fetchAIReply] ⚠️ 无权访问，检查 API Key 权限或额度');
+            } else if (statusCode === 429) {
+              console.error('[fetchAIReply] ⚠️ 请求频率超限，请稍后重试');
+            } else if (statusCode >= 500) {
+              console.error('[fetchAIReply] ⚠️ 服务器内部错误，请稍后重试');
+            }
+
+            console.error('[fetchAIReply] 将使用本地关键词匹配作为降级方案');
+            throw new Error(httpErrMsg);
+          }
+
+          var data = await response.json();
+
+          if (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) {
+            var aiContent = data.choices[0].message.content.trim();
+            if (aiContent.length > 0) {
+              console.log('[fetchAIReply] ✅ AI 回复成功 (' + aiContent.length + ' 字): ' + aiContent.substring(0, 40) + '...');
+              return aiContent;
+            }
+          }
+
+          console.error('[fetchAIReply] API 返回格式异常，响应结构: ' + JSON.stringify(data).substring(0, 200));
+          throw new Error('API 返回格式异常: 缺少 choices[0].message.content');
+
+        } catch (error) {
+          clearTimeout(timeoutId);
+
+          if (error.name === 'AbortError') {
+            console.error('[fetchAIReply] 请求超时（' + API_TIMEOUT_MS + 'ms），将使用本地关键词匹配');
+          } else if (error.message && error.message.indexOf('Failed to fetch') !== -1) {
+            console.error('[fetchAIReply] ⚠️ 网络连接失败或 CORS 跨域被拦截');
+            console.error('[fetchAIReply] 可能原因: (1) 浏览器 CORS 策略 (2) API 服务器未返回 Access-Control-Allow-Origin (3) 网络不通');
+          } else if (error.message && error.message.indexOf('HTTP') === 0) {
+          } else {
+            console.error('[fetchAIReply] 错误详情: ' + (error.message || error));
+          }
+
+          throw error;
+        }
+      }
+
+      /*
+       * ========================================
+       * 关键词匹配降级方案（原 generateAIReply 逻辑保留）
+       *
+       * 当 API 调用失败 / 超时 / 离线时自动启用
+       * ========================================
+       */
+      var KEYWORD_REPLIES = {
+        '失眠': '深夜的清醒并不代表孤独。你的身体只是在用自己的节奏呼吸，不必强迫自己入睡。试着把注意力放在脚趾上，慢慢向上放松每一块肌肉，让思绪像云一样飘过而不停留。今晚试试：泡一杯温热的洋甘菊茶，关掉屏幕，听一段白噪音。',
+        '焦虑': '焦虑是大脑在试图保护你，它提醒你有些事情很重要。但请相信，大多数你担心的事情并不会真的发生。把手放在胸口，感受心跳的节奏，告诉自己"此刻我是安全的"。试试：拿出一张纸，写下所有让你焦虑的事，然后在旁边画一个小太阳。',
+        '孤独': '孤独和独处不同——孤独是一种渴望连接的感觉。世界上有很多人也在寻找同频的回应，你并不奇怪，只是还没有遇到。有些陪伴来自远方的星光，虽然看不见但一直在。试试：今天给一个久未联系的朋友发一条简短的信息，哪怕只是"最近好吗？"',
+        '拖延': '拖延不是懒，而是你的内心在抗拒某件事背后的压力或恐惧。试着把任务拆成最小的第一步——不是"写完报告"，而是"打开文档，写一行标题"。完成微小的一步后，给自己一个认真的肯定。试试：设定一个 5 分钟的计时器，只做五分钟，之后可以停下来。',
+        '压力': '压力像一根绷紧的弦，适当的张力能奏出好听的音乐，但太紧会断裂。你需要找到自己的"松弦时刻"。感受此刻肩膀是否耸起、牙关是否紧咬，然后有意识地放松它们。试试：找一个安静角落，用 4-7-8 呼吸法——吸气 4 秒，屏息 7 秒，呼气 8 秒，重复三次。',
+        '失恋': '失去一段关系的感觉，像是在心里搬走了一件很重的家具——空间空了，但阳光也会照进来。允许自己难过，哭泣也是一种释放，不需要急着"好起来"。每段关系都曾是你的镜子，照见了你能爱多深。试试：写下三件在这段关系里你为自己骄傲的事。',
+        '迷茫': '迷茫不是迷路，而是站在一片开阔地上，拥有选择的自由。不必急着找答案，有时候方向是在行走中慢慢浮现的。很多人在你这个年龄都有同样的困惑，你并不落后于任何人。试试：闭眼想象五年后理想的一天，从早上醒来到晚上入睡，细节越多越好。',
+        '愤怒': '愤怒是一团火，它可以灼伤你，也可以成为照亮边界的光。承认你的愤怒——它是合理的，它告诉你某些东西越界了。深呼吸，把愤怒想象成身体里的一种颜色，观察它而不被它控制。试试：用力捏一个压力球或枕头，把情绪从身体里释放出来。',
+        '自卑': '你看到的"不如别人"，往往是拿自己的日常去对比别人的高光时刻。每个人都有自己看不见的挣扎。你的价值不取决于任何外在标准——你存在，所以你值得。试试：晚上睡前，对着镜子说出三个你欣赏自己的地方，哪怕声音很小。',
+        '内耗': '你的大脑像一台开了太多标签页的电脑，鸣响着消耗能量。过度思考是聪明人的特质，但也需要学会"关机"。把纠缠的念头写下来，让它们从脑海里搬到纸上，你会发现它们并没有那么大。试试：列出此刻占据你内心的三件事，给每件事取一个天气的名字（如"阵雨""多云转晴"）。',
+        '疲惫': '这种疲惫可能不只是身体上的——长期的情绪劳动和隐藏的感受会消耗一个人很多力量。给自己放一个真正的假期，哪怕只有半天，不做"应该"做的事，只做让身体放松的事。试试：今天提前一小时上床，把手机放在另一个房间。',
+        '委屈': '委屈是一种没有被看见的难过。你的感觉是真实且重要的，不需要为它道歉。试着把心里的委屈像讲故事一样说给自己听，你会发现那个讲述者的自己是如此坚强。试试：找一支笔，把"我委屈的是……"写满半页纸，然后把它折成一只纸船。'
+      };
+
+      var GENERIC_REPLY = '听到你的声音了。也许可以试试深呼吸，或者和信任的人聊聊。有些时刻不需要答案，只需要被倾听。记得：你已经做得很好了。试试：给自己倒一杯温水，慢慢喝完它。';
+
+      function fallbackAIReply(message) {
+        var lowerMessage = message.toLowerCase();
+        var keywords = Object.keys(KEYWORD_REPLIES);
+
+        for (var i = 0; i < keywords.length; i++) {
+          if (lowerMessage.indexOf(keywords[i]) !== -1) {
+            return KEYWORD_REPLIES[keywords[i]];
+          }
+        }
+
+        return GENERIC_REPLY;
+      }
+
+      var DEFAULT_MESSAGES = [
+        {
+          id: Date.now() - 172800000,
+          message: '最近总是失眠到凌晨三点，躺在床上脑子停不下来，白天却很疲惫。',
+          reply: '深夜的清醒并不代表孤独。你的身体只是在用自己的节奏呼吸，不必强迫自己入睡。试着把注意力放在脚趾上，慢慢向上放松每一块肌肉，让思绪像云一样飘过而不停留。今晚试试：泡一杯温热的洋甘菊茶，关掉屏幕，听一段白噪音。',
+          timestamp: formatTimestamp(new Date(Date.now() - 172800000))
+        },
+        {
+          id: Date.now() - 86400000,
+          message: '毕业两年了，还是很迷茫，不知道自己要走向哪里。',
+          reply: '迷茫不是迷路，而是站在一片开阔地上，拥有选择的自由。不必急着找答案，有时候方向是在行走中慢慢浮现的。很多人在你这个年龄都有同样的困惑，你并不落后于任何人。试试：闭眼想象五年后理想的一天，从早上醒来到晚上入睡，细节越多越好。',
+          timestamp: formatTimestamp(new Date(Date.now() - 86400000))
+        },
+        {
+          id: Date.now() - 3600000,
+          message: '今天终于完成了搁置很久的绘画，虽然不完美但很开心，想把这个感觉记录下来。',
+          reply: '听到你的声音了。完成一件搁置的事情本身就很了不起——完美是方向，不是目的地。那种"虽然不完美但很开心"的感觉，是最真实的满足。试试：把这幅画贴在你能经常看到的地方，每次经过时都对它微笑一下。',
+          timestamp: formatTimestamp(new Date(Date.now() - 3600000))
+        }
+      ];
+
+      function formatTimestamp(date) {
+        var year = date.getFullYear();
+        var month = String(date.getMonth() + 1).padStart(2, '0');
+        var day = String(date.getDate()).padStart(2, '0');
+        var hours = String(date.getHours()).padStart(2, '0');
+        var minutes = String(date.getMinutes()).padStart(2, '0');
+        return year + '-' + month + '-' + day + ' ' + hours + ':' + minutes;
+      }
+
+      function loadMessages() {
+        var stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+          try {
+            return JSON.parse(stored);
+          } catch (e) {
+            return [];
+          }
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_MESSAGES));
+        return DEFAULT_MESSAGES.slice();
+      }
+
+      function saveMessages(messages) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+      }
+
+      function renderMessages() {
+        var container = document.getElementById('treehole-messages');
+        var messages = loadMessages();
+
+        messages.sort(function (a, b) {
+          return b.id - a.id;
+        });
+
+        if (messages.length === 0) {
+          container.innerHTML =
+            '<div class="treehole-messages__empty">' +
+              '<span class="treehole-messages__empty-icon" aria-hidden="true">&#x1F332;</span>' +
+              '暂无匿名回响，来写下第一声倾诉吧。' +
+            '</div>';
+          return;
+        }
+
+        var html = '';
+        for (var i = 0; i < messages.length; i++) {
+          var msg = messages[i];
+          var escapedMessage = escapeHTML(msg.message);
+          var escapedReply = escapeHTML(msg.reply);
+          var escapedTime = escapeHTML(msg.timestamp);
+
+          html +=
+            '<div class="treehole-message">' +
+              '<div class="treehole-message__user">' + escapedMessage + '</div>' +
+              '<div class="treehole-message__reply">' + escapedReply +
+                ' <span class="treehole-message__reply-sprout" aria-hidden="true">&#x1F331;</span>' +
+              '</div>' +
+              '<p class="treehole-message__time">' + escapedTime + '</p>' +
+            '</div>';
+        }
+
+        container.innerHTML = html;
+      }
+
+      function escapeHTML(str) {
+        var div = document.createElement('div');
+        div.appendChild(document.createTextNode(str));
+        return div.innerHTML;
+      }
+
+      function showToast(text) {
+        var toast = document.getElementById('treehole-toast');
+        toast.textContent = text;
+        toast.classList.add('treehole-toast--visible');
+
+        clearTimeout(toast._timeout);
+        toast._timeout = setTimeout(function () {
+          toast.classList.remove('treehole-toast--visible');
+        }, 2000);
+      }
+
+      async function submitMessage() {
+        var textarea = document.getElementById('treehole-textarea');
+        var message = textarea.value.trim();
+
+        if (!message) {
+          showToast('请写下一句想说的话 ✦');
+          return;
+        }
+
+        if (message.length > MAX_CHARS) {
+          showToast('倾诉已超过 200 字，请精简一些 ✦');
+          return;
+        }
+
+        var submitBtn = document.getElementById('treehole-submit');
+        var loadingEl = document.getElementById('treehole-loading');
+
+        submitBtn.disabled = true;
+        loadingEl.classList.add('treehole-composer__loading--visible');
+
+        var reply;
+        var isFallback = false;
+
+        try {
+          reply = await fetchAIReply(message);
+        } catch (err) {
+          console.error('[submitMessage] API 调用失败，启用本地关键词匹配降级: ' + (err.message || err));
+          reply = fallbackAIReply(message);
+          isFallback = true;
+        }
+
+        var now = new Date();
+        var newMessage = {
+          id: Date.now(),
+          message: message,
+          reply: reply,
+          timestamp: formatTimestamp(now)
+        };
+
+        var messages = loadMessages();
+        messages.push(newMessage);
+        saveMessages(messages);
+
+        renderMessages();
+        textarea.value = '';
+        updateCharCount();
+
+        if (isFallback) {
+          showToast('AI 暂时走神了，树洞为你准备了一段回声 ✦');
+        } else {
+          showToast('你的声音已飘入树洞，回响将至 ✦');
+        }
+
+        submitBtn.disabled = false;
+        loadingEl.classList.remove('treehole-composer__loading--visible');
+      }
+
+      function updateCharCount() {
+        var textarea = document.getElementById('treehole-textarea');
+        var countEl = document.getElementById('treehole-char-count');
+        var submitBtn = document.getElementById('treehole-submit');
+        var current = textarea.value.length;
+
+        countEl.textContent = current + ' / ' + MAX_CHARS + ' 字';
+
+        if (current > MAX_CHARS) {
+          countEl.classList.add('treehole-composer__count--over');
+          submitBtn.disabled = true;
+        } else {
+          countEl.classList.remove('treehole-composer__count--over');
+          submitBtn.disabled = false;
+        }
+      }
+
+      function init() {
+        renderMessages();
+
+        var textarea = document.getElementById('treehole-textarea');
+        var submitBtn = document.getElementById('treehole-submit');
+
+        textarea.addEventListener('input', updateCharCount);
+        submitBtn.addEventListener('click', submitMessage);
+
+        textarea.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+            e.preventDefault();
+            submitMessage();
+          }
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
