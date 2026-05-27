@@ -17,6 +17,8 @@
 
     html {
       scroll-behavior: smooth;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
     }
 
     body {
@@ -28,6 +30,8 @@
       color: #3A3A3A;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
     }
 
     @keyframes fadeInUp {
@@ -667,6 +671,8 @@
       max-width: 600px;
       max-height: 85vh;
       overflow-y: auto;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
       padding: 2rem;
       background: #FDFBF7;
       opacity: 0;
@@ -991,8 +997,8 @@
   </style>
 </head>
 <body>
-  <!-- ====== 顶部诗意导航�?====== -->
-  <nav class="poetic-nav" aria-label="主导�?>
+  <!-- ====== 顶部诗意导航 ====== -->
+  <nav class="poetic-nav" aria-label="主导览">
     <p class="poetic-nav__top-line">where memories find their shore</p>
     <div class="poetic-nav__brand-row">
       <span class="poetic-nav__brand">心屿 ·</span>
@@ -1008,12 +1014,15 @@
       <a class="poetic-nav__item" href="treehole.html">
         / 回声树洞 /<span class="poetic-nav__en">echo hollow</span>
       </a>
-      <span class="poetic-nav__item">
+      <a class="poetic-nav__item" href="quiz.html">
         / 心岛测度 /<span class="poetic-nav__en">isle measure</span>
-      </span>
-      <span class="poetic-nav__item">
+      </a>
+      <a class="poetic-nav__item" href="bottle.html">
+        / 漂流瓶 /<span class="poetic-nav__en">drift bottle</span>
+      </a>
+      <a class="poetic-nav__item" href="profile.html">
         / 我的港湾 /<span class="poetic-nav__en">my haven</span>
-      </span>
+      </a>
     </div>
   </nav>
 
@@ -1027,28 +1036,28 @@
       </div>
       <div class="message-item" data-message-id="1">
         <div class="message-item__content">
-          <span class="message-item__content-zh">今天冥想时感受到了久违的平静�?/span>
-          <span class="message-item__content-en">Breathe in, breathe out �?the simplest rhythm is always the most healing.</span>
+          <span class="message-item__content-zh">今天冥想时感受到了久违的平静。</span>
+          <span class="message-item__content-en">Breathe in, breathe out — the simplest rhythm is always the most healing.</span>
         </div>
         <button class="message-item__delete" type="button" aria-label="删除留言">Delete</button>
       </div>
       <div class="message-item" data-message-id="2">
         <div class="message-item__content">
-          <span class="message-item__content-zh">凌晨三点醒来，窗外的月光很亮�?/span>
+          <span class="message-item__content-zh">凌晨三点醒来，窗外的月光很亮。</span>
           <span class="message-item__content-en">Insomnia has its own kind of poetry.</span>
         </div>
         <button class="message-item__delete" type="button" aria-label="删除留言">Delete</button>
       </div>
       <div class="message-item" data-message-id="3">
         <div class="message-item__content">
-          <span class="message-item__content-zh">终于对老板说了"�?�?/span>
+          <span class="message-item__content-zh">终于对老板说了"不"。</span>
           <span class="message-item__content-en">Setting boundaries isn't losing love, it's finding yourself.</span>
         </div>
         <button class="message-item__delete" type="button" aria-label="删除留言">Delete</button>
       </div>
       <div class="message-item" data-message-id="4">
         <div class="message-item__content">
-          <span class="message-item__content-zh">今天什么也没做，但感觉很好�?/span>
+          <span class="message-item__content-zh">今天什么也没做，但感觉很好。</span>
           <span class="message-item__content-en">Doing nothing is sometimes everything.</span>
         </div>
         <button class="message-item__delete" type="button" aria-label="删除留言">Delete</button>
@@ -1057,7 +1066,7 @@
   </div>
 
   <footer class="site-footer">
-    <p class="site-footer__text">VOL. I �?EDITION OF MAY 2026</p>
+    <p class="site-footer__text">VOL. I — EDITION OF MAY 2026</p>
   </footer>
 
   <p class="poetic-verse">"the sea remembers every shore."</p>
@@ -1073,9 +1082,12 @@
 
   <script src="articles.js"></script>
   <script src="notes.js"></script>
+  <script src="auth.js"></script>
   <script>
     (function () {
       'use strict';
+
+      if (!XinyuAuth.checkLogin()) return;
 
       var list = document.getElementById('message-list');
       if (list) {

@@ -377,9 +377,12 @@
 
   </div>
 
+  <script src="auth.js"></script>
   <script>
     (function () {
       'use strict';
+
+      if (!XinyuAuth.checkLogin()) return;
 
       var input = document.getElementById('feeling-input');
       var inspireBtn = document.getElementById('inspire-btn');

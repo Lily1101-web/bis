@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>心岛测度 · 心屿 Xinyu</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --color-bg:        #F5F5F0;
+      --color-card:      #FDFBF7;
+      --color-nav-bg:    #F8F7F2;
+      --color-text:      #3C2E2A;
+      --color-subtle:    #5A4A42;
+      --color-muted:     #888888;
+      --color-hint:      #A89A8A;
+      --color-border:    #D0D6DC;
+      --color-divider:   #EDE8E2;
+      --color-accent:    #7A8FA6;
+      --color-green:     #9BB88B;
+      --color-warm-bg:   #F9F6F2;
+      --color-decor:     #D4C5B9;
+
+      --font-sans:    'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+      --font-display: 'Playfair Display', 'Noto Serif SC', 'STSong', 'Songti SC', serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--color-bg);
+      background-attachment: fixed;
+      font-family: var(--font-sans);
+      font-weight: 300;
+      color: var(--color-text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(#D0C8C0 0.5px, transparent 0.5px);
+      background-size: 20px 20px;
+      opacity: 0.18;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes waveShimmer {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.7; }
+    }
+
+    @keyframes starGlow {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 0.8; }
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translateY(12px); }
+      50% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-24px); }
+    }
+
+    @keyframes resultReveal {
+      0% { opacity: 0; transform: scale(0.9) translateY(20px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes sparkle {
+      0%, 100% { opacity: 0.3; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    @keyframes leafDrift {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+      50% { transform: translateY(-8px) rotate(5deg); opacity: 1; }
+      100% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    .poetic-nav {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 36px 24px 0;
+      background: var(--color-nav-bg);
+      z-index: 1;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .poetic-nav__top-line {
+      font-size: 9px;
+      font-weight: 300;
+      letter-spacing: 3px;
+      color: var(--color-muted);
+      opacity: 0.7;
+      text-transform: lowercase;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .poetic-nav__brand-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 640px;
+    }
+
+    .poetic-nav__brand {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 400;
+      color: #2C2C2C;
+      letter-spacing: 0.08em;
+      line-height: 1;
+    }
+
+    .poetic-nav__module {
+      font-size: 11px;
+      font-weight: 300;
+      color: var(--color-muted);
+      opacity: 0.8;
+      letter-spacing: 0.1em;
+      line-height: 1;
+      padding-bottom: 2px;
+    }
+
+    .poetic-nav__items {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 24px;
+      padding-bottom: 40px;
+    }
+
+    .poetic-nav__item {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      color: #6A6A6A;
+      opacity: 0.35;
+      cursor: pointer;
+      padding: 6px 4px;
+      transition: opacity 0.2s ease, color 0.2s ease;
+      text-transform: lowercase;
+      border-left: 3px solid transparent;
+      text-decoration: none;
+    }
+
+    .poetic-nav__item:hover {
+      opacity: 1;
+      color: var(--color-accent);
+    }
+
+    .poetic-nav__item--active {
+      color: var(--color-green);
+      opacity: 1;
+      font-weight: 400;
+      border-left: 3px solid var(--color-green);
+      padding-left: 12px;
+    }
+
+    .poetic-nav__item--active .poetic-nav__en {
+      color: var(--color-green);
+      opacity: 1;
+    }
+
+    .poetic-nav__en {
+      display: block;
+      font-size: 8px;
+      font-weight: 300;
+      letter-spacing: 1px;
+      color: #6A6A6A;
+      opacity: 0.35;
+      margin-top: 3px;
+      transition: opacity 0.2s ease, color 0.2s ease;
+      text-transform: lowercase;
+    }
+
+    .poetic-nav__item:hover .poetic-nav__en {
+      color: var(--color-accent);
+      opacity: 1;
+    }
+
+    .page-main {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 48px 24px 80px;
+    }
+
+    .quiz-card {
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      max-width: 560px;
+      width: 100%;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .profile-decoration {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 28px;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .profile-decoration__waves {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+    }
+
+    .profile-decoration__wave {
+      height: 1px;
+      background: var(--color-decor);
+      animation: waveShimmer 5s ease-in-out infinite;
+    }
+
+    .profile-decoration__wave--top {
+      width: 60px;
+    }
+
+    .profile-decoration__wave--bottom {
+      width: 40px;
+      animation-delay: 0.4s;
+    }
+
+    .profile-decoration__diamond {
+      color: var(--color-green);
+      font-size: 10px;
+      line-height: 1;
+      margin-top: 6px;
+      animation: starGlow 4s ease-in-out infinite;
+    }
+
+    .quiz-intro {
+      text-align: center;
+      animation: fadeInUp 1s ease-out 0.1s both;
+    }
+
+    .quiz-intro__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 4vw, 1.8rem);
+      font-weight: 400;
+      color: #2C2C2C;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+
+    .quiz-intro__sub {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--color-subtle);
+      line-height: 1.7;
+      max-width: 400px;
+      margin: 0 auto 32px;
+    }
+
+    .quiz-intro__start {
+      display: inline-block;
+      padding: 12px 36px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: #fff;
+      background: var(--color-accent);
+      border: none;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .quiz-intro__start:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+
+    .quiz-progress {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 28px;
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    .quiz-progress__bar {
+      flex: 1;
+      height: 4px;
+      background: var(--color-divider);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .quiz-progress__fill {
+      height: 100%;
+      background: var(--color-green);
+      border-radius: 2px;
+      transition: width 0.5s ease;
+    }
+
+    .quiz-progress__text {
+      font-size: 0.7rem;
+      font-weight: 300;
+      color: var(--color-muted);
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    .quiz-question {
+      animation: fadeInUp 0.5s ease-out;
+    }
+
+    .quiz-question__number {
+      font-size: 0.7rem;
+      font-weight: 300;
+      color: var(--color-hint);
+      letter-spacing: 2px;
+      text-transform: lowercase;
+      margin-bottom: 10px;
+    }
+
+    .quiz-question__text {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: #2C2C2C;
+      line-height: 1.6;
+      letter-spacing: 0.02em;
+      margin-bottom: 24px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 20px;
+      background: transparent;
+      border: 1px solid var(--color-border);
+      border-radius: 40px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+      text-align: left;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--color-text);
+      line-height: 1.5;
+    }
+
+    .quiz-option:hover {
+      background: rgba(0, 0, 0, 0.03);
+      border-color: var(--color-hint);
+    }
+
+    .quiz-option--selected {
+      border-color: var(--color-green);
+      background: rgba(155, 184, 139, 0.1);
+    }
+
+    .quiz-option__label {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--color-muted);
+      flex-shrink: 0;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .quiz-option--selected .quiz-option__label {
+      border-color: var(--color-green);
+      background: var(--color-green);
+      color: #fff;
+    }
+
+    .quiz-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .quiz-nav__btn {
+      padding: 10px 28px;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
+      border: none;
+    }
+
+    .quiz-nav__btn--prev {
+      background: transparent;
+      border: 1px solid var(--color-border);
+      color: var(--color-muted);
+    }
+
+    .quiz-nav__btn--prev:hover {
+      background: rgba(0, 0, 0, 0.03);
+      border-color: var(--color-hint);
+      color: var(--color-text);
+    }
+
+    .quiz-nav__btn--next {
+      background: var(--color-accent);
+      color: #fff;
+      margin-left: auto;
+    }
+
+    .quiz-nav__btn--next:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+
+    .quiz-nav__btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .quiz-result {
+      text-align: center;
+      animation: resultReveal 0.8s ease-out;
+    }
+
+    .quiz-result__icon {
+      font-size: 3.5rem;
+      line-height: 1;
+      margin-bottom: 16px;
+      animation: leafDrift 4s ease-in-out infinite;
+      display: inline-block;
+    }
+
+    .quiz-result__type {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+      font-weight: 400;
+      color: #2C2C2C;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .quiz-result__poem {
+      font-size: 0.85rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--color-hint);
+      line-height: 1.7;
+      margin-bottom: 24px;
+      letter-spacing: 0.04em;
+    }
+
+    .quiz-result__desc {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--color-subtle);
+      line-height: 1.8;
+      max-width: 420px;
+      margin: 0 auto 28px;
+      text-align: left;
+    }
+
+    .quiz-result__advice-title {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: #2C2C2C;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .quiz-result__advice {
+      list-style: none;
+      margin-bottom: 32px;
+      text-align: left;
+    }
+
+    .quiz-result__advice li {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: var(--color-subtle);
+      line-height: 1.7;
+      padding: 8px 0;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .quiz-result__advice li::before {
+      content: '🌿';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      font-size: 0.75rem;
+    }
+
+    .quiz-result__actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .quiz-result__btn {
+      padding: 10px 24px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+
+    .quiz-result__btn--save {
+      background: var(--color-green);
+      color: #fff;
+      border: none;
+    }
+
+    .quiz-result__btn--save:hover {
+      opacity: 0.85;
+    }
+
+    .quiz-result__btn--retry {
+      background: transparent;
+      border: 1px solid var(--color-border);
+      color: var(--color-text);
+    }
+
+    .quiz-result__btn--retry:hover {
+      background: rgba(0, 0, 0, 0.03);
+      border-color: var(--color-hint);
+    }
+
+    .quiz-result__btn--home {
+      background: transparent;
+      border: 1px solid var(--color-border);
+      color: var(--color-muted);
+    }
+
+    .quiz-result__btn--home:hover {
+      background: rgba(0, 0, 0, 0.03);
+      color: var(--color-text);
+    }
+
+    .quiz-result__sparkles {
+      position: relative;
+      height: 0;
+      overflow: visible;
+    }
+
+    .quiz-result__sparkle {
+      position: absolute;
+      font-size: 0.8rem;
+      animation: sparkle 2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .site-footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding-bottom: 24px;
+      animation: fadeIn 1.4s ease-out 0.6s both;
+    }
+
+    .site-footer__text {
+      font-size: 10px;
+      font-weight: 300;
+      color: var(--color-muted);
+      letter-spacing: 0.06em;
+      opacity: 0.6;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 640px) {
+      .poetic-nav {
+        padding: 28px 20px 0;
+      }
+
+      .poetic-nav__brand {
+        font-size: 22px;
+      }
+
+      .poetic-nav__module {
+        font-size: 10px;
+      }
+
+      .poetic-nav__items {
+        gap: 4px;
+        margin-top: 18px;
+      }
+
+      .poetic-nav__item {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        padding: 5px 3px;
+      }
+
+      .poetic-nav__en {
+        font-size: 7px;
+      }
+
+      .poetic-nav__top-line {
+        font-size: 8px;
+        letter-spacing: 2px;
+      }
+
+      .page-main {
+        padding: 32px 16px 60px;
+      }
+
+      .quiz-card {
+        width: 92%;
+        padding: 1.25rem;
+      }
+
+      .quiz-question__text {
+        font-size: 1.05rem;
+      }
+
+      .quiz-option {
+        padding: 10px 16px;
+        font-size: 0.85rem;
+      }
+
+      .quiz-result__actions {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .quiz-result__btn {
+        width: 100%;
+        max-width: 240px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="poetic-nav" aria-label="主导览">
+    <p class="poetic-nav__top-line">where memories find their shore</p>
+    <div class="poetic-nav__brand-row">
+      <span class="poetic-nav__brand">心屿 ·</span>
+      <span class="poetic-nav__module">心岛测度</span>
+    </div>
+    <div class="poetic-nav__items">
+      <a class="poetic-nav__item" href="index.html">
+        / 潮汐书简 /<span class="poetic-nav__en">tides &amp; letters</span>
+      </a>
+      <a class="poetic-nav__item" href="mood.html">
+        / 情绪潮汐 /<span class="poetic-nav__en">mood tides</span>
+      </a>
+      <a class="poetic-nav__item" href="treehole.html">
+        / 回声树洞 /<span class="poetic-nav__en">echo hollow</span>
+      </a>
+      <span class="poetic-nav__item poetic-nav__item--active">
+        / 心岛测度 /<span class="poetic-nav__en">isle measure</span>
+      </span>
+      <a class="poetic-nav__item" href="bottle.html">
+        / 漂流瓶 /<span class="poetic-nav__en">drift bottle</span>
+      </a>
+      <a class="poetic-nav__item" href="profile.html">
+        / 我的港湾 /<span class="poetic-nav__en">my haven</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="page-main">
+    <div class="quiz-card">
+
+      <div class="profile-decoration" aria-hidden="true">
+        <div class="profile-decoration__waves">
+          <span class="profile-decoration__wave profile-decoration__wave--top"></span>
+          <span class="profile-decoration__wave profile-decoration__wave--bottom"></span>
+        </div>
+        <span class="profile-decoration__diamond">✧</span>
+      </div>
+
+      <div id="quiz-intro" class="quiz-intro">
+        <h1 class="quiz-intro__title">心岛测试</h1>
+        <p class="quiz-intro__sub">
+          五道小问题，找到属于你的心屿原型。<br>
+          没有对错，只有真实的你。
+        </p>
+        <button class="quiz-intro__start" type="button" id="btn-start">开始探索</button>
+      </div>
+
+      <div id="quiz-body" class="hidden">
+        <div class="quiz-progress">
+          <div class="quiz-progress__bar">
+            <div class="quiz-progress__fill" id="progress-fill" style="width:20%"></div>
+          </div>
+          <span class="quiz-progress__text" id="progress-text">1 / 5</span>
+        </div>
+
+        <div id="question-area"></div>
+
+        <div class="quiz-nav">
+          <button class="quiz-nav__btn quiz-nav__btn--prev" type="button" id="btn-prev" disabled>上一题</button>
+          <button class="quiz-nav__btn quiz-nav__btn--next" type="button" id="btn-next" disabled>下一题</button>
+        </div>
+      </div>
+
+      <div id="quiz-result" class="hidden">
+        <div class="quiz-result__sparkles" aria-hidden="true">
+          <span class="quiz-result__sparkle" style="top:-20px;left:10%;animation-delay:0s">✦</span>
+          <span class="quiz-result__sparkle" style="top:-10px;right:15%;animation-delay:0.6s">✧</span>
+          <span class="quiz-result__sparkle" style="top:-30px;left:50%;animation-delay:1.2s">✦</span>
+        </div>
+        <div class="quiz-result">
+          <div class="quiz-result__icon" id="result-icon"></div>
+          <h2 class="quiz-result__type" id="result-type"></h2>
+          <p class="quiz-result__poem" id="result-poem"></p>
+          <p class="quiz-result__desc" id="result-desc"></p>
+          <h3 class="quiz-result__advice-title">给你的小建议</h3>
+          <ul class="quiz-result__advice" id="result-advice"></ul>
+          <div class="quiz-result__actions">
+            <button class="quiz-result__btn quiz-result__btn--save" type="button" id="btn-save">保存结果</button>
+            <button class="quiz-result__btn quiz-result__btn--retry" type="button" id="btn-retry">再测一次</button>
+            <a class="quiz-result__btn quiz-result__btn--home" href="index.html">返回心屿</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p class="site-footer__text">VOL. I — EDITION OF MAY 2026</p>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      if (!XinyuAuth.checkLogin()) return;
+
+      var _user = XinyuAuth.getCurrentUser();
+
+      var QUESTIONS = [
+        {
+          text: '周末午后，你更愿意——',
+          options: [
+            { label: 'A', text: '一个人看书、听音乐', tags: ['introvert', 'contemplative'] },
+            { label: 'B', text: '约朋友爬山或逛展', tags: ['extrovert', 'explore'] },
+            { label: 'C', text: '睡个懒觉，然后随意刷手机', tags: ['casual', 'relax'] }
+          ]
+        },
+        {
+          text: '遇到烦心事，你通常会——',
+          options: [
+            { label: 'A', text: '写日记或自己分析', tags: ['introspective'] },
+            { label: 'B', text: '找朋友吐槽', tags: ['social'] },
+            { label: 'C', text: '做点别的事转移注意力', tags: ['divert'] }
+          ]
+        },
+        {
+          text: '你觉得以下哪种景色最让你放松？',
+          options: [
+            { label: 'A', text: '平静的湖面或海边日落', tags: ['serene'] },
+            { label: 'B', text: '森林里的小路', tags: ['nature'] },
+            { label: 'C', text: '城市的夜景', tags: ['warm'] }
+          ]
+        },
+        {
+          text: '如果有一个完全自由的假期，你会——',
+          options: [
+            { label: 'A', text: '去一个陌生的地方独自行走', tags: ['explore'] },
+            { label: 'B', text: '参加一个兴趣工作坊', tags: ['learn'] },
+            { label: 'C', text: '宅在家里做自己喜欢的事', tags: ['homebody'] }
+          ]
+        },
+        {
+          text: '你希望自己被怎样记住？',
+          options: [
+            { label: 'A', text: '一个温暖的人', tags: ['kind'] },
+            { label: 'B', text: '一个有趣的人', tags: ['creative'] },
+            { label: 'C', text: '一个可靠的人', tags: ['steady'] }
+          ]
+        }
+      ];
+
+      var ARCHETYPES = {
+        'tide-poet': {
+          name: '潮汐诗人',
+          icon: '🌊',
+          poem: '潮水退去时，沙滩上留下最真的诗句。',
+          description: '你敏感而有深度，情绪像潮水一样自然起伏。你善于捕捉生活中细微的情感波动，内心世界如同一片诗意海域。无论是文字、音乐还是画面，你总能找到最贴切的表达方式。',
+          advice: [
+            '试着每天写下三行"情绪小诗"，不需要押韵，只写真实的感受。',
+            '给自己留一段安静的"潮汐时间"，让情绪自然流淌，不必急着平复。'
+          ],
+          tags: ['introvert', 'contemplative', 'introspective', 'serene', 'creative']
+        },
+        'reef-keeper': {
+          name: '守礁人',
+          icon: '🪨',
+          poem: '礁石不言，却为每一朵浪花守住了方向。',
+          description: '你稳定、可靠，是朋友们最坚实的依靠。你习惯默默承担，像海中的礁石一样为他人遮风挡浪。你的存在本身，就是一种安心的力量。',
+          advice: [
+            '记得偶尔也向信任的人倾诉，守礁人也需要被守护。',
+            '每周给自己安排一件纯粹取悦自己的小事，不必为他人。'
+          ],
+          tags: ['steady', 'kind', 'homebody']
+        },
+        'star-collector': {
+          name: '星光收集者',
+          icon: '✨',
+          poem: '你总能在最暗的夜里，捡到最亮的那颗星。',
+          description: '你乐观、充满好奇心，总能发现生活中被忽略的小美好。你的眼里有光，你的笑容有温度，身边的人常被你的热情所感染。你是心屿上永远的追光者。',
+          advice: [
+            '把每天发现的"小星星"记下来——一朵云、一句话、一个微笑。',
+            '偶尔也允许自己看不到星光，阴天也是天空的一部分。'
+          ],
+          tags: ['explore', 'creative', 'warm', 'extrovert']
+        },
+        'mist-navigator': {
+          name: '迷雾导航员',
+          icon: '🧭',
+          poem: '迷雾不是终点，它只是还没散去的思考。',
+          description: '你偶尔迷茫，但善于在困惑中思考。你适合通过哲学、心理学或深度阅读来找到方向。迷雾对你而言不是障碍，而是一段必经的探索旅程。每一次迷茫，都让你更了解自己。',
+          advice: [
+            '当感到迷茫时，试着写下"我现在最困惑的三件事"，书写本身就是导航。',
+            '找一本心理学或哲学的小书放在床头，迷雾时翻几页。'
+          ],
+          tags: ['introspective', 'contemplative', 'learn', 'nature']
+        },
+        'warm-current': {
+          name: '暖流使者',
+          icon: '☀️',
+          poem: '你是海面下那道温暖的洋流，无声却有力。',
+          description: '你擅长社交、给人温暖，朋友遇到困难第一个想到的就是你。你的善意像暖流一样流淌，让周围的人感到被理解和接纳。但别忘了，暖流也需要源头。',
+          advice: [
+            '每周留出一段"独处充电"的时间，暖流也需要源头。',
+            '学会说"我今天也需要被照顾"，这不是软弱，是勇敢。'
+          ],
+          tags: ['social', 'kind', 'warm', 'extrovert']
+        },
+        'quiet-hermit': {
+          name: '静屿隐士',
+          icon: '🏝️',
+          poem: '最深的岛屿，住在最安静的内心。',
+          description: '你喜欢独处，内心世界丰富而深邃。你的安静不是逃避，而是一种选择——在喧嚣中为自己保留一座心屿。你的独立和自足，是最珍贵的品质。',
+          advice: [
+            '每周尝试一次"微小连接"——给朋友发一条消息，或去咖啡馆坐坐。',
+            '独处时可以尝试冥想或散步，让内心世界与外部自然轻轻触碰。'
+          ],
+          tags: ['introvert', 'homebody', 'casual', 'relax', 'divert']
+        }
+      };
+
+      var currentStep = 0;
+      var answers = [];
+
+      var introEl = document.getElementById('quiz-intro');
+      var bodyEl = document.getElementById('quiz-body');
+      var resultEl = document.getElementById('quiz-result');
+      var questionArea = document.getElementById('question-area');
+      var progressFill = document.getElementById('progress-fill');
+      var progressText = document.getElementById('progress-text');
+      var btnPrev = document.getElementById('btn-prev');
+      var btnNext = document.getElementById('btn-next');
+
+      function renderQuestion() {
+        var q = QUESTIONS[currentStep];
+        var selectedIdx = answers[currentStep];
+
+        var html = '<div class="quiz-question">';
+        html += '<p class="quiz-question__number">question ' + (currentStep + 1) + ' of 5</p>';
+        html += '<h2 class="quiz-question__text">' + escapeHtml(q.text) + '</h2>';
+        html += '<div class="quiz-options">';
+        for (var i = 0; i < q.options.length; i++) {
+          var opt = q.options[i];
+          var selClass = (i === selectedIdx) ? ' quiz-option--selected' : '';
+          html += '<button class="quiz-option' + selClass + '" type="button" data-idx="' + i + '">';
+          html += '<span class="quiz-option__label">' + opt.label + '</span>';
+          html += '<span>' + escapeHtml(opt.text) + '</span>';
+          html += '</button>';
+        }
+        html += '</div></div>';
+
+        questionArea.innerHTML = html;
+
+        progressFill.style.width = ((currentStep + 1) / QUESTIONS.length * 100) + '%';
+        progressText.textContent = (currentStep + 1) + ' / ' + QUESTIONS.length;
+
+        btnPrev.disabled = (currentStep === 0);
+        btnNext.disabled = (selectedIdx === undefined);
+
+        if (currentStep === QUESTIONS.length - 1) {
+          btnNext.textContent = '完成';
+        } else {
+          btnNext.textContent = '下一题';
+        }
+
+        var optBtns = questionArea.querySelectorAll('.quiz-option');
+        for (var j = 0; j < optBtns.length; j++) {
+          optBtns[j].addEventListener('click', handleOptionClick);
+        }
+      }
+
+      function handleOptionClick(e) {
+        var btn = e.currentTarget;
+        var idx = parseInt(btn.getAttribute('data-idx'), 10);
+        answers[currentStep] = idx;
+
+        var allOpts = questionArea.querySelectorAll('.quiz-option');
+        for (var i = 0; i < allOpts.length; i++) {
+          allOpts[i].classList.remove('quiz-option--selected');
+        }
+        btn.classList.add('quiz-option--selected');
+
+        btnNext.disabled = false;
+      }
+
+      function calculateResult() {
+        var tagCounts = {};
+        for (var i = 0; i < answers.length; i++) {
+          var q = QUESTIONS[i];
+          var optIdx = answers[i];
+          if (optIdx === undefined) continue;
+          var tags = q.options[optIdx].tags;
+          for (var j = 0; j < tags.length; j++) {
+            tagCounts[tags[j]] = (tagCounts[tags[j]] || 0) + 1;
+          }
+        }
+
+        var bestKey = null;
+        var bestScore = -1;
+        var keys = Object.keys(ARCHETYPES);
+        for (var k = 0; k < keys.length; k++) {
+          var arch = ARCHETYPES[keys[k]];
+          var score = 0;
+          for (var t = 0; t < arch.tags.length; t++) {
+            score += (tagCounts[arch.tags[t]] || 0);
+          }
+          if (score > bestScore) {
+            bestScore = score;
+            bestKey = keys[k];
+          }
+        }
+
+        return bestKey || keys[Math.floor(Math.random() * keys.length)];
+      }
+
+      function showResult(archetypeKey) {
+        var arch = ARCHETYPES[archetypeKey];
+
+        document.getElementById('result-icon').textContent = arch.icon;
+        document.getElementById('result-type').textContent = arch.name;
+        document.getElementById('result-poem').textContent = arch.poem;
+        document.getElementById('result-desc').textContent = arch.description;
+
+        var adviceEl = document.getElementById('result-advice');
+        adviceEl.innerHTML = '';
+        for (var i = 0; i < arch.advice.length; i++) {
+          var li = document.createElement('li');
+          li.textContent = arch.advice[i];
+          adviceEl.appendChild(li);
+        }
+
+        bodyEl.classList.add('hidden');
+        resultEl.classList.remove('hidden');
+
+        resultEl._archetypeKey = archetypeKey;
+        resultEl._archetypeName = arch.name;
+        resultEl._archetypeDesc = arch.description;
+      }
+
+      function saveResult(archetypeKey, name, desc) {
+        var key = XinyuAuth.userKey('quiz_history');
+        var history = [];
+        try {
+          var raw = localStorage.getItem(key);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) history = parsed;
+          }
+        } catch (e) {}
+
+        var now = new Date();
+        var dateStr = now.getFullYear() + '-' +
+          String(now.getMonth() + 1).padStart(2, '0') + '-' +
+          String(now.getDate()).padStart(2, '0');
+
+        history.push({
+          date: dateStr,
+          resultType: name,
+          resultLabel: name,
+          resultDescription: desc,
+          totalScore: 0
+        });
+
+        try {
+          localStorage.setItem(key, JSON.stringify(history));
+        } catch (e) {}
+
+        alert('已存放心屿记录');
+      }
+
+      function escapeHtml(str) {
+        var div = document.createElement('div');
+        div.appendChild(document.createTextNode(str));
+        return div.innerHTML;
+      }
+
+      document.getElementById('btn-start').addEventListener('click', function () {
+        introEl.classList.add('hidden');
+        bodyEl.classList.remove('hidden');
+        currentStep = 0;
+        answers = [];
+        renderQuestion();
+      });
+
+      btnNext.addEventListener('click', function () {
+        if (answers[currentStep] === undefined) return;
+        if (currentStep < QUESTIONS.length - 1) {
+          currentStep++;
+          renderQuestion();
+        } else {
+          var key = calculateResult();
+          showResult(key);
+        }
+      });
+
+      btnPrev.addEventListener('click', function () {
+        if (currentStep > 0) {
+          currentStep--;
+          renderQuestion();
+        }
+      });
+
+      document.getElementById('btn-save').addEventListener('click', function () {
+        var key = resultEl._archetypeKey;
+        var name = resultEl._archetypeName;
+        var desc = resultEl._archetypeDesc;
+        saveResult(key, name, desc);
+      });
+
+      document.getElementById('btn-retry').addEventListener('click', function () {
+        resultEl.classList.add('hidden');
+        introEl.classList.remove('hidden');
+        currentStep = 0;
+        answers = [];
+      });
+    })();
+  </script>
+</body>
+</html>

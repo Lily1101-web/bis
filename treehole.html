@@ -289,6 +289,9 @@
     /* ====== 留言列表 ====== */
     .treehole-messages {
       margin-bottom: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
     }
 
     .treehole-messages__empty {
@@ -301,48 +304,54 @@
     }
 
     .treehole-messages__empty-icon {
-      font-size: 32px;
+      font-size: 40px;
       display: block;
       margin-bottom: 12px;
       opacity: 0.5;
     }
 
+    @keyframes messageSlideIn {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
     .treehole-message {
-      padding: 20px 0;
-      border-bottom: 1px solid var(--color-divider);
+      background: var(--color-warm-bg);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
       animation: fadeIn 0.4s ease-out;
     }
 
-    .treehole-message:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
+    .treehole-message--new {
+      animation: messageSlideIn 0.5s ease-out;
     }
 
     .treehole-message__user {
-      background: var(--color-warm-bg);
-      padding: 14px 16px;
-      position: relative;
+      background: #F0EEE8;
+      padding: 12px;
+      border-radius: 20px;
       font-size: var(--text-base);
       line-height: 1.7;
       color: var(--color-text);
+      position: relative;
+      padding-left: 36px;
     }
 
-    .treehole-message__user::before {
-      content: '\201C';
-      font-family: var(--font-display);
-      font-size: 28px;
-      color: var(--color-hint);
-      opacity: 0.5;
+    .treehole-message__user-icon {
       position: absolute;
-      top: 6px;
-      left: 8px;
-      line-height: 1;
+      top: 10px;
+      left: 12px;
+      font-size: 16px;
+      opacity: 0.7;
     }
 
     .treehole-message__reply {
-      padding: 14px 16px 14px 16px;
-      margin-top: 10px;
-      border-left: 2px solid var(--color-green);
+      padding: 12px 16px;
+      margin-top: 16px;
+      border-left: 4px solid var(--color-green);
+      background: rgba(155, 184, 139, 0.08);
+      border-radius: 12px;
       font-size: var(--text-base);
       line-height: 1.7;
       color: var(--color-subtle);
@@ -354,11 +363,49 @@
       opacity: 0.5;
     }
 
+    .treehole-message__footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    .treehole-message__reactions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .treehole-message__reaction-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: none;
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 4px 10px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      color: var(--color-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      line-height: 1;
+    }
+
+    .treehole-message__reaction-btn:hover {
+      border-color: var(--color-green);
+      color: var(--color-green);
+      background: rgba(155, 184, 139, 0.06);
+    }
+
+    .treehole-message__reaction-btn--active {
+      border-color: var(--color-green);
+      color: var(--color-green);
+      background: rgba(155, 184, 139, 0.1);
+    }
+
     .treehole-message__time {
-      text-align: right;
       font-size: 10px;
-      color: var(--color-hint);
-      margin-top: 10px;
+      color: #C4B5A5;
       letter-spacing: 0.5px;
     }
 
@@ -574,6 +621,14 @@
       .treehole-message__reply {
         font-size: var(--text-sm);
       }
+
+      .treehole-messages {
+        gap: 16px;
+      }
+
+      .treehole-message {
+        padding: 16px;
+      }
     }
   </style>
 </head>
@@ -595,12 +650,15 @@
       <span class="poetic-nav__item poetic-nav__item--active">
         / 回声树洞 /<span class="poetic-nav__en">echo hollow</span>
       </span>
-      <span class="poetic-nav__item">
+      <a class="poetic-nav__item" href="quiz.html">
         / 心岛测度 /<span class="poetic-nav__en">isle measure</span>
-      </span>
-      <span class="poetic-nav__item">
+      </a>
+      <a class="poetic-nav__item" href="bottle.html">
+        / 漂流瓶 /<span class="poetic-nav__en">drift bottle</span>
+      </a>
+      <a class="poetic-nav__item" href="profile.html">
         / 我的港湾 /<span class="poetic-nav__en">my haven</span>
-      </span>
+      </a>
     </div>
   </nav>
 
@@ -660,12 +718,20 @@
   <!-- Toast -->
   <div class="treehole-toast" id="treehole-toast" aria-live="polite"></div>
 
+  <script src="auth.js"></script>
   <script>
     (function () {
       'use strict';
 
-      var STORAGE_KEY = 'treehole_messages';
+      if (!XinyuAuth.checkLogin()) return;
+
+      var _user = XinyuAuth.getCurrentUser();
+
+      var STORAGE_KEY = XinyuAuth.userKey('treehole_messages');
+      var REACTIONS_KEY = XinyuAuth.userKey('treehole_reactions');
+      var REACTIONS_DAILY_KEY = XinyuAuth.userKey('treehole_reactions_daily');
       var MAX_CHARS = 200;
+      var PLANT_EMOJIS = ['\u{1F331}', '\u{1F33F}', '\u{1F340}'];
 
       /*
        * ========================================
@@ -862,9 +928,69 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
       }
 
-      function renderMessages() {
+      function loadReactions() {
+        var stored = localStorage.getItem(REACTIONS_KEY);
+        if (stored) {
+          try { return JSON.parse(stored); } catch (e) { return {}; }
+        }
+        return {};
+      }
+
+      function saveReactions(reactions) {
+        localStorage.setItem(REACTIONS_KEY, JSON.stringify(reactions));
+      }
+
+      function getTodayKey() {
+        var d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      function loadDailyReactions() {
+        var stored = localStorage.getItem(REACTIONS_DAILY_KEY);
+        if (stored) {
+          try { return JSON.parse(stored); } catch (e) { return {}; }
+        }
+        return {};
+      }
+
+      function saveDailyReactions(daily) {
+        localStorage.setItem(REACTIONS_DAILY_KEY, JSON.stringify(daily));
+      }
+
+      function hasReactedToday(messageId, type) {
+        var daily = loadDailyReactions();
+        var key = messageId + '_' + type + '_' + getTodayKey();
+        return daily[key] === true;
+      }
+
+      function markReactedToday(messageId, type) {
+        var daily = loadDailyReactions();
+        var key = messageId + '_' + type + '_' + getTodayKey();
+        daily[key] = true;
+        saveDailyReactions(daily);
+      }
+
+      function handleReaction(messageId, type) {
+        if (hasReactedToday(messageId, type)) return;
+
+        var reactions = loadReactions();
+        if (!reactions[messageId]) reactions[messageId] = { hugs: 0, resonates: 0 };
+        reactions[messageId][type] = (reactions[messageId][type] || 0) + 1;
+        saveReactions(reactions);
+        markReactedToday(messageId, type);
+
+        var btn = document.querySelector('[data-reaction-msg="' + messageId + '"][data-reaction-type="' + type + '"]');
+        if (btn) {
+          btn.classList.add('treehole-message__reaction-btn--active');
+          var countSpan = btn.querySelector('.reaction-count');
+          if (countSpan) countSpan.textContent = reactions[messageId][type];
+        }
+      }
+
+      function renderMessages(highlightId) {
         var container = document.getElementById('treehole-messages');
         var messages = loadMessages();
+        var reactions = loadReactions();
 
         messages.sort(function (a, b) {
           return b.id - a.id;
@@ -873,8 +999,8 @@
         if (messages.length === 0) {
           container.innerHTML =
             '<div class="treehole-messages__empty">' +
-              '<span class="treehole-messages__empty-icon" aria-hidden="true">&#x1F332;</span>' +
-              '暂无匿名回响，来写下第一声倾诉吧。' +
+              '<span class="treehole-messages__empty-icon" aria-hidden="true">\u{1F41A}</span>' +
+              '还没有回响，来投递第一颗心事吧' +
             '</div>';
           return;
         }
@@ -885,18 +1011,41 @@
           var escapedMessage = escapeHTML(msg.message);
           var escapedReply = escapeHTML(msg.reply);
           var escapedTime = escapeHTML(msg.timestamp);
+          var isNew = highlightId && msg.id === highlightId;
+          var plantEmoji = PLANT_EMOJIS[Math.floor(Math.random() * PLANT_EMOJIS.length)];
+          var msgReactions = reactions[msg.id] || { hugs: 0, resonates: 0 };
+          var hugsActive = hasReactedToday(msg.id, 'hugs') ? ' treehole-message__reaction-btn--active' : '';
+          var resActive = hasReactedToday(msg.id, 'resonates') ? ' treehole-message__reaction-btn--active' : '';
 
           html +=
-            '<div class="treehole-message">' +
-              '<div class="treehole-message__user">' + escapedMessage + '</div>' +
-              '<div class="treehole-message__reply">' + escapedReply +
-                ' <span class="treehole-message__reply-sprout" aria-hidden="true">&#x1F331;</span>' +
+            '<div class="treehole-message' + (isNew ? ' treehole-message--new' : '') + '" data-msg-id="' + msg.id + '">' +
+              '<div class="treehole-message__user">' +
+                '<span class="treehole-message__user-icon" aria-hidden="true">\u{1F464}</span>' +
+                escapedMessage +
               '</div>' +
-              '<p class="treehole-message__time">' + escapedTime + '</p>' +
+              '<div class="treehole-message__reply">' + escapedReply +
+                ' <span class="treehole-message__reply-sprout" aria-hidden="true">' + plantEmoji + '</span>' +
+              '</div>' +
+              '<div class="treehole-message__footer">' +
+                '<div class="treehole-message__reactions">' +
+                  '<button class="treehole-message__reaction-btn' + hugsActive + '" data-reaction-msg="' + msg.id + '" data-reaction-type="hugs" type="button" aria-label="抱抱">\u{1F91D} <span class="reaction-count">' + msgReactions.hugs + '</span></button>' +
+                  '<button class="treehole-message__reaction-btn' + resActive + '" data-reaction-msg="' + msg.id + '" data-reaction-type="resonates" type="button" aria-label="共鸣">\u2728 <span class="reaction-count">' + msgReactions.resonates + '</span></button>' +
+                '</div>' +
+                '<span class="treehole-message__time">' + escapedTime + '</span>' +
+              '</div>' +
             '</div>';
         }
 
         container.innerHTML = html;
+
+        if (highlightId) {
+          setTimeout(function () {
+            var newEl = container.querySelector('.treehole-message--new');
+            if (newEl) {
+              newEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          }, 100);
+        }
       }
 
       function escapeHTML(str) {
@@ -959,7 +1108,7 @@
         messages.push(newMessage);
         saveMessages(messages);
 
-        renderMessages();
+        renderMessages(newMessage.id);
         textarea.value = '';
         updateCharCount();
 
@@ -995,6 +1144,7 @@
 
         var textarea = document.getElementById('treehole-textarea');
         var submitBtn = document.getElementById('treehole-submit');
+        var messagesContainer = document.getElementById('treehole-messages');
 
         textarea.addEventListener('input', updateCharCount);
         submitBtn.addEventListener('click', submitMessage);
@@ -1003,6 +1153,16 @@
           if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
             e.preventDefault();
             submitMessage();
+          }
+        });
+
+        messagesContainer.addEventListener('click', function (e) {
+          var btn = e.target.closest('.treehole-message__reaction-btn');
+          if (!btn) return;
+          var msgId = btn.getAttribute('data-reaction-msg');
+          var type = btn.getAttribute('data-reaction-type');
+          if (msgId && type) {
+            handleReaction(Number(msgId), type);
           }
         });
       }

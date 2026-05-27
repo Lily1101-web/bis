@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>漂流瓶 · 心屿 Xinyu</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --color-bg:        #F5F5F0;
+      --color-card:      #FDFBF7;
+      --color-nav-bg:    #F8F7F2;
+      --color-text:      #3C2E2A;
+      --color-subtle:    #5A4A42;
+      --color-muted:     #888888;
+      --color-hint:      #A89A8A;
+      --color-border:    #D0D6DC;
+      --color-divider:   #EDE8E2;
+      --color-accent:    #7A8FA6;
+      --color-green:     #9BB88B;
+      --color-warm-bg:   #F9F6F2;
+      --color-decor:     #D4C5B9;
+
+      --font-sans:    'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+      --font-display: 'Playfair Display', 'Noto Serif SC', 'STSong', 'Songti SC', serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      background: var(--color-bg);
+      background-attachment: fixed;
+      font-family: var(--font-sans);
+      font-weight: 300;
+      color: var(--color-text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(#D0C8C0 0.5px, transparent 0.5px);
+      background-size: 20px 20px;
+      opacity: 0.18;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes waveShimmer {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.7; }
+    }
+
+    @keyframes starGlow {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 0.8; }
+    }
+
+    @keyframes bottleFloat {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
+
+    @keyframes envelopeOpen {
+      0% { opacity: 0; transform: scale(0.8) translateY(20px); }
+      60% { opacity: 1; transform: scale(1.02) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes waveMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes seagullFly {
+      0%, 100% { opacity: 0.4; transform: translateX(0); }
+      50% { opacity: 0.8; transform: translateX(10px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    .poetic-nav {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 36px 24px 0;
+      background: var(--color-nav-bg);
+      z-index: 1;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .poetic-nav__top-line {
+      font-size: 9px;
+      font-weight: 300;
+      letter-spacing: 3px;
+      color: var(--color-muted);
+      opacity: 0.7;
+      text-transform: lowercase;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .poetic-nav__brand-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 640px;
+    }
+
+    .poetic-nav__brand {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 400;
+      color: #2C2C2C;
+      letter-spacing: 0.08em;
+      line-height: 1;
+    }
+
+    .poetic-nav__module {
+      font-size: 11px;
+      font-weight: 300;
+      color: var(--color-muted);
+      opacity: 0.8;
+      letter-spacing: 0.1em;
+      line-height: 1;
+      padding-bottom: 2px;
+    }
+
+    .poetic-nav__items {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 24px;
+      padding-bottom: 40px;
+    }
+
+    .poetic-nav__item {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      color: #6A6A6A;
+      opacity: 0.35;
+      cursor: pointer;
+      padding: 6px 4px;
+      transition: opacity 0.2s ease, color 0.2s ease;
+      text-transform: lowercase;
+      border-left: 3px solid transparent;
+      text-decoration: none;
+    }
+
+    .poetic-nav__item:hover {
+      opacity: 1;
+      color: var(--color-accent);
+    }
+
+    .poetic-nav__item--active {
+      color: var(--color-green);
+      opacity: 1;
+      font-weight: 400;
+      border-left: 3px solid var(--color-green);
+      padding-left: 12px;
+    }
+
+    .poetic-nav__item--active .poetic-nav__en {
+      color: var(--color-green);
+      opacity: 1;
+    }
+
+    .poetic-nav__en {
+      display: block;
+      font-size: 8px;
+      font-weight: 300;
+      letter-spacing: 1px;
+      color: #6A6A6A;
+      opacity: 0.35;
+      margin-top: 3px;
+      transition: opacity 0.2s ease, color 0.2s ease;
+      text-transform: lowercase;
+    }
+
+    .poetic-nav__item:hover .poetic-nav__en {
+      color: var(--color-accent);
+      opacity: 1;
+    }
+
+    .page-main {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 48px 24px 80px;
+    }
+
+    .bottle-card {
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      max-width: 560px;
+      width: 100%;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .profile-decoration {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 28px;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .profile-decoration__waves {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+    }
+
+    .profile-decoration__wave {
+      height: 1px;
+      background: var(--color-decor);
+      animation: waveShimmer 5s ease-in-out infinite;
+    }
+
+    .profile-decoration__wave--top { width: 60px; }
+
+    .profile-decoration__wave--bottom {
+      width: 40px;
+      animation-delay: 0.4s;
+    }
+
+    .profile-decoration__diamond {
+      color: var(--color-green);
+      font-size: 10px;
+      line-height: 1;
+      margin-top: 6px;
+      animation: starGlow 4s ease-in-out infinite;
+    }
+
+    .bottle-header {
+      text-align: center;
+      margin-bottom: 32px;
+      animation: fadeInUp 1s ease-out 0.1s both;
+    }
+
+    .bottle-header__icon {
+      font-size: 3rem;
+      line-height: 1;
+      margin-bottom: 16px;
+      display: inline-block;
+      animation: bottleFloat 4s ease-in-out infinite;
+    }
+
+    .bottle-header__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 4vw, 1.8rem);
+      font-weight: 400;
+      color: #2C2C2C;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+
+    .bottle-header__sub {
+      font-size: 0.75rem;
+      font-weight: 300;
+      color: var(--color-hint);
+      letter-spacing: 3px;
+      text-transform: lowercase;
+    }
+
+    .bottle-state {
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    .bottle-prompt {
+      text-align: center;
+    }
+
+    .bottle-prompt__text {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--color-subtle);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .bottle-textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 14px 18px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--color-text);
+      background: rgba(60, 46, 42, 0.02);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      line-height: 1.6;
+    }
+
+    .bottle-textarea::placeholder {
+      color: var(--color-hint);
+      font-style: italic;
+    }
+
+    .bottle-textarea:focus {
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 2px rgba(122, 143, 166, 0.15);
+    }
+
+    .bottle-char-count {
+      text-align: right;
+      font-size: 0.7rem;
+      color: var(--color-hint);
+      margin-top: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .bottle-char-count--warn {
+      color: #C49A6C;
+    }
+
+    .bottle-char-count--over {
+      color: #C47A6C;
+    }
+
+    .bottle-submit {
+      display: block;
+      margin: 20px auto 0;
+      padding: 12px 36px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: #fff;
+      background: var(--color-accent);
+      border: none;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .bottle-submit:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+
+    .bottle-submit:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .bottle-waiting {
+      text-align: center;
+      padding: 24px 0;
+    }
+
+    .bottle-waiting__icon {
+      font-size: 2.5rem;
+      line-height: 1;
+      margin-bottom: 16px;
+      display: inline-block;
+      animation: bottleFloat 4s ease-in-out infinite;
+    }
+
+    .bottle-waiting__text {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--color-subtle);
+      line-height: 1.7;
+    }
+
+    .bottle-reply {
+      animation: envelopeOpen 0.8s ease-out;
+    }
+
+    .bottle-reply__seagull {
+      text-align: center;
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+      animation: seagullFly 3s ease-in-out infinite;
+      opacity: 0.6;
+    }
+
+    .bottle-reply__label {
+      font-size: 0.7rem;
+      font-weight: 300;
+      color: var(--color-hint);
+      letter-spacing: 2px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .bottle-reply__card {
+      background: rgba(155, 184, 139, 0.06);
+      border: 1px solid rgba(155, 184, 139, 0.2);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .bottle-reply__original {
+      font-size: 0.8rem;
+      font-weight: 300;
+      color: var(--color-hint);
+      font-style: italic;
+      line-height: 1.6;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--color-divider);
+    }
+
+    .bottle-reply__original-label {
+      font-size: 0.65rem;
+      letter-spacing: 1px;
+      color: var(--color-muted);
+      font-style: normal;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .bottle-reply__content {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--color-subtle);
+      line-height: 1.8;
+    }
+
+    .bottle-reply__date {
+      font-size: 0.65rem;
+      color: var(--color-muted);
+      text-align: right;
+      margin-top: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    .bottle-reply__new-btn {
+      display: block;
+      margin: 24px auto 0;
+      padding: 10px 28px;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--color-text);
+      background: transparent;
+      border: 1px solid var(--color-border);
+      border-radius: 40px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .bottle-reply__new-btn:hover {
+      background: rgba(60, 46, 42, 0.05);
+      border-color: var(--color-hint);
+    }
+
+    .bottle-history {
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 1px solid var(--color-divider);
+      animation: fadeInUp 0.6s ease-out 0.2s both;
+    }
+
+    .bottle-history__title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 400;
+      color: #2C2C2C;
+      letter-spacing: 0.04em;
+      margin-bottom: 16px;
+    }
+
+    .bottle-history__item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--color-divider);
+    }
+
+    .bottle-history__item:last-child {
+      border-bottom: none;
+    }
+
+    .bottle-history__msg {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: var(--color-subtle);
+      line-height: 1.6;
+    }
+
+    .bottle-history__meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .bottle-history__date {
+      font-size: 0.65rem;
+      color: var(--color-muted);
+      letter-spacing: 0.5px;
+    }
+
+    .bottle-history__status {
+      font-size: 0.65rem;
+      letter-spacing: 0.5px;
+    }
+
+    .bottle-history__status--replied {
+      color: var(--color-green);
+    }
+
+    .bottle-history__status--waiting {
+      color: var(--color-hint);
+    }
+
+    .bottle-empty {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: var(--color-hint);
+      font-style: italic;
+      text-align: center;
+      padding: 16px 0;
+    }
+
+    .bottle-footer {
+      text-align: center;
+      margin-top: 32px;
+      animation: fadeIn 1.4s ease-out 0.6s both;
+    }
+
+    .bottle-footer__text {
+      font-size: 0.7rem;
+      font-weight: 300;
+      color: var(--color-muted);
+      letter-spacing: 0.5px;
+      opacity: 0.6;
+      line-height: 1.6;
+    }
+
+    .site-footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding-bottom: 24px;
+      animation: fadeIn 1.4s ease-out 0.7s both;
+    }
+
+    .site-footer__text {
+      font-size: 10px;
+      font-weight: 300;
+      color: var(--color-muted);
+      letter-spacing: 0.06em;
+      opacity: 0.6;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 640px) {
+      .poetic-nav { padding: 28px 20px 0; }
+      .poetic-nav__brand { font-size: 22px; }
+      .poetic-nav__module { font-size: 10px; }
+      .poetic-nav__items { gap: 4px; margin-top: 18px; }
+      .poetic-nav__item { font-size: 11px; letter-spacing: 1.5px; padding: 5px 3px; }
+      .poetic-nav__en { font-size: 7px; }
+      .poetic-nav__top-line { font-size: 8px; letter-spacing: 2px; }
+      .page-main { padding: 32px 16px 60px; }
+      .bottle-card { width: 92%; padding: 1.25rem; }
+      .bottle-header__icon { font-size: 2.5rem; }
+      .bottle-textarea { min-height: 80px; font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="poetic-nav" aria-label="主导览">
+    <p class="poetic-nav__top-line">where memories find their shore</p>
+    <div class="poetic-nav__brand-row">
+      <span class="poetic-nav__brand">心屿 ·</span>
+      <span class="poetic-nav__module">漂流瓶</span>
+    </div>
+    <div class="poetic-nav__items">
+      <a class="poetic-nav__item" href="index.html">
+        / 潮汐书简 /<span class="poetic-nav__en">tides &amp; letters</span>
+      </a>
+      <a class="poetic-nav__item" href="mood.html">
+        / 情绪潮汐 /<span class="poetic-nav__en">mood tides</span>
+      </a>
+      <a class="poetic-nav__item" href="treehole.html">
+        / 回声树洞 /<span class="poetic-nav__en">echo hollow</span>
+      </a>
+      <a class="poetic-nav__item" href="quiz.html">
+        / 心岛测度 /<span class="poetic-nav__en">isle measure</span>
+      </a>
+      <span class="poetic-nav__item poetic-nav__item--active">
+        / 漂流瓶 /<span class="poetic-nav__en">drift bottle</span>
+      </span>
+      <a class="poetic-nav__item" href="profile.html">
+        / 我的港湾 /<span class="poetic-nav__en">my haven</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="page-main">
+    <div class="bottle-card">
+
+      <div class="profile-decoration" aria-hidden="true">
+        <div class="profile-decoration__waves">
+          <span class="profile-decoration__wave profile-decoration__wave--top"></span>
+          <span class="profile-decoration__wave profile-decoration__wave--bottom"></span>
+        </div>
+        <span class="profile-decoration__diamond">✧</span>
+      </div>
+
+      <div class="bottle-header">
+        <div class="bottle-header__icon">🍾</div>
+        <h1 class="bottle-header__title">漂流瓶 · 心屿来信</h1>
+        <p class="bottle-header__sub">messages from the sea</p>
+      </div>
+
+      <div id="bottle-state" class="bottle-state"></div>
+
+      <div id="bottle-history-section" class="bottle-history hidden">
+        <h2 class="bottle-history__title">瓶子足迹</h2>
+        <div id="bottle-history-list"></div>
+      </div>
+
+    </div>
+
+    <div class="bottle-footer">
+      <p class="bottle-footer__text">所有回应来自心屿的匿名朋友（模拟）</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p class="site-footer__text">VOL. I — EDITION OF MAY 2026</p>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      if (!XinyuAuth.checkLogin()) return;
+
+      var _user = XinyuAuth.getCurrentUser();
+
+      var STORAGE_KEY = XinyuAuth.userKey('bottle_records');
+
+      var REPLIES = [
+        '你的瓶子被冲上了岸。海浪说：你感受到的情绪是真实的。今晚试试：写下今天一件让你嘴角上扬的小事。',
+        '有人在海边捡到了你的瓶子。ta说：我也常常这样想。试着对自己温柔一点，像对待最好的朋友那样。',
+        '你的瓶子漂过了一片珊瑚礁。一条小鱼说：难过的时候，允许自己慢下来。今天试试：给自己泡一杯热饮，什么都不想。',
+        '海风把你的瓶子送到了一座小岛。岛上的灯塔守望者说：你比你以为的更勇敢。今晚试试：对着镜子微笑三秒。',
+        '你的瓶子被一只海鸥叼了起来。它说：换个角度看，事情也许没那么糟。试试：出门走五分钟，感受脚下的路。',
+        '一个路过的水手捡到了你的瓶子。他说：风暴总会过去。试试：今晚早睡半小时，给明天一个更好的开始。',
+        '你的瓶子漂到了一片星光下。星星说：你的存在本身就是一束光。试试：给一个很久没联系的朋友发一条问候。',
+        '瓶子被冲上了一片沙滩。沙滩上的贝壳说：坚硬的外壳下，你也有一颗柔软的心。试试：今天允许自己说一次"我需要帮助"。',
+        '你的瓶子遇到了一群海豚。它们说：玩耍也是一种疗愈。试试：今天做一件纯粹为了开心的小事。',
+        '一个渔夫捡到了你的瓶子。他说：大海教会我耐心。试试：安静地坐三分钟，只听自己的呼吸。',
+        '你的瓶子漂过了一片月光。月亮说：黑夜不是终点，是休息的信号。试试：睡前写下三件今天感恩的事。',
+        '瓶子被一位老奶奶捡到了。她说：孩子，你已经很努力了。试试：今天对自己说一句"你做得很好"。',
+        '你的瓶子遇到了一片海藻林。海藻说：柔软也是一种力量。试试：今天允许自己拒绝一件不想做的事。',
+        '一个在海边画画的人捡到了你的瓶子。她说：每一种情绪都值得被看见。试试：用颜色画下你现在的心情，不需要画得好。',
+        '你的瓶子漂到了一座灯塔旁。守灯人说：即使在最暗的夜里，也有人为你亮着灯。试试：今天给自己一个小奖励。',
+        '瓶子被一只小螃蟹推着走。它说：慢慢来也没关系。试试：今天不设任何目标，只是存在就好。',
+        '你的瓶子遇到了一阵暖流。暖流说：温暖会回来的，只是有时候需要等一等。试试：听一首让你感到安全的歌。',
+        '一个在码头等船的人捡到了你的瓶子。他说：等待也是一种勇气。试试：今天给自己写一封信，寄给未来的自己。',
+        '你的瓶子漂过了一道彩虹。彩虹说：雨后的天空会更美。试试：打开窗户，深呼吸三次，感受空气的味道。',
+        '瓶子被一位诗人捡到了。她说：你的文字有重量，它被读到了。试试：今天用一句话描述此刻的天空。',
+        '你的瓶子漂到了一座桥下。桥说：连接两岸需要时间，但你已经在路上了。试试：今天主动和一个陌生人微笑。',
+        '一个在沙滩上堆城堡的孩子捡到了你的瓶子。他说：快乐可以很简单。试试：今天做一件小时候喜欢做的事。'
+      ];
+
+      function getToday() {
+        var d = new Date();
+        return d.getFullYear() + '-' +
+          String(d.getMonth() + 1).padStart(2, '0') + '-' +
+          String(d.getDate()).padStart(2, '0');
+      }
+
+      function getRecords() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          var data = JSON.parse(raw);
+          return Array.isArray(data) ? data : [];
+        } catch (e) {
+          console.error('[心屿] 读取漂流瓶记录失败:', e);
+          return [];
+        }
+      }
+
+      function saveRecords(records) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        } catch (e) {
+          console.error('[心屿] 保存漂流瓶记录失败:', e);
+        }
+      }
+
+      function hasThrownToday() {
+        var records = getRecords();
+        var today = getToday();
+        for (var i = 0; i < records.length; i++) {
+          if (records[i].date === today) return true;
+        }
+        return false;
+      }
+
+      function getUnrepliedOlder() {
+        var records = getRecords();
+        var today = getToday();
+        var result = [];
+        for (var i = 0; i < records.length; i++) {
+          if (!records[i].replied && records[i].date !== today) {
+            result.push(records[i]);
+          }
+        }
+        return result;
+      }
+
+      function processReplies() {
+        var records = getRecords();
+        var today = getToday();
+        var changed = false;
+
+        for (var i = 0; i < records.length; i++) {
+          if (!records[i].replied && records[i].date !== today) {
+            var idx = Math.floor(Math.random() * REPLIES.length);
+            records[i].replied = true;
+            records[i].reply = REPLIES[idx];
+            records[i].replyDate = today;
+            changed = true;
+          }
+        }
+
+        if (changed) {
+          saveRecords(records);
+        }
+        return records;
+      }
+
+      function throwBottle(message) {
+        var records = getRecords();
+        var id = Date.now().toString(36) + Math.random().toString(36).substr(2, 5);
+        records.push({
+          id: id,
+          date: getToday(),
+          message: message,
+          replied: false,
+          reply: null,
+          replyDate: null
+        });
+        saveRecords(records);
+      }
+
+      function getLatestReply() {
+        var records = getRecords();
+        for (var i = records.length - 1; i >= 0; i--) {
+          if (records[i].replied && records[i].reply) {
+            return records[i];
+          }
+        }
+        return null;
+      }
+
+      function escapeHtml(str) {
+        var div = document.createElement('div');
+        div.appendChild(document.createTextNode(str));
+        return div.innerHTML;
+      }
+
+      function renderState() {
+        var stateEl = document.getElementById('bottle-state');
+        if (!stateEl) return;
+
+        processReplies();
+
+        var thrownToday = hasThrownToday();
+        var latestReply = getLatestReply();
+        var records = getRecords();
+
+        if (!thrownToday && latestReply) {
+          renderReplyThenThrow(stateEl, latestReply);
+        } else if (!thrownToday) {
+          renderThrowPrompt(stateEl);
+        } else if (thrownToday && latestReply && isReplyFromToday(latestReply)) {
+          renderReply(stateEl, latestReply, true);
+        } else {
+          renderWaiting(stateEl);
+        }
+
+        renderHistory(records);
+      }
+
+      function isReplyFromToday(record) {
+        return record.replyDate === getToday();
+      }
+
+      function renderThrowPrompt(container) {
+        container.innerHTML =
+          '<div class="bottle-prompt">' +
+            '<p class="bottle-prompt__text">今天，你想往海里扔一个漂流瓶吗？</p>' +
+            '<textarea class="bottle-textarea" id="bottle-msg" placeholder="写下此刻的心情或想说的话…" maxlength="200"></textarea>' +
+            '<p class="bottle-char-count" id="char-count">0 / 200</p>' +
+            '<button class="bottle-submit" type="button" id="btn-throw" disabled>扔进海里 🌊</button>' +
+          '</div>';
+
+        var textarea = document.getElementById('bottle-msg');
+        var charCount = document.getElementById('char-count');
+        var btnThrow = document.getElementById('btn-throw');
+
+        textarea.addEventListener('input', function () {
+          var len = textarea.value.length;
+          charCount.textContent = len + ' / 200';
+          charCount.className = 'bottle-char-count';
+          if (len > 180) charCount.classList.add('bottle-char-count--warn');
+          if (len > 200) charCount.classList.add('bottle-char-count--over');
+          btnThrow.disabled = (len === 0 || len > 200);
+        });
+
+        btnThrow.addEventListener('click', function () {
+          var msg = textarea.value.trim();
+          if (!msg || msg.length > 200) return;
+          throwBottle(msg);
+          container.innerHTML =
+            '<div class="bottle-waiting">' +
+              '<div class="bottle-waiting__icon">🕊️</div>' +
+              '<p class="bottle-waiting__text">你的瓶子已漂向远方，<br>明天再来看看有没有人捡到它 🌊</p>' +
+            '</div>';
+          renderHistory(getRecords());
+        });
+      }
+
+      function renderWaiting(container) {
+        container.innerHTML =
+          '<div class="bottle-waiting">' +
+            '<div class="bottle-waiting__icon">🕊️</div>' +
+            '<p class="bottle-waiting__text">你的瓶子还在海上漂着，<br>明天再来看看吧 🌊</p>' +
+          '</div>';
+      }
+
+      function renderReply(container, record, canThrowNew) {
+        var html =
+          '<div class="bottle-reply">' +
+            '<div class="bottle-reply__seagull">🕊️</div>' +
+            '<p class="bottle-reply__label">— 你收到了一封来信 —</p>' +
+            '<div class="bottle-reply__card">' +
+              '<div class="bottle-reply__original">' +
+                '<span class="bottle-reply__original-label">你写下的：</span>' +
+                escapeHtml(record.message) +
+              '</div>' +
+              '<p class="bottle-reply__content">' + escapeHtml(record.reply) + '</p>' +
+              '<p class="bottle-reply__date">' + escapeHtml(record.replyDate || '') + '</p>' +
+            '</div>';
+
+        if (canThrowNew) {
+          html += '<button class="bottle-reply__new-btn" type="button" id="btn-new-bottle">再扔一个瓶子</button>';
+        }
+
+        html += '</div>';
+        container.innerHTML = html;
+
+        if (canThrowNew) {
+          var btnNew = document.getElementById('btn-new-bottle');
+          if (btnNew) {
+            btnNew.addEventListener('click', function () {
+              renderThrowPrompt(container);
+            });
+          }
+        }
+      }
+
+      function renderReplyThenThrow(container, record) {
+        renderReply(container, record, true);
+      }
+
+      function renderHistory(records) {
+        var section = document.getElementById('bottle-history-section');
+        var list = document.getElementById('bottle-history-list');
+        if (!section || !list) return;
+
+        if (!records || records.length === 0) {
+          section.classList.add('hidden');
+          return;
+        }
+
+        section.classList.remove('hidden');
+
+        var sorted = records.slice().reverse();
+        var html = '';
+        for (var i = 0; i < sorted.length; i++) {
+          var item = sorted[i];
+          var statusClass = item.replied ? 'bottle-history__status--replied' : 'bottle-history__status--waiting';
+          var statusText = item.replied ? '已收到回应' : '漂送中…';
+          html += '<div class="bottle-history__item">';
+          html += '<p class="bottle-history__msg">' + escapeHtml(item.message) + '</p>';
+          html += '<div class="bottle-history__meta">';
+          html += '<span class="bottle-history__date">' + escapeHtml(item.date) + '</span>';
+          html += '<span class="bottle-history__status ' + statusClass + '">' + statusText + '</span>';
+          html += '</div>';
+          html += '</div>';
+        }
+        list.innerHTML = html;
+      }
+
+      function init() {
+        renderState();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>

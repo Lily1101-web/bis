@@ -348,7 +348,7 @@
       padding: var(--space-xl);
       position: relative;
       z-index: 1;
-      box-shadow: var(--shadow-card);
+      box-shadow: var(--shadow-card), 0 4px 12px rgba(0,0,0,0.02);
       animation: fadeInUp 0.8s ease-out 0.05s both;
     }
 
@@ -496,47 +496,36 @@
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
-    }
-
-    .mood-emotions .mood-emotion-btn:nth-child(1),
-    .mood-emotions .mood-emotion-btn:nth-child(5) {
-      flex: 0.8;
-    }
-    .mood-emotions .mood-emotion-btn:nth-child(3) {
-      flex: 1.1;
-    }
-    .mood-emotions .mood-emotion-btn:nth-child(2),
-    .mood-emotions .mood-emotion-btn:nth-child(4) {
-      flex: 1;
+      justify-content: center;
     }
 
     .mood-emotion-btn {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
-      padding: 14px 16px;
+      gap: 4px;
+      padding: 8px 20px;
       font-family: var(--font-sans);
       font-size: var(--text-sm);
       font-weight: 300;
       color: var(--color-text);
       background: transparent;
       border: 1px solid var(--color-border);
+      border-radius: 60px;
       cursor: pointer;
       min-width: 70px;
-      min-height: 80px;
+      min-height: 70px;
       outline: none;
       position: relative;
-      transition: background 0.1s, transform 0.15s var(--ease-spring), border-color 0.15s, box-shadow 0.15s;
+      transition: 0.1s transform, background 0.15s, border-color 0.15s, box-shadow 0.15s;
     }
 
     .mood-emotion-btn:hover {
-      transform: scale(0.98);
       border-color: var(--color-gold);
     }
 
     .mood-emotion-btn:active {
-      transform: scale(0.96);
+      transform: scale(0.93);
     }
 
     .mood-emotion-btn:disabled {
@@ -547,55 +536,31 @@
       border-color: #E0DCD8;
     }
 
-    /* 语义背景色 */
-    .mood-emotion-btn[data-value="5"].mood-emotion-btn--selected,
-    .mood-emotion-btn[data-value="5"]:hover {
-      background: var(--emotion-joy);
-    }
-    .mood-emotion-btn[data-value="4"].mood-emotion-btn--selected,
-    .mood-emotion-btn[data-value="4"]:hover {
-      background: var(--emotion-calm);
-    }
-    .mood-emotion-btn[data-value="3"].mood-emotion-btn--selected,
-    .mood-emotion-btn[data-value="3"]:hover {
-      background: var(--emotion-sad);
-    }
-    .mood-emotion-btn[data-value="2"].mood-emotion-btn--selected,
-    .mood-emotion-btn[data-value="2"]:hover {
-      background: var(--emotion-angry);
-    }
-    .mood-emotion-btn[data-value="1"].mood-emotion-btn--selected,
-    .mood-emotion-btn[data-value="1"]:hover {
-      background: var(--emotion-tired);
-    }
-
     .mood-emotion-btn--selected {
-      border-color: var(--color-accent);
-      box-shadow: var(--shadow-glow), var(--shadow-press);
+      background: var(--color-green);
+      color: #FFFFFF;
+      border-color: transparent;
+      transform: scale(1.05);
+      box-shadow: 0 2px 8px rgba(155, 184, 139, 0.3);
     }
 
-    .mood-emotion-btn::after {
-      content: '\00B7\00A0\00B7\00A0\00B7';
-      font-size: 6px;
-      letter-spacing: 1px;
-      color: #C8C0B8;
-      line-height: 1;
-      margin-top: -2px;
+    .mood-emotion-btn--selected:hover {
+      border-color: transparent;
     }
-    .mood-emotion-btn[data-value="5"]::after { content: '\00B7\00A0\00B7\00A0\00B7'; }
-    .mood-emotion-btn[data-value="4"]::after { content: '~\00A0~\00A0~'; }
-    .mood-emotion-btn[data-value="3"]::after { content: '\00B7\00A0\00B7\00A0\00B7'; }
-    .mood-emotion-btn[data-value="2"]::after { content: '\223C\00A0\223C\00A0\223C'; }
-    .mood-emotion-btn[data-value="1"]::after { content: '\00B7\00A0\00B7\00A0\00B7'; }
+
+    .mood-emotion-btn--selected .mood-emotion-label {
+      color: #FFFFFF;
+    }
 
     .mood-emotion-emoji {
-      font-size: 24px;
+      font-size: 28px;
       line-height: 1;
     }
 
     .mood-emotion-label {
       font-size: var(--text-base);
       letter-spacing: 0.3px;
+      transition: color 0.15s;
     }
 
     /* ====== 日记输入模块 ====== */
@@ -605,7 +570,7 @@
 
     .mood-textarea {
       width: 100%;
-      min-height: 140px;
+      min-height: 72px;
       padding: 16px 18px;
       font-family: var(--font-serif);
       font-size: 15px;
@@ -616,7 +581,7 @@
       outline: none;
       resize: vertical;
       line-height: 1.8;
-      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
     }
 
     .mood-textarea::placeholder {
@@ -632,6 +597,7 @@
     .mood-textarea:focus {
       border-color: var(--color-accent);
       background: rgba(122, 143, 166, 0.02);
+      transform: scale(1.01);
     }
 
     .mood-textarea:focus-visible {
@@ -947,6 +913,155 @@
       z-index: 1;
     }
 
+    /* ====== 花瓣飘落动画 ====== */
+    @keyframes petalFall {
+      0% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(120px) rotate(180deg) scale(0.5);
+      }
+    }
+
+    .petal-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9998;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50% 0 50% 0;
+      opacity: 0;
+      animation: petalFall 1.8s ease-out forwards;
+    }
+
+    .petal--pink { background: #F2C4C4; }
+    .petal--peach { background: #F5D5C8; }
+    .petal--lavender { background: #D8CDE8; }
+    .petal--mint { background: #C8DDD0; }
+    .petal--gold { background: #F0DDB8; }
+
+    /* ====== 连续记录激励 ====== */
+    .mood-streak {
+      font-size: var(--text-sm);
+      font-weight: 400;
+      color: var(--color-gold);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    /* ====== 情绪小岛插画 ====== */
+    .mood-isle-icon {
+      position: absolute;
+      bottom: 12px;
+      right: 16px;
+      font-size: 2.5rem;
+      opacity: 0.12;
+      line-height: 1;
+      pointer-events: none;
+      z-index: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    /* ====== 最近心情足迹 ====== */
+    .mood-footprint-section {
+      margin-top: 24px;
+      padding: 18px 16px;
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+      animation: fadeInUp 0.8s ease-out 0.3s both;
+      position: relative;
+    }
+
+    .mood-footprint-title {
+      font-size: var(--text-xs);
+      font-weight: 300;
+      letter-spacing: 2px;
+      color: var(--color-muted);
+      margin-bottom: 14px;
+      text-transform: lowercase;
+    }
+
+    .mood-footprint-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .mood-footprint-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .mood-footprint-item:hover {
+      transform: scale(1.12);
+    }
+
+    .mood-footprint-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .mood-footprint-item:hover .mood-footprint-dot {
+      border-color: rgba(60, 46, 42, 0.2);
+      box-shadow: 0 0 6px rgba(60, 46, 42, 0.1);
+    }
+
+    .mood-footprint-date {
+      font-size: 9px;
+      font-weight: 300;
+      color: var(--color-muted);
+      letter-spacing: 0.3px;
+    }
+
+    .mood-footprint-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(60, 46, 42, 0.88);
+      color: #FFF;
+      font-size: 11px;
+      font-weight: 300;
+      padding: 6px 10px;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+      z-index: 5;
+      white-space: nowrap;
+      transform: translate(-50%, -120%);
+    }
+
+    .mood-footprint-tooltip--visible {
+      opacity: 1;
+    }
+
+    /* ====== 页码样式 ====== */
+    .mood-page-num {
+      font-size: var(--text-xs);
+      font-weight: 300;
+      color: var(--color-hint);
+      letter-spacing: 1px;
+      opacity: 0.7;
+    }
+
     /* ====== 底部波浪线 ====== */
     .mood-bottom-wave {
       width: 100%;
@@ -1059,21 +1174,14 @@
         gap: 6px;
       }
 
-      .mood-emotions .mood-emotion-btn:nth-child(1),
-      .mood-emotions .mood-emotion-btn:nth-child(5) {
-        flex: 0.7;
-      }
-      .mood-emotions .mood-emotion-btn:nth-child(3) {
-        flex: 1.15;
-      }
-
       .mood-emotion-btn {
-        padding: 10px 8px;
+        padding: 6px 14px;
         min-width: 56px;
+        min-height: 56px;
       }
 
       .mood-emotion-emoji {
-        font-size: 20px;
+        font-size: 22px;
       }
 
       .mood-emotion-label {
@@ -1082,7 +1190,7 @@
 
       .mood-textarea {
         font-size: 14px;
-        min-height: 120px;
+        min-height: 60px;
         padding: 12px 14px;
       }
 
@@ -1103,6 +1211,21 @@
         font-size: 16px;
         top: -8px;
         right: -8px;
+      }
+
+      .mood-isle-icon {
+        font-size: 1.8rem;
+        bottom: 8px;
+        right: 10px;
+      }
+
+      .mood-footprint-row {
+        gap: 10px;
+      }
+
+      .mood-footprint-dot {
+        width: 12px;
+        height: 12px;
       }
     }
 
@@ -1138,6 +1261,9 @@
   <!-- 背景呼吸光晕 -->
   <div class="bg-glow" aria-hidden="true"></div>
 
+  <!-- 花瓣飘落容器 -->
+  <div class="petal-container" id="petal-container" aria-hidden="true"></div>
+
   <!-- ====== 诗意导航栏 ====== -->
   <nav class="poetic-nav" aria-label="主导航">
     <p class="poetic-nav__top-line">where memories find their shore</p>
@@ -1155,10 +1281,13 @@
       <a class="poetic-nav__item" href="treehole.html">
         / 回声树洞 /<span class="poetic-nav__en">echo hollow</span>
       </a>
-      <a class="poetic-nav__item" href="#" role="button" aria-disabled="true" title="即将上线">
+      <a class="poetic-nav__item" href="quiz.html">
         / 心岛测度 /<span class="poetic-nav__en">isle measure</span>
       </a>
-      <a class="poetic-nav__item" href="#" role="button" aria-disabled="true" title="即将上线">
+      <a class="poetic-nav__item" href="bottle.html">
+        / 漂流瓶 /<span class="poetic-nav__en">drift bottle</span>
+      </a>
+      <a class="poetic-nav__item" href="profile.html">
         / 我的港湾 /<span class="poetic-nav__en">my haven</span>
       </a>
     </div>
@@ -1178,10 +1307,14 @@
           <span class="mood-card__date" id="title-date"></span>
           <span class="mood-card__weather mood-card__weather--loading" id="weather-text" aria-live="polite">天气加载中...</span>
         </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="mood-streak" id="streak-text"></span>
+          <span class="mood-page-num" id="page-num"></span>
+        </div>
       </div>
       <p class="mood-card__subtitle">Mood Diary</p>
 
-      <div class="mood-emotions-section">
+      <div class="mood-emotions-section" style="position:relative;">
         <p class="mood-section-label">今天的心情</p>
         <div class="mood-emotions" id="emotion-buttons">
           <button class="mood-emotion-btn" type="button" data-value="5" aria-pressed="false">
@@ -1205,6 +1338,7 @@
             <span class="mood-emotion-label">疲惫</span>
           </button>
         </div>
+        <span class="mood-isle-icon" id="isle-icon">🌊</span>
       </div>
 
       <div class="mood-divider"></div>
@@ -1217,7 +1351,7 @@
             id="diary-content"
             placeholder="今天发生了什么？…（200字以内）"
             maxlength="201"
-            rows="5"
+            rows="3"
           ></textarea>
           <p class="mood-char-count" id="char-count">还可输入 200 字</p>
         </div>
@@ -1240,6 +1374,13 @@
         <div class="mood-canvas-tooltip" id="canvas-tooltip" aria-hidden="true"></div>
       </div>
       <p class="mood-chart-signature">心屿 · 记录</p>
+    </section>
+
+    <!-- 最近心情足迹 -->
+    <section class="mood-footprint-section" aria-label="最近心情足迹" id="footprint-section">
+      <p class="mood-footprint-title">/ recent footprints /</p>
+      <div class="mood-footprint-row" id="footprint-row"></div>
+      <div class="mood-footprint-tooltip" id="footprint-tooltip" aria-hidden="true"></div>
     </section>
 
     <!-- 底部波浪线 -->
@@ -1265,13 +1406,153 @@
     </div>
   </div>
 
+  <script src="auth.js"></script>
   <script>
     (function () {
       'use strict';
 
+      if (!XinyuAuth.checkLogin()) return;
+
+      var _user = XinyuAuth.getCurrentUser();
+
       /* ───────── 常量 ───────── */
-      var STORAGE_KEY = 'moodEntries';
+      var STORAGE_KEY = XinyuAuth.userKey('moodEntries');
       var MAX_CHARS = 200;
+
+      var EMOTION_MAP = {
+        5: { name: '愉悦', emoji: '😊', isle: '☀️', color: '#FFD966' },
+        4: { name: '平静', emoji: '😐', isle: '🌊', color: '#9BB88B' },
+        3: { name: '低落', emoji: '😞', isle: '☁️🌧️', color: '#A9C2D9' },
+        2: { name: '烦躁', emoji: '😠', isle: '⚡', color: '#E6A8A8' },
+        1: { name: '疲惫', emoji: '😴', isle: '🌙', color: '#C5B9E6' }
+      };
+
+      /* ───────── 花瓣飘落动画 ───────── */
+
+      function triggerPetals() {
+        var container = document.getElementById('petal-container');
+        if (!container) return;
+        var colors = ['petal--pink', 'petal--peach', 'petal--lavender', 'petal--mint', 'petal--gold'];
+        for (var i = 0; i < 18; i++) {
+          (function (idx) {
+            setTimeout(function () {
+              var petal = document.createElement('span');
+              petal.className = 'petal ' + colors[Math.floor(Math.random() * colors.length)];
+              petal.style.left = (15 + Math.random() * 70) + '%';
+              petal.style.top = (20 + Math.random() * 30) + '%';
+              petal.style.animationDuration = (1.2 + Math.random() * 1.2) + 's';
+              petal.style.animationDelay = (Math.random() * 0.3) + 's';
+              petal.style.width = (6 + Math.random() * 6) + 'px';
+              petal.style.height = (6 + Math.random() * 6) + 'px';
+              container.appendChild(petal);
+              setTimeout(function () {
+                if (petal.parentNode) petal.parentNode.removeChild(petal);
+              }, 3000);
+            }, idx * 60);
+          })(i);
+        }
+      }
+
+      /* ───────── 连续记录天数 ───────── */
+
+      function calcStreak() {
+        var entries = loadAllEntries();
+        if (entries.length === 0) return 0;
+
+        var sorted = entries.slice().sort(function (a, b) {
+          return a.date < b.date ? -1 : a.date > b.date ? 1 : 0;
+        });
+
+        var dateSet = {};
+        for (var i = 0; i < sorted.length; i++) {
+          dateSet[sorted[i].date] = true;
+        }
+
+        var today = getTodayDateString();
+        var streak = 0;
+        var checkDate = new Date(today + 'T00:00:00');
+
+        if (!dateSet[today]) {
+          checkDate.setDate(checkDate.getDate() - 1);
+        }
+
+        while (true) {
+          var ds = checkDate.getFullYear() + '-' +
+            String(checkDate.getMonth() + 1).padStart(2, '0') + '-' +
+            String(checkDate.getDate()).padStart(2, '0');
+          if (dateSet[ds]) {
+            streak++;
+            checkDate.setDate(checkDate.getDate() - 1);
+          } else {
+            break;
+          }
+        }
+
+        return streak;
+      }
+
+      function updateStreak() {
+        var streakEl = document.getElementById('streak-text');
+        if (!streakEl) return;
+        var streak = calcStreak();
+        if (streak > 0) {
+          streakEl.textContent = '🔥 连续' + streak + '天';
+        } else {
+          streakEl.textContent = '开始第一天';
+        }
+      }
+
+      /* ───────── 页码 ───────── */
+
+      function updatePageNum() {
+        var pageNumEl = document.getElementById('page-num');
+        if (!pageNumEl) return;
+        var entries = loadAllEntries();
+        pageNumEl.textContent = '第' + (entries.length + 1) + '篇';
+      }
+
+      /* ───────── 情绪小岛图标 ───────── */
+
+      function updateIsleIcon() {
+        var isleEl = document.getElementById('isle-icon');
+        if (!isleEl) return;
+        var info = EMOTION_MAP[selectedEmotion];
+        if (info) {
+          isleEl.textContent = info.isle;
+        }
+      }
+
+      /* ───────── 最近心情足迹 ───────── */
+
+      function renderFootprint() {
+        var row = document.getElementById('footprint-row');
+        var section = document.getElementById('footprint-section');
+        if (!row || !section) return;
+
+        var entries = loadAllEntries();
+        if (entries.length === 0) {
+          section.style.display = 'none';
+          return;
+        }
+        section.style.display = '';
+
+        var sorted = entries.slice().sort(function (a, b) {
+          return a.date < b.date ? -1 : a.date > b.date ? 1 : 0;
+        });
+        var recent = sorted.slice(-5);
+
+        var html = '';
+        for (var i = 0; i < recent.length; i++) {
+          var item = recent[i];
+          var info = EMOTION_MAP[item.emotion] || EMOTION_MAP[4];
+          var dateLabel = item.date.substring(5);
+          html += '<div class="mood-footprint-item" data-date="' + escapeHTML(item.date) + '" data-content="' + escapeHTML(item.content || '') + '" data-emotion="' + (info.name) + '">';
+          html += '<span class="mood-footprint-dot" style="background:' + info.color + '"></span>';
+          html += '<span class="mood-footprint-date">' + escapeHTML(dateLabel) + '</span>';
+          html += '</div>';
+        }
+        row.innerHTML = html;
+      }
 
       /* ───────── DOM 引用 ───────── */
       var emotionButtons = document.getElementById('emotion-buttons');
@@ -1348,7 +1629,7 @@
       }
 
       /* ───────── 天气缓存 ───────── */
-      var WEATHER_CACHE_KEY = 'xinyu_weather_cache';
+      var WEATHER_CACHE_KEY = XinyuAuth.userKey('weather_cache');
       var WEATHER_CACHE_TTL = 30 * 60 * 1000;
 
       function getCachedWeather() {
@@ -1616,7 +1897,7 @@
         document.body.classList.remove('has-overlay');
 
         /* 焦点返回触发元素 */
-        if (prevFocusedElement) {
+        if (prevFocusedElement && prevFocusedElement.focus) {
           setTimeout(function () { prevFocusedElement.focus(); }, 100);
           prevFocusedElement = null;
         }
@@ -1655,11 +1936,16 @@
           if (btnValue === value) {
             btn.classList.add('mood-emotion-btn--selected');
             btn.setAttribute('aria-pressed', 'true');
+            btn.style.transform = 'scale(1.12)';
+            setTimeout(function () {
+              btn.style.transform = '';
+            }, 150);
           } else {
             btn.classList.remove('mood-emotion-btn--selected');
             btn.setAttribute('aria-pressed', 'false');
           }
         });
+        updateIsleIcon();
       }
 
       /* ───────── 表单验证 ───────── */
@@ -1686,15 +1972,25 @@
 
         setLoading(true);
 
-        /* 使用 setTimeout 确保 UI 更新后再执行 */
         setTimeout(function () {
           var content = diaryContent.value.trim();
           var saved = saveTodayEntry(selectedEmotion, content);
 
           if (saved) {
-            showToast('今日心情已记录 \u2713');
+            triggerPetals();
+            submitBtn.textContent = '✓ 已记录';
+            submitBtn.style.background = 'var(--color-green)';
+            setTimeout(function () {
+              submitBtn.textContent = '记录今日心情';
+              submitBtn.style.background = '';
+            }, 1500);
+            showToast('今日心情已存入心屿潮汐图 🌊');
             updateInfoBar();
+            updateStreak();
+            updatePageNum();
+            updateIsleIcon();
             drawTrendChart();
+            renderFootprint();
           } else {
             showToast('保存失败，请稍后重试', true);
           }
@@ -1738,8 +2034,8 @@
       function updateInfoBar() {
         var existing = findTodayEntry();
         if (existing !== null) {
-          var names = { 5: '\u{1F60A} 愉悦', 4: '\u{1F610} 平静', 3: '\u{1F61E} 低落', 2: '\u{1F620} 烦躁', 1: '\u{1F634} 疲惫' };
-          infoBar.textContent = '\u2714 今日已记录 \u00B7 ' + (names[existing.entry.emotion] || '');
+          var info = EMOTION_MAP[existing.entry.emotion];
+          infoBar.textContent = '\u2714 今日已记录 \u00B7 ' + (info ? info.emoji + ' ' + info.name : '');
         } else {
           infoBar.textContent = '';
         }
@@ -1910,10 +2206,10 @@
         }
 
         /* 更新 aria 描述 */
-        var emotionNames = { 5: '愉悦', 4: '平静', 3: '低落', 2: '烦躁', 1: '疲惫' };
         var summary = '最近' + recent.length + '天，';
         for (var m = 0; m < recent.length; m++) {
-          summary += recent[m].date.substring(5) + ' ' + (emotionNames[recent[m].emotion] || '') + (m < recent.length - 1 ? '、' : '');
+          var eInfo = EMOTION_MAP[recent[m].emotion];
+          summary += recent[m].date.substring(5) + ' ' + (eInfo ? eInfo.name : '') + (m < recent.length - 1 ? '、' : '');
         }
         canvas.setAttribute('aria-label', '最近7天情绪趋势图 - ' + summary);
       }
@@ -1955,8 +2251,8 @@
         }
 
         if (found) {
-          var emotionNames = { 5: '愉悦', 4: '平静', 3: '低落', 2: '烦躁', 1: '疲惫' };
-          var name = emotionNames[found.emotion] || '';
+          var fInfo = EMOTION_MAP[found.emotion];
+          var name = fInfo ? fInfo.name : '';
           var preview = found.content ? found.content.substring(0, 12) + (found.content.length > 12 ? '...' : '') : '';
           var text = found.date + ' \u00B7 ' + name + (preview ? ' \u00B7 ' + preview : '');
           canvasTooltip.textContent = text;
@@ -2037,7 +2333,6 @@
         if (!isNaN(value)) selectEmotion(value);
       });
 
-      /* 键盘支持情绪按钮 */
       emotionButtons.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') {
           var btn = e.target.closest('.mood-emotion-btn');
@@ -2062,7 +2357,6 @@
         if (e.target === confirmOverlay) cancelSave();
       });
 
-      /* 弹窗键盘焦点管理 */
       document.addEventListener('keydown', handleDialogKeydown);
 
       trendCanvas.addEventListener('mousemove', handleCanvasHover);
@@ -2079,11 +2373,46 @@
 
       window.addEventListener('resize', handleResize);
 
-      /* 禁用导航中 aria-disabled 链接的默认行为 */
       document.querySelectorAll('.poetic-nav__item[aria-disabled="true"]').forEach(function (link) {
         link.addEventListener('click', function (e) {
           e.preventDefault();
         });
+      });
+
+      document.addEventListener('click', function (e) {
+        var item = e.target.closest('.mood-footprint-item');
+        if (item) {
+          var date = item.getAttribute('data-date') || '';
+          var content = item.getAttribute('data-content') || '';
+          var emotion = item.getAttribute('data-emotion') || '';
+          if (content) {
+            alert(date + ' · ' + emotion + '\n\n' + content);
+          } else {
+            alert(date + ' · ' + emotion + '\n\n（无日记内容）');
+          }
+        }
+      });
+
+      var footprintTooltip = document.getElementById('footprint-tooltip');
+      document.addEventListener('mouseover', function (e) {
+        var item = e.target.closest('.mood-footprint-item');
+        if (item && footprintTooltip) {
+          var date = item.getAttribute('data-date') || '';
+          var emotion = item.getAttribute('data-emotion') || '';
+          footprintTooltip.textContent = date + ' · ' + emotion;
+          var rect = item.getBoundingClientRect();
+          var sectionRect = document.getElementById('footprint-section').getBoundingClientRect();
+          footprintTooltip.style.left = (rect.left + rect.width / 2 - sectionRect.left) + 'px';
+          footprintTooltip.style.top = (rect.top - sectionRect.top) + 'px';
+          footprintTooltip.classList.add('mood-footprint-tooltip--visible');
+        }
+      });
+
+      document.addEventListener('mouseout', function (e) {
+        var item = e.target.closest('.mood-footprint-item');
+        if (item && footprintTooltip) {
+          footprintTooltip.classList.remove('mood-footprint-tooltip--visible');
+        }
       });
 
       /* ───────── 初始化 ───────── */
@@ -2092,7 +2421,11 @@
       restoreTodayRecord();
       updateInfoBar();
       updateCharCount();
+      updateStreak();
+      updatePageNum();
+      updateIsleIcon();
       drawTrendChart();
+      renderFootprint();
 
     })();
   </script>

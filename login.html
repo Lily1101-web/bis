@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 · 心屿 Xinyu</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --color-bg: #F5F5F0;
+      --color-card: #FDFBF7;
+      --color-text: #3C2E2A;
+      --color-muted: #888888;
+      --color-hint: #A89A8A;
+      --color-border: #D0D6DC;
+      --color-accent: #7A8FA6;
+      --color-accent-hover: #6B7F99;
+      --color-green: #9BB88B;
+      --color-error: #C06050;
+      --font-sans: 'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+      --font-display: 'Playfair Display', 'Noto Serif SC', 'STSong', 'Songti SC', serif;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--color-bg);
+      background-attachment: fixed;
+      font-family: var(--font-sans);
+      font-weight: 300;
+      color: var(--color-text);
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(#D0C8C0 0.5px, transparent 0.5px);
+      background-size: 24px 24px;
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .login-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 400px;
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      padding: 2.5rem 2rem;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .login-brand {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .login-brand__name {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 400;
+      color: #2C2C2C;
+      letter-spacing: 0.08em;
+    }
+
+    .login-brand__sub {
+      font-size: 10px;
+      font-weight: 300;
+      color: var(--color-muted);
+      letter-spacing: 2px;
+      text-transform: lowercase;
+      margin-top: 6px;
+      opacity: 0.7;
+    }
+
+    .login-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--color-border);
+      margin-bottom: 24px;
+    }
+
+    .login-tab {
+      flex: 1;
+      padding: 10px 0;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      color: var(--color-muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .login-tab:hover {
+      color: var(--color-text);
+    }
+
+    .login-tab--active {
+      color: var(--color-green);
+      border-bottom-color: var(--color-green);
+    }
+
+    .login-form {
+      display: none;
+    }
+
+    .login-form--active {
+      display: block;
+    }
+
+    .login-field {
+      margin-bottom: 16px;
+    }
+
+    .login-field__label {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--color-hint);
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .login-field__input {
+      width: 100%;
+      padding: 10px 12px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--color-text);
+      background: transparent;
+      border: 1px solid var(--color-border);
+      transition: border-color 0.2s ease;
+    }
+
+    .login-field__input:focus {
+      outline: none;
+      border-color: var(--color-accent);
+    }
+
+    .login-field__input::placeholder {
+      color: var(--color-hint);
+      opacity: 0.5;
+    }
+
+    .login-error {
+      font-size: 11px;
+      color: var(--color-error);
+      min-height: 16px;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .login-submit {
+      width: 100%;
+      padding: 12px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 400;
+      color: #FFFFFF;
+      background: var(--color-accent);
+      border: none;
+      cursor: pointer;
+      letter-spacing: 2px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .login-submit:hover {
+      background: var(--color-accent-hover);
+    }
+
+    .login-submit:active {
+      transform: scale(0.98);
+    }
+
+    .login-footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 10px;
+      color: var(--color-muted);
+      letter-spacing: 1px;
+      opacity: 0.6;
+    }
+
+    .login-toast {
+      position: fixed;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%) translateY(0);
+      background: var(--color-text);
+      color: var(--color-card);
+      padding: 10px 24px;
+      font-size: 13px;
+      letter-spacing: 1px;
+      z-index: 100;
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      pointer-events: none;
+    }
+
+    .login-toast--visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-10px);
+    }
+
+    @media (max-width: 480px) {
+      .login-card {
+        padding: 2rem 1.25rem;
+      }
+
+      .login-brand__name {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-card">
+    <div class="login-brand">
+      <p class="login-brand__name">心屿</p>
+      <p class="login-brand__sub">where memories find their shore</p>
+    </div>
+
+    <div class="login-tabs">
+      <button class="login-tab login-tab--active" data-tab="login" type="button">登录</button>
+      <button class="login-tab" data-tab="register" type="button">注册</button>
+    </div>
+
+    <form class="login-form login-form--active" id="login-form" autocomplete="off">
+      <div class="login-field">
+        <label class="login-field__label" for="login-qq">QQ 号</label>
+        <input class="login-field__input" id="login-qq" type="text" inputmode="numeric" placeholder="请输入QQ号" maxlength="12" autocomplete="off">
+      </div>
+      <div class="login-field">
+        <label class="login-field__label" for="login-pwd">密码</label>
+        <input class="login-field__input" id="login-pwd" type="password" placeholder="请输入密码" autocomplete="off">
+      </div>
+      <p class="login-error" id="login-error"></p>
+      <button class="login-submit" type="submit">登录心屿</button>
+    </form>
+
+    <form class="login-form" id="register-form" autocomplete="off">
+      <div class="login-field">
+        <label class="login-field__label" for="reg-qq">QQ 号</label>
+        <input class="login-field__input" id="reg-qq" type="text" inputmode="numeric" placeholder="10-12位数字" maxlength="12" autocomplete="off">
+      </div>
+      <div class="login-field">
+        <label class="login-field__label" for="reg-nick">昵称</label>
+        <input class="login-field__input" id="reg-nick" type="text" placeholder="2-12个字符" maxlength="12" autocomplete="off">
+      </div>
+      <div class="login-field">
+        <label class="login-field__label" for="reg-pwd">密码</label>
+        <input class="login-field__input" id="reg-pwd" type="password" placeholder="至少6位" autocomplete="off">
+      </div>
+      <p class="login-error" id="reg-error"></p>
+      <button class="login-submit" type="submit">注册并登录</button>
+    </form>
+
+    <p class="login-footer">VOL. I — EDITION OF MAY 2026</p>
+  </div>
+
+  <div class="login-toast" id="login-toast" aria-live="polite"></div>
+
+  <script src="auth.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      if (XinyuAuth.isLoggedIn()) {
+        location.href = 'index.html';
+        return;
+      }
+
+      var tabs = document.querySelectorAll('.login-tab');
+      var loginForm = document.getElementById('login-form');
+      var registerForm = document.getElementById('register-form');
+      var loginError = document.getElementById('login-error');
+      var regError = document.getElementById('reg-error');
+
+      for (var i = 0; i < tabs.length; i++) {
+        tabs[i].addEventListener('click', function () {
+          var target = this.getAttribute('data-tab');
+          for (var j = 0; j < tabs.length; j++) {
+            tabs[j].classList.toggle('login-tab--active', tabs[j].getAttribute('data-tab') === target);
+          }
+          loginForm.classList.toggle('login-form--active', target === 'login');
+          registerForm.classList.toggle('login-form--active', target === 'register');
+          loginError.textContent = '';
+          regError.textContent = '';
+        });
+      }
+
+      function showToast(text) {
+        var t = document.getElementById('login-toast');
+        t.textContent = text;
+        t.classList.add('login-toast--visible');
+        clearTimeout(t._tid);
+        t._tid = setTimeout(function () { t.classList.remove('login-toast--visible'); }, 2000);
+      }
+
+      loginForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        loginError.textContent = '';
+        var qq = document.getElementById('login-qq').value.trim();
+        var pwd = document.getElementById('login-pwd').value;
+
+        if (!qq) { loginError.textContent = '请输入QQ号'; return; }
+        if (!pwd) { loginError.textContent = '请输入密码'; return; }
+
+        var result = XinyuAuth.login(qq, pwd);
+        if (result.ok) {
+          XinyuAuth.setCurrentUser(result.user);
+          showToast('欢迎回来，' + result.user.nickname + ' ✦');
+          setTimeout(function () { location.href = 'index.html'; }, 600);
+        } else {
+          loginError.textContent = result.msg;
+        }
+      });
+
+      registerForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        regError.textContent = '';
+        var qq = document.getElementById('reg-qq').value.trim();
+        var nick = document.getElementById('reg-nick').value.trim();
+        var pwd = document.getElementById('reg-pwd').value;
+
+        if (!/^\d{10,12}$/.test(qq)) { regError.textContent = 'QQ号需为10-12位数字'; return; }
+        if (nick.length < 2 || nick.length > 12) { regError.textContent = '昵称需2-12个字符'; return; }
+        if (pwd.length < 6) { regError.textContent = '密码至少6位'; return; }
+
+        var result = XinyuAuth.register(qq, nick, pwd);
+        if (result.ok) {
+          XinyuAuth.setCurrentUser(result.user);
+          showToast('欢迎来到心屿，' + nick + ' ✦');
+          setTimeout(function () { location.href = 'index.html'; }, 600);
+        } else {
+          regError.textContent = result.msg;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

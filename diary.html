@@ -566,7 +566,7 @@
     <p class="diary__subtitle">Mood Diary</p>
 
     <div class="diary__section">
-      <p class="diary__section-label">今天的心�?/p>
+      <p class="diary__section-label">今天的心�?/p>
       <div class="diary__emotions" id="emotion-buttons">
         <button
           class="diary__emotion-btn"
@@ -576,7 +576,7 @@
         >
           <span class="diary__emotion-emoji">&#x1F60A;</span>
           <span class="diary__emotion-label">愉悦</span>
-          <span class="diary__emotion-score">5�?/span>
+          <span class="diary__emotion-score">5�?/span>
         </button>
         <button
           class="diary__emotion-btn"
@@ -586,7 +586,7 @@
         >
           <span class="diary__emotion-emoji">&#x1F610;</span>
           <span class="diary__emotion-label">平静</span>
-          <span class="diary__emotion-score">4�?/span>
+          <span class="diary__emotion-score">4�?/span>
         </button>
         <button
           class="diary__emotion-btn"
@@ -596,7 +596,7 @@
         >
           <span class="diary__emotion-emoji">&#x1F61E;</span>
           <span class="diary__emotion-label">低落</span>
-          <span class="diary__emotion-score">3�?/span>
+          <span class="diary__emotion-score">3�?/span>
         </button>
         <button
           class="diary__emotion-btn"
@@ -606,7 +606,7 @@
         >
           <span class="diary__emotion-emoji">&#x1F620;</span>
           <span class="diary__emotion-label">烦躁</span>
-          <span class="diary__emotion-score">2�?/span>
+          <span class="diary__emotion-score">2�?/span>
         </button>
         <button
           class="diary__emotion-btn"
@@ -616,7 +616,7 @@
         >
           <span class="diary__emotion-emoji">&#x1F634;</span>
           <span class="diary__emotion-label">疲惫</span>
-          <span class="diary__emotion-score">1�?/span>
+          <span class="diary__emotion-score">1�?/span>
         </button>
       </div>
     </div>
@@ -627,11 +627,11 @@
         <textarea
           class="diary__textarea"
           id="diary-content"
-          placeholder="今天发生了什么？写下你想记住的一切…�?
+          placeholder="今天发生了什么？写下你想记住的一切…�?
           maxlength="200"
           rows="5"
         ></textarea>
-        <p class="diary__char-count" id="char-count">剩余 200 �?/p>
+        <p class="diary__char-count" id="char-count">剩余 200 �?/p>
       </div>
     </div>
 
@@ -661,12 +661,17 @@
     </div>
   </div>
 
+  <script src="auth.js"></script>
   <script>
     (function () {
       'use strict';
 
+      if (!XinyuAuth.checkLogin()) return;
+
+      var _user = XinyuAuth.getCurrentUser();
+
       /* ───────── localStorage 键名前缀 ───────── */
-      var STORAGE_PREFIX = 'xinyu_diary_';
+      var STORAGE_PREFIX = 'xinyu_diary_' + _user.userId + '_';
 
       /* ───────── DOM 元素引用 ───────── */
       var emotionButtons = document.getElementById('emotion-buttons');
@@ -679,11 +684,11 @@
       var confirmOk = document.getElementById('confirm-ok');
       var infoBar = document.getElementById('info-bar');
 
-      /* ───────── 状态变�?───────── */
-      var selectedEmotion = null;   // 当前选中的心情分�?      var pendingSave = false;       // 是否等待覆盖确认
-      var toastTimer = null;         // Toast 自动隐藏定时�?
+      /* ───────── 状态变�?───────── */
+      var selectedEmotion = null;   // 当前选中的心情分�?      var pendingSave = false;       // 是否等待覆盖确认
+      var toastTimer = null;         // Toast 自动隐藏定时�?
       /**
-       * 获取今天�?localStorage 键名
+       * 获取今天�?localStorage 键名
        * 格式：xinyu_diary_YYYY-MM-DD
        * @returns {string}
        */
@@ -709,7 +714,7 @@
 
       /**
        * 将日记记录保存到 localStorage
-       * @param {string} dateStr - 日期字符�?       * @param {number} emotionValue - 心情分�?(1-5)
+       * @param {string} dateStr - 日期字符�?       * @param {number} emotionValue - 心情分�?(1-5)
        * @param {string} content - 日记内容
        * @returns {boolean} 是否保存成功
        */
@@ -731,7 +736,7 @@
       }
 
       /**
-       * �?localStorage 加载今天的日记记�?       * @returns {object|null} 记录对象�?null
+       * �?localStorage 加载今天的日记记�?       * @returns {object|null} 记录对象�?null
        */
       function loadTodayRecord() {
         try {
@@ -750,7 +755,7 @@
       }
 
       /**
-       * 检查今天是否已有记�?       * @returns {boolean}
+       * 检查今天是否已有记�?       * @returns {boolean}
        */
       function hasTodayRecord() {
         return loadTodayRecord() !== null;
@@ -761,7 +766,7 @@
        */
       function updateCharCount() {
         var remaining = 200 - diaryContent.value.length;
-        charCount.textContent = '剩余 ' + remaining + ' �?;
+        charCount.textContent = '剩余 ' + remaining + ' �?;
 
         if (remaining <= 30) {
           charCount.classList.add('diary__char-count--warn');
@@ -773,7 +778,7 @@
       /**
        * 显示 Toast 通知
        * @param {string} message - 提示文字
-       * @param {boolean} [isError] - 是否为错误提�?       */
+       * @param {boolean} [isError] - 是否为错误提�?       */
       function showToast(message, isError) {
         if (toastTimer) {
           clearTimeout(toastTimer);
@@ -804,7 +809,7 @@
       }
 
       /**
-       * 表单验证：确保已选择心情且日记内容非�?       * @returns {boolean}
+       * 表单验证：确保已选择心情且日记内容非�?       * @returns {boolean}
        */
       function validateForm() {
         if (!selectedEmotion) {
@@ -832,7 +837,7 @@
         var saved = saveDiaryRecord(dateStr, selectedEmotion, content);
 
         if (saved) {
-          showToast('今日心情已记�?&#10003;');
+          showToast('今日心情已记�?&#10003;');
           updateInfoBar();
         } else {
           showToast('保存失败，请稍后重试', true);
@@ -841,7 +846,7 @@
 
       /**
        * 提交入口：先验证表单，检测当天是否已记录
-       * 若已有记录则弹出覆盖确认对话�?       */
+       * 若已有记录则弹出覆盖确认对话�?       */
       function handleSubmit() {
         if (!validateForm()) return;
 
@@ -865,7 +870,7 @@
       }
 
       /**
-       * 选中某个情绪按钮，更�?UI 状�?       * @param {number} value - 心情分�?       */
+       * 选中某个情绪按钮，更�?UI 状�?       * @param {number} value - 心情分�?       */
       function selectEmotion(value) {
         selectedEmotion = value;
 
@@ -883,7 +888,7 @@
       }
 
       /**
-       * 将已有记录恢复到表单�?       * @param {object} record - 日记记录对象
+       * 将已有记录恢复到表单�?       * @param {object} record - 日记记录对象
        */
       function restoreRecord(record) {
         selectEmotion(record.emotion);
@@ -902,14 +907,14 @@
             1: '&#x1F634; 疲惫'
           };
           var emotionDisplay = emotionNames[record.emotion] || '';
-          infoBar.innerHTML = '今日已记�?&middot; ' + emotionDisplay;
+          infoBar.innerHTML = '今日已记�?&middot; ' + emotionDisplay;
         } else {
           infoBar.innerHTML = '';
         }
       }
 
       /**
-       * 页面初始化：加载已有记录、绑定事�?       */
+       * 页面初始化：加载已有记录、绑定事�?       */
       function initPage() {
         var todayRecord = loadTodayRecord();
         if (todayRecord) {

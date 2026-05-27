@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的港湾 · 心屿 Xinyu</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --color-bg:        #F5F5F0;
+      --color-card:      #FDFBF7;
+      --color-nav-bg:    #F8F7F2;
+      --color-text:      #3C2E2A;
+      --color-subtle:    #5A4A42;
+      --color-muted:     #888888;
+      --color-hint:      #A89A8A;
+      --color-border:    #D0D6DC;
+      --color-divider:   #EDE8E2;
+      --color-accent:    #7A8FA6;
+      --color-green:     #9BB88B;
+      --color-warm-bg:   #F9F6F2;
+      --color-decor:     #D4C5B9;
+
+      --font-sans:    'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+      --font-display: 'Playfair Display', 'Noto Serif SC', 'STSong', 'Songti SC', serif;
+
+      --text-xs:   0.625rem;
+      --text-sm:   0.75rem;
+      --text-base: 0.875rem;
+      --text-md:   1rem;
+      --text-xl:   clamp(1.25rem, 3.5vw, 2rem);
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--color-bg);
+      background-attachment: fixed;
+      font-family: var(--font-sans);
+      font-weight: 300;
+      color: var(--color-text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(#D0C8C0 0.5px, transparent 0.5px);
+      background-size: 20px 20px;
+      opacity: 0.18;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes waveShimmer {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.7; }
+    }
+
+    @keyframes starGlow {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 0.8; }
+    }
+
+    @keyframes countUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    .poetic-nav {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 36px 24px 0;
+      background: var(--color-nav-bg);
+      z-index: 1;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .poetic-nav__top-line {
+      font-size: 9px;
+      font-weight: 300;
+      letter-spacing: 3px;
+      color: var(--color-muted);
+      opacity: 0.7;
+      text-transform: lowercase;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .poetic-nav__brand-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 640px;
+    }
+
+    .poetic-nav__brand {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 400;
+      color: #2C2C2C;
+      letter-spacing: 0.08em;
+      line-height: 1;
+    }
+
+    .poetic-nav__module {
+      font-size: 11px;
+      font-weight: 300;
+      color: var(--color-muted);
+      opacity: 0.8;
+      letter-spacing: 0.1em;
+      line-height: 1;
+      padding-bottom: 2px;
+    }
+
+    .poetic-nav__items {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 24px;
+      padding-bottom: 40px;
+    }
+
+    .poetic-nav__item {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      color: #6A6A6A;
+      opacity: 0.35;
+      cursor: pointer;
+      padding: 6px 4px;
+      transition: opacity 0.2s ease, color 0.2s ease;
+      text-transform: lowercase;
+      border-left: 3px solid transparent;
+      text-decoration: none;
+    }
+
+    .poetic-nav__item:hover {
+      opacity: 1;
+      color: var(--color-accent);
+    }
+
+    .poetic-nav__item--active {
+      color: var(--color-green);
+      opacity: 1;
+      font-weight: 400;
+      border-left: 3px solid var(--color-green);
+      padding-left: 12px;
+    }
+
+    .poetic-nav__item--active .poetic-nav__en {
+      color: var(--color-green);
+      opacity: 1;
+    }
+
+    .poetic-nav__en {
+      display: block;
+      font-size: 8px;
+      font-weight: 300;
+      letter-spacing: 1px;
+      color: #6A6A6A;
+      opacity: 0.35;
+      margin-top: 3px;
+      transition: opacity 0.2s ease, color 0.2s ease;
+      text-transform: lowercase;
+    }
+
+    .poetic-nav__item:hover .poetic-nav__en {
+      color: var(--color-accent);
+      opacity: 1;
+    }
+
+    .page-main {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 48px 24px 80px;
+    }
+
+    .profile-card {
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      max-width: 560px;
+      width: 100%;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .profile-decoration {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 28px;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .profile-decoration__waves {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+    }
+
+    .profile-decoration__wave {
+      height: 1px;
+      background: var(--color-decor);
+      animation: waveShimmer 5s ease-in-out infinite;
+    }
+
+    .profile-decoration__wave--top {
+      width: 60px;
+    }
+
+    .profile-decoration__wave--bottom {
+      width: 40px;
+      animation-delay: 0.4s;
+    }
+
+    .profile-decoration__diamond {
+      color: var(--color-green);
+      font-size: 10px;
+      line-height: 1;
+      margin-top: 6px;
+      animation: starGlow 4s ease-in-out infinite;
+    }
+
+    .user-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 32px;
+      animation: fadeInUp 1s ease-out 0.1s both;
+      position: relative;
+    }
+
+    .user-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--color-decor);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-bottom: 16px;
+      transition: transform 0.3s ease;
+    }
+
+    .user-avatar:hover {
+      transform: scale(1.05);
+    }
+
+    .user-identity {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      position: relative;
+    }
+
+    .user-greeting {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: #2C2C2C;
+      letter-spacing: 0.04em;
+      text-align: center;
+    }
+
+    .user-edit-btn {
+      background: none;
+      border: none;
+      font-size: 0.9rem;
+      color: var(--color-hint);
+      cursor: pointer;
+      padding: 2px 4px;
+      line-height: 1;
+      transition: color 0.2s ease, transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .user-edit-btn:hover {
+      color: var(--color-accent);
+      transform: scale(1.1);
+    }
+
+    .user-subtitle {
+      font-size: 0.75rem;
+      font-weight: 300;
+      color: var(--color-hint);
+      letter-spacing: 2px;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    .stats-grid {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 32px;
+      animation: fadeInUp 1s ease-out 0.2s both;
+    }
+
+    .stat-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 10px;
+      background: rgba(60, 46, 42, 0.04);
+      border-radius: 8px;
+      gap: 6px;
+    }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 400;
+      color: #2C2C2C;
+      line-height: 1;
+    }
+
+    .stat-icon {
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.65rem;
+      font-weight: 300;
+      color: var(--color-muted);
+      letter-spacing: 1px;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .stat-cta {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 5px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+      color: var(--color-green);
+      background: transparent;
+      border: 1px solid var(--color-green);
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+      text-decoration: none;
+    }
+
+    .stat-cta:hover {
+      background: var(--color-green);
+      color: #fff;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 400;
+      color: #2C2C2C;
+      letter-spacing: 0.04em;
+      margin-bottom: 16px;
+    }
+
+    .quiz-section {
+      margin-bottom: 32px;
+      animation: fadeInUp 1s ease-out 0.3s both;
+    }
+
+    .quiz-loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 20px;
+      gap: 12px;
+    }
+
+    .quiz-loading__dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .quiz-loading__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-hint);
+      animation: dotPulse 1.2s ease-in-out infinite;
+    }
+
+    .quiz-loading__dot:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .quiz-loading__dot:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    .quiz-loading__text {
+      font-size: var(--text-sm);
+      font-weight: 300;
+      color: var(--color-hint);
+    }
+
+    .quiz-error {
+      text-align: center;
+      padding: 24px 20px;
+      color: var(--color-hint);
+      font-size: var(--text-sm);
+      font-style: italic;
+    }
+
+    .quiz-error__retry {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 16px;
+      font-size: var(--text-xs);
+      color: var(--color-accent);
+      background: none;
+      border: 1px solid var(--color-accent);
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .quiz-error__retry:hover {
+      background: rgba(122, 143, 166, 0.1);
+    }
+
+    .quiz-item__desc {
+      font-size: var(--text-xs);
+      font-weight: 300;
+      color: var(--color-hint);
+      margin-top: 2px;
+      max-width: 200px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .quiz-empty-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 20px;
+      background: rgba(60, 46, 42, 0.03);
+      border-radius: 8px;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .quiz-empty-card__icon {
+      font-size: 1.8rem;
+      line-height: 1;
+    }
+
+    .quiz-empty-card__text {
+      font-size: var(--text-base);
+      font-weight: 300;
+      color: var(--color-subtle);
+      line-height: 1.6;
+    }
+
+    .quiz-empty-card__btn {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 8px 24px;
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: 400;
+      letter-spacing: 0.5px;
+      color: #fff;
+      background: var(--color-green);
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .quiz-empty-card__btn:hover {
+      opacity: 0.85;
+      transform: translateY(-1px);
+    }
+
+    .quiz-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      background: rgba(60, 46, 42, 0.03);
+      border-radius: 6px;
+      margin-bottom: 8px;
+      transition: background 0.2s ease;
+    }
+
+    .quiz-item:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .quiz-item:hover {
+      background: rgba(60, 46, 42, 0.06);
+    }
+
+    .quiz-item__left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quiz-item__emoji {
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    .quiz-item__type {
+      font-size: var(--text-base);
+      font-weight: 300;
+      color: var(--color-text);
+    }
+
+    .quiz-item__right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+    }
+
+    .quiz-item__date {
+      font-size: var(--text-xs);
+      font-weight: 300;
+      color: var(--color-muted);
+      letter-spacing: 0.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .quiz-more {
+      display: block;
+      margin-top: 14px;
+      font-size: var(--text-sm);
+      font-weight: 300;
+      color: var(--color-hint);
+      text-align: center;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px 0;
+      letter-spacing: 0.5px;
+      transition: color 0.2s ease;
+      text-decoration: none;
+    }
+
+    .quiz-more:hover {
+      color: var(--color-accent);
+    }
+
+    .feature-section {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 32px;
+      animation: fadeInUp 1s ease-out 0.4s both;
+    }
+
+    .feature-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 20px;
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: 300;
+      color: var(--color-text);
+      background: transparent;
+      border: 1px solid var(--color-border);
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+      text-decoration: none;
+    }
+
+    .feature-btn:hover {
+      background: rgba(60, 46, 42, 0.05);
+      border-color: var(--color-hint);
+    }
+
+    .feature-btn__icon {
+      font-size: 0.9rem;
+      line-height: 1;
+    }
+
+    .verse-section {
+      text-align: center;
+      padding: 24px 0 12px;
+      animation: fadeInUp 1s ease-out 0.5s both;
+      cursor: pointer;
+      transition: opacity 0.3s ease;
+    }
+
+    .verse-section:hover {
+      opacity: 0.7;
+    }
+
+    .verse-text {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--color-hint);
+      line-height: 1.8;
+      letter-spacing: 0.04em;
+    }
+
+    .verse-hint {
+      font-size: var(--text-xs);
+      color: var(--color-border);
+      margin-top: 6px;
+      letter-spacing: 1px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: flex-end;
+      gap: 16px;
+      padding: 0 0 40px;
+      animation: fadeIn 1.4s ease-out 0.6s both;
+    }
+
+    .footer-link {
+      font-size: 10px;
+      font-weight: 300;
+      color: var(--color-hint);
+      line-height: 1.2;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: color 0.2s ease;
+      text-decoration: none;
+    }
+
+    .footer-link:hover {
+      color: var(--color-accent);
+    }
+
+    .site-footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding-bottom: 24px;
+      animation: fadeIn 1.4s ease-out 0.7s both;
+    }
+
+    .site-footer__text {
+      font-size: 10px;
+      font-weight: 300;
+      color: var(--color-muted);
+      letter-spacing: 0.06em;
+      opacity: 0.6;
+    }
+
+    @media (max-width: 640px) {
+      .poetic-nav {
+        padding: 28px 20px 0;
+      }
+
+      .poetic-nav__brand {
+        font-size: 22px;
+      }
+
+      .poetic-nav__module {
+        font-size: 10px;
+      }
+
+      .poetic-nav__items {
+        gap: 4px;
+        margin-top: 18px;
+      }
+
+      .poetic-nav__item {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        padding: 5px 3px;
+      }
+
+      .poetic-nav__en {
+        font-size: 7px;
+      }
+
+      .poetic-nav__top-line {
+        font-size: 8px;
+        letter-spacing: 2px;
+      }
+
+      .page-main {
+        padding: 32px 16px 60px;
+      }
+
+      .profile-card {
+        width: 92%;
+        padding: 1.25rem;
+      }
+
+      .user-greeting {
+        font-size: 1.15rem;
+      }
+
+      .stats-grid {
+        gap: 8px;
+      }
+
+      .stat-card {
+        padding: 16px 6px;
+      }
+
+      .stat-number {
+        font-size: 1.4rem;
+      }
+
+      .stat-label {
+        font-size: 0.6rem;
+      }
+
+      .feature-section {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .feature-btn {
+        width: 100%;
+        max-width: 260px;
+        justify-content: center;
+      }
+
+      .footer-links {
+        justify-content: center;
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .stats-grid {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .stat-card {
+        flex-direction: row;
+        justify-content: center;
+        gap: 12px;
+        padding: 14px 16px;
+      }
+
+      .stat-card .stat-number {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="poetic-nav" aria-label="主导览">
+    <p class="poetic-nav__top-line">where memories find their shore</p>
+    <div class="poetic-nav__brand-row">
+      <span class="poetic-nav__brand">心屿 ·</span>
+      <span class="poetic-nav__module">我的港湾</span>
+    </div>
+    <div class="poetic-nav__items">
+      <a class="poetic-nav__item" href="index.html">
+        / 潮汐书简 /<span class="poetic-nav__en">tides &amp; letters</span>
+      </a>
+      <a class="poetic-nav__item" href="mood.html">
+        / 情绪潮汐 /<span class="poetic-nav__en">mood tides</span>
+      </a>
+      <a class="poetic-nav__item" href="treehole.html">
+        / 回声树洞 /<span class="poetic-nav__en">echo hollow</span>
+      </a>
+      <a class="poetic-nav__item" href="quiz.html">
+        / 心岛测度 /<span class="poetic-nav__en">isle measure</span>
+      </a>
+      <a class="poetic-nav__item" href="bottle.html">
+        / 漂流瓶 /<span class="poetic-nav__en">drift bottle</span>
+      </a>
+      <span class="poetic-nav__item poetic-nav__item--active">
+        / 我的港湾 /<span class="poetic-nav__en">my haven</span>
+      </span>
+    </div>
+  </nav>
+
+  <main class="page-main">
+    <div class="profile-card">
+
+      <div class="profile-decoration" aria-hidden="true">
+        <div class="profile-decoration__waves">
+          <span class="profile-decoration__wave profile-decoration__wave--top"></span>
+          <span class="profile-decoration__wave profile-decoration__wave--bottom"></span>
+        </div>
+        <span class="profile-decoration__diamond">✧</span>
+      </div>
+
+      <section class="user-section" aria-label="用户信息">
+        <div class="user-avatar" id="user-avatar">🏝️</div>
+        <div class="user-identity">
+          <h1 class="user-greeting" id="user-greeting">午安，测试用户</h1>
+          <button class="user-edit-btn" type="button" id="btn-edit" aria-label="编辑资料">✎</button>
+        </div>
+        <p class="user-subtitle" id="user-subtitle"></p>
+      </section>
+
+      <section class="stats-grid" aria-label="统计数据">
+        <div class="stat-card">
+          <span class="stat-number" id="mood-days" data-target="0">0</span>
+          <span class="stat-icon">📅</span>
+          <span class="stat-label">心情记录</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="quiz-count" data-target="0">0</span>
+          <span class="stat-icon">📊</span>
+          <span class="stat-label">完成测验</span>
+          <a class="stat-cta" href="bottle.html" id="quiz-cta" style="display:none">心情漂流瓶</a>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="week-days" data-target="0">0</span>
+          <span class="stat-icon">🗓️</span>
+          <span class="stat-label">本周记录</span>
+        </div>
+      </section>
+
+      <section class="quiz-section" aria-label="最近测验历史">
+        <h2 class="section-title">最近测验</h2>
+        <div id="quiz-history"></div>
+      </section>
+
+      <div class="feature-section">
+        <a class="feature-btn" href="treehole.html">
+          <span class="feature-btn__icon">📮</span>
+          <span>我的树洞回响</span>
+        </a>
+        <button class="feature-btn" type="button" id="btn-favorites">
+          <span class="feature-btn__icon">❤️</span>
+          <span>收藏的心屿文章</span>
+        </button>
+      </div>
+
+      <div class="verse-section" id="verse-section" role="button" tabindex="0" aria-label="点击切换诗句">
+        <p class="verse-text" id="verse-text"></p>
+        <p class="verse-hint">— 点击换一句 —</p>
+      </div>
+
+    </div>
+
+    <div class="footer-links">
+      <button class="footer-link" type="button" id="btn-password">修改密码</button>
+      <button class="footer-link" type="button" id="btn-logout">退出登录</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p class="site-footer__text">VOL. I — EDITION OF MAY 2026</p>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      if (!XinyuAuth.checkLogin()) return;
+
+      var _user = XinyuAuth.getCurrentUser();
+
+      var VERSES = [
+        '海记得每一片曾停靠的岸。',
+        '心是一座岛，潮汐是它的呼吸。',
+        '有些浪花，只为证明你来过。',
+        '在心屿，每一次沉默都是一种回答。',
+        '风不会停留，但心屿会记得它的方向。'
+      ];
+
+      function safeParse(key) {
+        try {
+          var raw = localStorage.getItem(key);
+          if (!raw) return null;
+          var data = JSON.parse(raw);
+          return Array.isArray(data) ? data : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function getMoodEntries() {
+        return safeParse(XinyuAuth.userKey('moodEntries')) || [];
+      }
+
+      function getMoodDays() {
+        var entries = getMoodEntries();
+        if (entries.length === 0) return 0;
+        var dates = {};
+        for (var i = 0; i < entries.length; i++) {
+          var d = entries[i].date;
+          if (d) dates[d] = true;
+        }
+        return Object.keys(dates).length;
+      }
+
+      function getWeekDays() {
+        var entries = getMoodEntries();
+        if (entries.length === 0) return 0;
+        var now = new Date();
+        var weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+        var dates = {};
+        for (var i = 0; i < entries.length; i++) {
+          var d = new Date(entries[i].date);
+          if (!isNaN(d.getTime()) && d >= weekAgo && d <= now) {
+            dates[entries[i].date] = true;
+          }
+        }
+        return Object.keys(dates).length;
+      }
+
+      function getEarliestDay() {
+        var entries = getMoodEntries();
+        if (entries.length === 0) return 0;
+        var earliest = null;
+        for (var i = 0; i < entries.length; i++) {
+          var d = new Date(entries[i].date);
+          if (!isNaN(d.getTime())) {
+            if (!earliest || d < earliest) earliest = d;
+          }
+        }
+        if (!earliest) return 0;
+        var now = new Date();
+        var diff = Math.floor((now - earliest) / (24 * 60 * 60 * 1000));
+        return diff + 1;
+      }
+
+      function getQuizData() {
+        var data = safeParse(XinyuAuth.userKey('quiz_history'));
+        if (data && data.length > 0) return data;
+        data = safeParse(XinyuAuth.userKey('mood_compass_history'));
+        if (data && data.length > 0) return data;
+        return [];
+      }
+
+      function getQuizCount() {
+        return getQuizData().length;
+      }
+
+      function extractResult(item) {
+        if (item.resultType) return item.resultType;
+        if (item.resultLabel) return item.resultLabel;
+        if (item.level) return item.level;
+        return '未知';
+      }
+
+      function getResultEmoji(result) {
+        var map = {
+          '平静': '😌', '安宁': '😌', 'calm': '😌',
+          '波动': '🌊', '焦虑': '🌊', 'anxious': '🌊',
+          '忧郁': '🌧️', '悲伤': '🌧️', 'sad': '🌧️',
+          '愉悦': '☀️', '快乐': '☀️', 'joy': '☀️',
+          '愤怒': '🔥', 'angry': '🔥',
+          '疲惫': '🌙', 'tired': '🌙'
+        };
+        var lower = result.toLowerCase();
+        for (var key in map) {
+          if (lower.indexOf(key.toLowerCase()) !== -1) return map[key];
+        }
+        return '✨';
+      }
+
+      function formatDate(dateStr) {
+        if (!dateStr) return '—';
+        var d = new Date(dateStr);
+        if (isNaN(d.getTime())) return dateStr;
+        var y = d.getFullYear();
+        var m = String(d.getMonth() + 1).padStart(2, '0');
+        var day = String(d.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + day;
+      }
+
+      function getGreeting() {
+        var h = new Date().getHours();
+        if (h >= 6 && h < 11) return '早安';
+        if (h >= 11 && h < 14) return '午安';
+        if (h >= 14 && h < 18) return '下午好';
+        return '晚安';
+      }
+
+      function escapeHtml(str) {
+        var div = document.createElement('div');
+        div.appendChild(document.createTextNode(str));
+        return div.innerHTML;
+      }
+
+      function animateNumber(el, target, duration) {
+        if (target === 0) {
+          el.textContent = '0';
+          return;
+        }
+        var start = 0;
+        var startTime = null;
+        function step(ts) {
+          if (!startTime) startTime = ts;
+          var progress = Math.min((ts - startTime) / duration, 1);
+          var eased = 1 - Math.pow(1 - progress, 3);
+          var current = Math.round(start + (target - start) * eased);
+          el.textContent = current;
+          if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      function navigateTo(url) {
+        try {
+          window.location.href = url;
+        } catch (e) {
+          console.error('[心屿] 页面跳转失败:', e);
+          try {
+            window.location.assign(url);
+          } catch (e2) {
+            console.error('[心屿] 备用跳转也失败:', e2);
+            var link = document.createElement('a');
+            link.href = url;
+            link.style.display = 'none';
+            document.body.appendChild(link);
+            link.click();
+          }
+        }
+      }
+
+      function showLoading(container) {
+        container.innerHTML =
+          '<div class="quiz-loading">' +
+            '<div class="quiz-loading__dots">' +
+              '<span class="quiz-loading__dot"></span>' +
+              '<span class="quiz-loading__dot"></span>' +
+              '<span class="quiz-loading__dot"></span>' +
+            '</div>' +
+            '<p class="quiz-loading__text">正在读取心屿记录…</p>' +
+          '</div>';
+      }
+
+      function showError(container) {
+        container.innerHTML =
+          '<div class="quiz-error">' +
+            '<p>读取记录时遇到了一点小问题</p>' +
+            '<button class="quiz-error__retry" type="button" id="quiz-retry-btn">重新加载</button>' +
+          '</div>';
+      }
+
+      function renderQuizHistory() {
+        var container = document.getElementById('quiz-history');
+        if (!container) return;
+
+        showLoading(container);
+
+        setTimeout(function () {
+          try {
+            var data = getQuizData();
+            if (!data || data.length === 0) {
+              container.innerHTML =
+                '<div class="quiz-empty-card">' +
+                  '<span class="quiz-empty-card__icon">🌱</span>' +
+                  '<p class="quiz-empty-card__text">还没有做过测验？<br>花两分钟看看小岛天气</p>' +
+                  '<button class="quiz-empty-card__btn" type="button" id="quiz-explore-btn">立即探索</button>' +
+                '</div>';
+              return;
+            }
+
+            var sorted = data.slice().sort(function (a, b) {
+              var da = new Date(a.date || 0);
+              var db = new Date(b.date || 0);
+              return db - da;
+            });
+
+            var recent = sorted.slice(0, 3);
+            var html = '';
+            for (var i = 0; i < recent.length; i++) {
+              var item = recent[i];
+              var result = extractResult(item);
+              var emoji = getResultEmoji(result);
+              var date = formatDate(item.date);
+              var desc = item.resultDescription || '';
+              html += '<div class="quiz-item">';
+              html += '<div class="quiz-item__left">';
+              html += '<span class="quiz-item__emoji">' + emoji + '</span>';
+              html += '<div>';
+              html += '<span class="quiz-item__type">' + escapeHtml(result) + '</span>';
+              if (desc) {
+                html += '<p class="quiz-item__desc">' + escapeHtml(desc) + '</p>';
+              }
+              html += '</div>';
+              html += '</div>';
+              html += '<div class="quiz-item__right">';
+              html += '<span class="quiz-item__date">' + escapeHtml(date) + '</span>';
+              html += '</div>';
+              html += '</div>';
+            }
+            html += '<button class="quiz-more" type="button" id="quiz-more-btn">查看更多历史 →</button>';
+            container.innerHTML = html;
+          } catch (e) {
+            console.error('[心屿] 渲染测验历史失败:', e);
+            showError(container);
+          }
+        }, 300);
+      }
+
+      function renderVerse() {
+        var idx = Math.floor(Math.random() * VERSES.length);
+        var verseEl = document.getElementById('verse-text');
+        if (verseEl) verseEl.textContent = VERSES[idx];
+      }
+
+      function switchVerse() {
+        var verseEl = document.getElementById('verse-text');
+        if (!verseEl) return;
+        var current = verseEl.textContent;
+        var idx;
+        do {
+          idx = Math.floor(Math.random() * VERSES.length);
+        } while (VERSES[idx] === current && VERSES.length > 1);
+        verseEl.style.opacity = '0';
+        setTimeout(function () {
+          verseEl.textContent = VERSES[idx];
+          verseEl.style.opacity = '1';
+        }, 200);
+      }
+
+      function init() {
+        var greetingEl = document.getElementById('user-greeting');
+        if (greetingEl) greetingEl.textContent = getGreeting() + '，' + (_user ? _user.nickname : '测试用户');
+
+        var subtitleEl = document.getElementById('user-subtitle');
+        var earliestDay = getEarliestDay();
+        if (subtitleEl && earliestDay > 0) {
+          subtitleEl.textContent = '第 ' + earliestDay + ' 天';
+          subtitleEl.style.display = '';
+        } else if (subtitleEl) {
+          subtitleEl.style.display = 'none';
+        }
+
+        var moodDays = getMoodDays();
+        var quizCount = getQuizCount();
+        var weekDays = getWeekDays();
+
+        var moodEl = document.getElementById('mood-days');
+        var quizEl = document.getElementById('quiz-count');
+        var weekEl = document.getElementById('week-days');
+
+        if (moodEl) animateNumber(moodEl, moodDays, 1000);
+        if (quizEl) animateNumber(quizEl, quizCount, 1000);
+        if (weekEl) animateNumber(weekEl, weekDays, 800);
+
+        var quizCta = document.getElementById('quiz-cta');
+        if (quizCta && quizCount === 0) {
+          quizCta.style.display = '';
+        }
+
+        renderQuizHistory();
+        renderVerse();
+
+        var btnEdit = document.getElementById('btn-edit');
+        if (btnEdit) {
+          btnEdit.addEventListener('click', function () {
+            alert('后续可编辑资料');
+          });
+        }
+
+        var btnFavorites = document.getElementById('btn-favorites');
+        if (btnFavorites) {
+          btnFavorites.addEventListener('click', function () {
+            alert('收藏列表功能即将上线');
+          });
+        }
+
+        var btnPassword = document.getElementById('btn-password');
+        if (btnPassword) {
+          btnPassword.addEventListener('click', function () {
+            alert('功能开发中');
+          });
+        }
+
+        var btnLogout = document.getElementById('btn-logout');
+        if (btnLogout) {
+          btnLogout.addEventListener('click', function () {
+            XinyuAuth.logout();
+          });
+        }
+
+        var verseSection = document.getElementById('verse-section');
+        if (verseSection) {
+          verseSection.addEventListener('click', switchVerse);
+          verseSection.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              switchVerse();
+            }
+          });
+        }
+
+        document.addEventListener('click', function (e) {
+          var target = e.target;
+          if (!target) return;
+          if (target.id === 'quiz-more-btn') {
+            alert('更多历史记录功能即将上线');
+            return;
+          }
+          if (target.id === 'quiz-explore-btn') {
+            e.preventDefault();
+            navigateTo('quiz.html');
+            return;
+          }
+          if (target.id === 'quiz-retry-btn') {
+            e.preventDefault();
+            renderQuizHistory();
+            return;
+          }
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>

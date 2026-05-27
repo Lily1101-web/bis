@@ -2,12 +2,20 @@
   'use strict';
 
   var STORAGE_PREFIX = 'xinyu_note_';
-  var USER_ID = 'current';
   var DEBOUNCE_DELAY = 3000;
   var TOAST_DURATION = 2000;
 
+  function getUserId() {
+    try {
+      if (window.XinyuAuth && XinyuAuth.getCurrentUser()) {
+        return XinyuAuth.getCurrentUser().userId;
+      }
+    } catch (e) {}
+    return 'anonymous';
+  }
+
   function getStorageKey(articleId) {
-    return STORAGE_PREFIX + articleId;
+    return STORAGE_PREFIX + getUserId() + '_' + articleId;
   }
 
   function formatTimestamp() {
@@ -38,7 +46,7 @@
 
     var trimmed = content ? content.trim() : '';
     var data = {
-      userId: USER_ID,
+      userId: getUserId(),
       articleId: articleId,
       note: trimmed,
       updatedAt: formatTimestamp()
