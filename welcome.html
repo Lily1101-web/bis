@@ -13,371 +13,300 @@
       box-sizing: border-box;
     }
 
-    html {
-      height: 100%;
-    }
+    html { height: 100%; }
 
     body {
-      min-height: 100%;
-      background-color: #F5F5F0;
-      font-family: 'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+      min-height: 100vh;
+      font-family: 'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
       font-weight: 300;
       color: #3C2E2A;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+
+      background:
+        linear-gradient(
+          135deg,
+          #F7F5F2 0%,
+          #FAF6F0 20%,
+          #F4EDE8 40%,
+          #F0EBE4 55%,
+          #EDE8E0 70%,
+          #F2EAEC 82%,
+          #EEEBEF 92%,
+          #F5F3F0 100%
+        );
+      background-size: 400% 400%;
+      animation: bgDrift 15s ease-in-out infinite, pageEntry 0.8s ease-out forwards;
     }
 
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: radial-gradient(#D0C8C0 0.5px, transparent 0.5px);
-      background-size: 24px 24px;
-      opacity: 0.2;
-      pointer-events: none;
-      z-index: 0;
+    @keyframes bgDrift {
+      0%, 100% { background-position: 0% 50%; }
+      25% { background-position: 80% 30%; }
+      50% { background-position: 60% 80%; }
+      75% { background-position: 10% 60%; }
     }
 
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(28px);
+    @keyframes pageEntry {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes bgDrift {
+      0%, 100% { background-position: 0% 50%; }
+      25% { background-position: 80% 30%; }
+      50% { background-position: 60% 80%; }
+      75% { background-position: 10% 60%; }
+    }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
       }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
     }
 
-    @keyframes waveShimmer {
-      0%, 100% { opacity: 0.45; }
-      50% { opacity: 0.7; }
-    }
-
-    @keyframes starGlow {
-      0%, 100% { opacity: 0.5; }
-      50% { opacity: 0.8; }
+    :focus-visible {
+      outline: 1px solid rgba(122, 143, 166, 0.5);
+      outline-offset: 3px;
     }
 
     .page {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 720px;
+      padding: 8vh 36px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 12vh 24px 80px;
-      min-height: 100vh;
-      position: relative;
-      z-index: 1;
     }
 
-    .card {
-      background: #FDFBF7;
-      border: 1px solid #D0D6DC;
-      padding: 2.5rem;
-      max-width: 640px;
-      width: 100%;
-      margin-left: auto;
-      margin-right: auto;
-      position: relative;
-    }
-
-    .decoration {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 2px;
-      margin-bottom: 24px;
-      animation: fadeInUp 1.4s ease-out;
-    }
-
-    .decoration__wave {
-      height: 1px;
-      background: #A89A8A;
-      animation: waveShimmer 5s ease-in-out infinite;
-    }
-
-    .decoration__wave--top {
-      width: 60px;
-    }
-
-    .decoration__wave--bottom {
-      width: 40px;
-      animation-delay: 0.4s;
-    }
-
-    .decoration__star {
-      color: #9BB88B;
-      font-size: 10px;
-      line-height: 1;
-      margin-top: 6px;
-      animation: starGlow 4s ease-in-out infinite;
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 300;
+      letter-spacing: 3px;
+      color: #B8A99A;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: riseIn 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0s both;
     }
 
     .title {
-      font-family: 'Playfair Display', 'Noto Serif SC', 'STSong', 'Songti SC', serif;
+      margin-top: 28px;
+      font-family: 'Playfair Display', 'Noto Serif SC', 'STSong', serif;
       font-weight: 400;
-      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-size: clamp(3rem, 9vw, 7.5rem);
       color: #2C2C2C;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      text-align: left;
-      line-height: 1.2;
-      animation: fadeInUp 1.4s ease-out 0.15s both;
+      letter-spacing: 0.18em;
+      line-height: 1.05;
+      opacity: 0;
+      animation: riseIn 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.5s both;
     }
 
-    .title-whisper {
-      font-size: 9px;
+    .whisper {
+      margin-top: 18px;
+      font-family: 'Playfair Display', 'Noto Serif SC', 'STSong', serif;
+      font-size: clamp(14px, 2.2vw, 22px);
       font-weight: 300;
+      font-style: italic;
       color: #A89A8A;
-      letter-spacing: 3px;
-      text-transform: lowercase;
-      text-align: left;
-      margin-top: 8px;
-      animation: fadeInUp 1.4s ease-out 0.25s both;
+      letter-spacing: 0.04em;
+      line-height: 1.4;
+      opacity: 0;
+      animation: riseIn 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.75s both;
     }
 
-    .subtitle {
-      font-size: 10px;
-      font-weight: 300;
-      color: #A89A8A;
-      letter-spacing: 4px;
-      text-align: left;
-      margin-top: 2px;
-      animation: fadeInUp 1.4s ease-out 0.3s both;
+    .divider {
+      width: 48px;
+      height: 1px;
+      margin-top: 56px;
+      background: linear-gradient(to right, transparent, #D0C8C0, transparent);
+      opacity: 0;
+      animation: riseIn 1s ease-out 0.95s both;
     }
 
-    .guide {
-      margin-top: 60px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      animation: fadeInUp 1.4s ease-out 0.45s both;
-    }
-
-    .guide__text {
-      font-size: 15px;
-      font-weight: 300;
-      line-height: 1.6;
-      color: #5A4A42;
-      text-align: left;
-      max-width: 480px;
-    }
-
-    .input-wrap {
-      margin-top: 32px;
+    .input-section {
       width: 100%;
-      max-width: 420px;
-      margin-left: 10%;
+      max-width: 480px;
+      margin-top: 44px;
       display: flex;
-      align-items: center;
-      gap: 8px;
+      align-items: baseline;
+      gap: 12px;
+      border-bottom: 1px solid rgba(160, 148, 136, 0.35);
+      padding-bottom: 12px;
+      opacity: 0;
+      animation: riseIn 1.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) 1.2s both;
+      transition: border-color 0.5s ease;
     }
 
-    .input-wrap__field {
+    .input-section:focus-within {
+      border-color: rgba(122, 143, 166, 0.45);
+    }
+
+    .feeling-field {
       flex: 1;
-      padding: 12px 0;
-      font-family: 'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
-      font-size: 16px;
-      font-weight: 300;
-      color: #3C2E2A;
-      background: transparent;
+      background: none;
       border: none;
-      border-bottom: 1px solid #D0D6DC;
       outline: none;
-      text-align: left;
-      transition: border-bottom-color 0.4s ease, box-shadow 0.4s ease;
+      font-family: 'Inter', -apple-system, 'PingFang SC', sans-serif;
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: 2px;
+      color: #3C2E2A;
+      text-transform: lowercase;
+      padding: 6px 0;
     }
 
-    .input-wrap__field::placeholder {
-      color: #B8A99A;
+    .feeling-field::placeholder {
+      color: #C4BCB4;
+      letter-spacing: 1.5px;
       font-style: italic;
     }
 
-    .input-wrap__field:hover {
-      border-bottom-color: #A89A8A;
-    }
-
-    .input-wrap__field:focus {
-      border-bottom-color: #7A8FA6;
-      box-shadow: 0 1px 0 #7A8FA6;
-    }
-
-    .input-wrap__inspire {
+    .submit-arrow {
       flex-shrink: 0;
       background: none;
       border: none;
       color: #9BB88B;
-      font-size: 18px;
+      font-size: 16px;
       cursor: pointer;
       padding: 4px 2px;
       line-height: 1;
-      transition: transform 0.3s ease, color 0.3s ease;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.3s ease;
       outline: none;
     }
 
-    .input-wrap__inspire:hover {
-      transform: translateX(4px);
+    .submit-arrow:hover {
+      transform: translateX(6px);
       color: #7A8FA6;
     }
 
-    .input-wrap__inspire:active {
-      transform: translateX(6px);
+    .submit-arrow:active {
+      transform: translateX(8px) scale(0.92);
     }
 
-    .card-signature {
-      position: absolute;
-      bottom: 1rem;
-      right: 1.5rem;
-      font-family: 'Brush Script MT', 'KaiTi', 'STKaiti', cursive;
-      font-size: 8px;
-      color: #D4C5B9;
-      animation: fadeInUp 1.4s ease-out 0.75s both;
-    }
-
-    .version {
-      margin-top: 80px;
-      align-self: flex-end;
+    .footer-mark {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
       font-size: 10px;
       font-weight: 300;
-      color: #B8A99A;
-      opacity: 0.6;
-      letter-spacing: 0.08em;
-      text-align: right;
-      animation: fadeInUp 1.4s ease-out 0.6s both;
+      letter-spacing: 3px;
+      color: #D0C8C0;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: riseIn 1s ease-out 1.8s both;
+      white-space: nowrap;
+    }
+
+    .site-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      margin-top: 32px;
+      animation: riseIn 1s ease-out 1.2s both;
+    }
+
+    .site-nav__link {
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 9px;
+      font-weight: 300;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #B0A8A0;
+      opacity: 0.35;
+      text-decoration: none;
+      transition: opacity 0.3s ease, color 0.3s ease;
+      padding: 2px 0;
+    }
+
+    .site-nav__link:hover {
+      opacity: 0.7;
+      color: #9BB88B;
+    }
+
+    .site-nav__sep {
+      font-size: 8px;
+      color: #B0A8A0;
+      opacity: 0.18;
+      line-height: 1;
+      user-select: none;
     }
 
     @media (max-width: 640px) {
-      .page {
-        padding: 10vh 16px 60px;
-      }
-
-      .card {
-        width: 92%;
-        padding: 1.5rem;
-      }
-
-      .title {
-        font-size: clamp(2rem, 8vw, 3rem);
-        letter-spacing: 0.08em;
-      }
-
-      .title-whisper {
-        font-size: 8px;
-        letter-spacing: 2px;
-      }
-
-      .subtitle {
-        font-size: 9px;
-        letter-spacing: 3px;
-      }
-
-      .guide {
-        margin-top: 40px;
-      }
-
-      .guide__text {
-        font-size: 14px;
-        max-width: 100%;
-      }
-
-      .input-wrap {
-        max-width: 100%;
-        margin-left: 4%;
-        margin-top: 28px;
-      }
-
-      .input-wrap__field {
-        font-size: 15px;
-        padding: 10px 0;
-      }
-
-      .decoration__wave--top {
-        width: 48px;
-      }
-
-      .decoration__wave--bottom {
-        width: 32px;
-      }
-
-      .decoration__star {
-        font-size: 9px;
-        margin-top: 4px;
-      }
-
-      .version {
-        margin-top: 60px;
-        font-size: 9px;
-      }
-
-      .card-signature {
-        bottom: 0.5rem;
-        right: 0.75rem;
-      }
+      .page { padding: 6vh 24px; }
+      .title { margin-top: 22px; }
+      .whisper { margin-top: 14px; }
+      .divider { margin-top: 42px; width: 36px; }
+      .input-section { margin-top: 36px; max-width: 100%; }
+      .feeling-field { font-size: 11px; letter-spacing: 1.5px; }
+      .footer-mark { bottom: 24px; font-size: 9px; letter-spacing: 2px; }
+      .eyebrow { font-size: 10px; letter-spacing: 2px; }
     }
 
     @media (min-width: 1400px) {
-      .card {
-        max-width: 640px;
-      }
-
-      .title {
-        font-size: 4.5rem;
-      }
-
-      .guide__text {
-        font-size: 16px;
-      }
-
-      .guide {
-        margin-top: 70px;
-      }
+      .page { padding: 12vh 48px; }
+      .title { font-size: 7.5rem; }
+      .input-section { max-width: 520px; }
     }
   </style>
 </head>
 <body>
-  <div class="page">
 
-    <div class="card">
+  <main class="page" role="main">
 
-      <div class="decoration" aria-hidden="true">
-        <span class="decoration__wave decoration__wave--top"></span>
-        <span class="decoration__wave decoration__wave--bottom"></span>
-        <span class="decoration__star">✧</span>
-      </div>
+    <p class="eyebrow">— a brief reckoning —</p>
 
-      <h1 class="title">What the Heart Forgot</h1>
+    <h1 class="title">心屿</h1>
 
-      <p class="title-whisper">where memories find their shore</p>
+    <p class="whisper">where memories find their shore</p>
 
-      <p class="subtitle">/ xinyu &middot; heart island /</p>
+    <nav class="site-nav" aria-label="全站导航">
+      <a class="site-nav__link" href="index.html">Tides</a>
+      <span class="site-nav__sep" aria-hidden="true">·</span>
+      <a class="site-nav__link" href="mood.html">Mood</a>
+      <span class="site-nav__sep" aria-hidden="true">·</span>
+      <a class="site-nav__link" href="treehole.html">Echo</a>
+      <span class="site-nav__sep" aria-hidden="true">·</span>
+      <a class="site-nav__link" href="quiz.html">Isle</a>
+      <span class="site-nav__sep" aria-hidden="true">·</span>
+      <a class="site-nav__link" href="bottle.html">Drift</a>
+      <span class="site-nav__sep" aria-hidden="true">·</span>
+      <a class="site-nav__link" href="profile.html">Haven</a>
+    </nav>
 
-      <div class="guide">
-        <p class="guide__text">
-          Yesterday, your heart forgot something.<br>
-          Tell us a feeling. We'll show you where it went.
-        </p>
+    <div class="divider" aria-hidden="true"></div>
 
-        <div class="input-wrap">
-          <input
-            type="text"
-            class="input-wrap__field"
-            placeholder="写下感受... / let the heart speak"
-            id="feeling-input"
-            autocomplete="off"
-          >
-          <button class="input-wrap__inspire" id="inspire-btn" aria-label="灵感提交">&rarr;</button>
-        </div>
-      </div>
-
-      <p class="card-signature">&mdash;&mdash; 心屿 &middot; 初版</p>
-
+    <div class="input-section" role="group" aria-label="感受输入区">
+      <input
+        type="text"
+        class="feeling-field"
+        placeholder="let the heart speak..."
+        id="feeling-input"
+        autocomplete="off"
+        spellcheck="false"
+      >
+      <button class="submit-arrow" id="inspire-btn" type="button" aria-label="提交感受">&rarr;</button>
     </div>
 
-    <p class="version">VOL. I &mdash; EDITION OF MAY 2026</p>
+  </main>
 
-  </div>
+  <footer class="footer-mark">— created for your peace of mind —</footer>
 
   <script src="auth.js"></script>
+  <script src="api.js"></script>
   <script>
     (function () {
       'use strict';
@@ -394,7 +323,8 @@
           console.log('[心屿] 用户输入的感受:', value);
           alert('心屿记住了你的感受：\n\n"' + value + '"\n\n它已经被心屿记住了。');
           input.value = '';
-          window.location.href = 'index.html';
+          document.body.style.opacity = '0';
+          setTimeout(function () { window.location.href = 'index.html'; }, 800);
         } else {
           console.log('[心屿] 用户按下了回车，但未输入内容。');
           alert('请先写下你的感受。');

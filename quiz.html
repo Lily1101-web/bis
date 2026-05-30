@@ -6,20 +6,45 @@
   <title>心岛测度 · 心屿 Xinyu</title>
   <link rel="icon" href="data:,">
   <style>
+    @font-face {
+      font-family: 'Inter';
+      src: local('Inter'), local('-apple-system'), local('Segoe UI'), local('PingFang SC'), local('Microsoft YaHei');
+      font-weight: 300 400;
+      font-display: optional;
+    }
+    @font-face {
+      font-family: 'Playfair Display';
+      src: local('Playfair Display'), local('Georgia'), local('STSong'), local('Songti SC'), local('serif');
+      font-weight: 400 500 600;
+      font-style: normal;
+      font-display: optional;
+    }
+    @font-face {
+      font-family: 'Noto Serif SC';
+      src: local('Noto Serif SC'), local('STSong'), local('SimSun'), local('serif');
+      font-weight: 300 400 500 600;
+      font-display: optional;
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Noto+Serif+SC:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <style>
     :root {
       --color-bg:        #F5F5F0;
-      --color-card:      #FDFBF7;
+      --color-card:      #FFFFFF;
       --color-nav-bg:    #F8F7F2;
-      --color-text:      #3C2E2A;
-      --color-subtle:    #5A4A42;
+      --color-text:      #2C2C2C;
+      --color-subtle:    #555555;
       --color-muted:     #888888;
       --color-hint:      #A89A8A;
-      --color-border:    #D0D6DC;
+      --color-border:    #F0F0F0;
       --color-divider:   #EDE8E2;
-      --color-accent:    #7A8FA6;
-      --color-green:     #9BB88B;
+      --color-accent:    #8FA88B;
+      --color-green:     #8FA88B;
       --color-warm-bg:   #F9F6F2;
       --color-decor:     #D4C5B9;
+      --color-champagne: #C9B99A;
 
       --font-sans:    'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
       --font-display: 'Playfair Display', 'Noto Serif SC', 'STSong', 'Songti SC', serif;
@@ -117,80 +142,88 @@
       outline-offset: 2px;
     }
 
+    /* ====== Horizontal Navigation Bar ====== */
     .poetic-nav {
-      position: relative;
+      position: sticky;
+      top: 0;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      padding: 36px 24px 0;
-      background: var(--color-nav-bg);
-      z-index: 1;
+      justify-content: space-between;
+      padding: 0 36px;
+      height: 68px;
+      background: rgba(248, 247, 242, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       animation: fadeInUp 1s ease-out;
-    }
-
-    .poetic-nav__top-line {
-      font-size: 9px;
-      font-weight: 300;
-      letter-spacing: 3px;
-      color: var(--color-muted);
-      opacity: 0.7;
-      text-transform: lowercase;
-      margin-bottom: 6px;
-      text-align: center;
-    }
-
-    .poetic-nav__brand-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: center;
-      gap: 12px;
-      width: 100%;
-      max-width: 640px;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
     }
 
     .poetic-nav__brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .poetic-nav__brand-name {
       font-family: var(--font-display);
-      font-size: 28px;
+      font-size: 22px;
       font-weight: 400;
       color: #2C2C2C;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       line-height: 1;
     }
 
-    .poetic-nav__module {
-      font-size: 11px;
+    .poetic-nav__brand-module {
+      font-size: 10px;
       font-weight: 300;
       color: var(--color-muted);
       opacity: 0.8;
       letter-spacing: 0.1em;
       line-height: 1;
-      padding-bottom: 2px;
+      padding-bottom: 1px;
     }
 
     .poetic-nav__items {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 24px;
-      padding-bottom: 40px;
+      align-items: center;
+      gap: 2px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
     }
 
     .poetic-nav__item {
+      position: relative;
       display: inline-flex;
       flex-direction: column;
       align-items: center;
-      font-size: 13px;
+      justify-content: center;
+      font-size: 12px;
       font-weight: 400;
       letter-spacing: 2px;
       color: #6A6A6A;
-      opacity: 0.35;
+      opacity: 0.55;
       cursor: pointer;
-      padding: 6px 4px;
-      transition: opacity 0.2s ease, color 0.2s ease;
-      text-transform: lowercase;
-      border-left: 3px solid transparent;
+      padding: 8px 16px;
+      min-height: 44px;
       text-decoration: none;
+      white-space: nowrap;
+      transition: opacity 0.25s ease-out, color 0.25s ease-out;
+    }
+
+    .poetic-nav__item::after {
+      content: '';
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0);
+      width: calc(100% - 32px);
+      height: 2px;
+      background: var(--color-green);
+      transform-origin: center;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .poetic-nav__item:hover {
@@ -198,12 +231,24 @@
       color: var(--color-accent);
     }
 
+    .poetic-nav__item:hover::after {
+      transform: translateX(-50%) scaleX(1);
+    }
+
+    .poetic-nav__item:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
     .poetic-nav__item--active {
       color: var(--color-green);
       opacity: 1;
-      font-weight: 400;
-      border-left: 3px solid var(--color-green);
-      padding-left: 12px;
+      font-weight: 500;
+    }
+
+    .poetic-nav__item--active::after {
+      transform: translateX(-50%) scaleX(1);
+      background: var(--color-green);
     }
 
     .poetic-nav__item--active .poetic-nav__en {
@@ -216,16 +261,19 @@
       font-size: 8px;
       font-weight: 300;
       letter-spacing: 1px;
-      color: #6A6A6A;
-      opacity: 0.35;
-      margin-top: 3px;
-      transition: opacity 0.2s ease, color 0.2s ease;
+      color: inherit;
+      opacity: 0.6;
+      margin-top: 2px;
       text-transform: lowercase;
+      transition: opacity 0.25s ease-out;
     }
 
     .poetic-nav__item:hover .poetic-nav__en {
-      color: var(--color-accent);
       opacity: 1;
+    }
+
+    .poetic-nav__top-line {
+      display: none;
     }
 
     .page-main {
@@ -239,7 +287,9 @@
 
     .quiz-card {
       background: var(--color-card);
-      border: 1px solid var(--color-border);
+      border: none;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.02);
+      border-radius: 6px;
       max-width: 560px;
       width: 100%;
       padding: 2rem;
@@ -263,7 +313,7 @@
 
     .profile-decoration__wave {
       height: 1px;
-      background: var(--color-decor);
+      background: var(--color-champagne);
       animation: waveShimmer 5s ease-in-out infinite;
     }
 
@@ -277,7 +327,7 @@
     }
 
     .profile-decoration__diamond {
-      color: var(--color-green);
+      color: var(--color-champagne);
       font-size: 10px;
       line-height: 1;
       margin-top: 6px;
@@ -292,7 +342,7 @@
     .quiz-intro__title {
       font-family: var(--font-display);
       font-size: clamp(1.4rem, 4vw, 1.8rem);
-      font-weight: 400;
+      font-weight: 500;
       color: #2C2C2C;
       letter-spacing: 0.06em;
       margin-bottom: 12px;
@@ -301,8 +351,9 @@
     .quiz-intro__sub {
       font-size: 0.9rem;
       font-weight: 300;
-      color: var(--color-subtle);
-      line-height: 1.7;
+      color: #555555;
+      line-height: 1.8;
+      letter-spacing: 0.04em;
       max-width: 400px;
       margin: 0 auto 32px;
     }
@@ -315,16 +366,18 @@
       font-weight: 400;
       letter-spacing: 0.06em;
       color: #fff;
-      background: var(--color-accent);
+      background: var(--color-green);
       border: none;
-      border-radius: 40px;
+      border-radius: 999px;
       cursor: pointer;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 2px 8px rgba(143, 168, 139, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .quiz-intro__start:hover {
-      opacity: 0.88;
+      opacity: 0.92;
       transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(143, 168, 139, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15);
     }
 
     .quiz-progress {
@@ -395,7 +448,7 @@
       padding: 12px 20px;
       background: transparent;
       border: 1px solid var(--color-border);
-      border-radius: 40px;
+      border-radius: 999px;
       cursor: pointer;
       transition: border-color 0.2s ease, background 0.2s ease;
       text-align: left;
@@ -413,7 +466,7 @@
 
     .quiz-option--selected {
       border-color: var(--color-green);
-      background: rgba(155, 184, 139, 0.1);
+      background: rgba(143, 168, 139, 0.08);
     }
 
     .quiz-option__label {
@@ -450,7 +503,7 @@
       font-size: 0.85rem;
       font-weight: 400;
       letter-spacing: 0.04em;
-      border-radius: 40px;
+      border-radius: 999px;
       cursor: pointer;
       transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
       border: none;
@@ -469,14 +522,16 @@
     }
 
     .quiz-nav__btn--next {
-      background: var(--color-accent);
+      background: var(--color-green);
       color: #fff;
       margin-left: auto;
+      box-shadow: 0 2px 8px rgba(143, 168, 139, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.15);
     }
 
     .quiz-nav__btn--next:hover {
-      opacity: 0.88;
+      opacity: 0.92;
       transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(143, 168, 139, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15);
     }
 
     .quiz-nav__btn:disabled {
@@ -554,11 +609,15 @@
     }
 
     .quiz-result__advice li::before {
-      content: '🌿';
+      content: '';
       position: absolute;
       left: 0;
-      top: 8px;
-      font-size: 0.75rem;
+      top: 9px;
+      width: 10px;
+      height: 10px;
+      background: var(--color-champagne);
+      border-radius: 50%;
+      opacity: 0.5;
     }
 
     .quiz-result__actions {
@@ -574,7 +633,7 @@
       font-size: 0.8rem;
       font-weight: 400;
       letter-spacing: 0.04em;
-      border-radius: 40px;
+      border-radius: 999px;
       cursor: pointer;
       transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
     }
@@ -583,10 +642,12 @@
       background: var(--color-green);
       color: #fff;
       border: none;
+      box-shadow: 0 2px 8px rgba(143, 168, 139, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.15);
     }
 
     .quiz-result__btn--save:hover {
       opacity: 0.85;
+      box-shadow: 0 4px 12px rgba(143, 168, 139, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15);
     }
 
     .quiz-result__btn--retry {
@@ -620,6 +681,7 @@
     .quiz-result__sparkle {
       position: absolute;
       font-size: 0.8rem;
+      color: var(--color-champagne);
       animation: sparkle 2s ease-in-out infinite;
       pointer-events: none;
     }
@@ -636,36 +698,49 @@
       font-size: 10px;
       font-weight: 300;
       color: var(--color-muted);
-      letter-spacing: 0.06em;
-      opacity: 0.6;
+      letter-spacing: 2px;
+      opacity: 0.5;
     }
 
     .hidden {
       display: none !important;
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 768px) {
       .poetic-nav {
-        padding: 28px 20px 0;
+        padding: 0 16px;
+        height: auto;
+        min-height: 60px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        padding-top: 10px;
+        padding-bottom: 10px;
       }
 
-      .poetic-nav__brand {
-        font-size: 22px;
+      .poetic-nav__brand-name {
+        font-size: 18px;
       }
 
-      .poetic-nav__module {
-        font-size: 10px;
+      .poetic-nav__brand-module {
+        font-size: 9px;
       }
 
       .poetic-nav__items {
-        gap: 4px;
-        margin-top: 18px;
+        gap: 0;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
       }
 
       .poetic-nav__item {
         font-size: 11px;
         letter-spacing: 1.5px;
-        padding: 5px 3px;
+        padding: 6px 10px;
+      }
+
+      .poetic-nav__item::after {
+        width: calc(100% - 20px);
       }
 
       .poetic-nav__en {
@@ -673,8 +748,7 @@
       }
 
       .poetic-nav__top-line {
-        font-size: 8px;
-        letter-spacing: 2px;
+        display: none;
       }
 
       .page-main {
@@ -710,29 +784,28 @@
 </head>
 <body>
   <nav class="poetic-nav" aria-label="主导览">
-    <p class="poetic-nav__top-line">where memories find their shore</p>
-    <div class="poetic-nav__brand-row">
-      <span class="poetic-nav__brand">心屿 ·</span>
-      <span class="poetic-nav__module">心岛测度</span>
+    <div class="poetic-nav__brand">
+      <span class="poetic-nav__brand-name">心屿</span>
+      <span class="poetic-nav__brand-module">心岛测度</span>
     </div>
-    <div class="poetic-nav__items">
-      <a class="poetic-nav__item" href="index.html">
-        / 潮汐书简 /<span class="poetic-nav__en">tides &amp; letters</span>
+    <div class="poetic-nav__items" role="menubar" aria-label="页面导航">
+      <a class="poetic-nav__item" href="index.html" role="menuitem">
+        潮汐书简<span class="poetic-nav__en">tides &amp; letters</span>
       </a>
-      <a class="poetic-nav__item" href="mood.html">
-        / 情绪潮汐 /<span class="poetic-nav__en">mood tides</span>
+      <a class="poetic-nav__item" href="mood.html" role="menuitem">
+        情绪潮汐<span class="poetic-nav__en">mood tides</span>
       </a>
-      <a class="poetic-nav__item" href="treehole.html">
-        / 回声树洞 /<span class="poetic-nav__en">echo hollow</span>
+      <a class="poetic-nav__item" href="treehole.html" role="menuitem">
+        回声树洞<span class="poetic-nav__en">echo hollow</span>
       </a>
-      <span class="poetic-nav__item poetic-nav__item--active">
-        / 心岛测度 /<span class="poetic-nav__en">isle measure</span>
+      <span class="poetic-nav__item poetic-nav__item--active" role="menuitem" aria-current="page">
+        心岛测度<span class="poetic-nav__en">isle measure</span>
       </span>
-      <a class="poetic-nav__item" href="bottle.html">
-        / 漂流瓶 /<span class="poetic-nav__en">drift bottle</span>
+      <a class="poetic-nav__item" href="bottle.html" role="menuitem">
+        漂流瓶<span class="poetic-nav__en">drift bottle</span>
       </a>
-      <a class="poetic-nav__item" href="profile.html">
-        / 我的港湾 /<span class="poetic-nav__en">my haven</span>
+      <a class="poetic-nav__item" href="profile.html" role="menuitem">
+        我的港湾<span class="poetic-nav__en">my haven</span>
       </a>
     </div>
   </nav>
@@ -802,6 +875,7 @@
   </footer>
 
   <script src="auth.js"></script>
+  <script src="api.js"></script>
   <script>
     (function () {
       'use strict';
@@ -856,7 +930,7 @@
       var ARCHETYPES = {
         'tide-poet': {
           name: '潮汐诗人',
-          icon: '🌊',
+          icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2-3 4-4 6-4s4 2 6 2 4-2 6-2c.5 0 1.5.5 2 1"/><path d="M2 16c2-3 4-4 6-4s4 2 6 2 4-2 6-2c.5 0 1.5.5 2 1"/></svg>',
           poem: '潮水退去时，沙滩上留下最真的诗句。',
           description: '你敏感而有深度，情绪像潮水一样自然起伏。你善于捕捉生活中细微的情感波动，内心世界如同一片诗意海域。无论是文字、音乐还是画面，你总能找到最贴切的表达方式。',
           advice: [
@@ -867,7 +941,7 @@
         },
         'reef-keeper': {
           name: '守礁人',
-          icon: '🪨',
+          icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22l-5-8h3V6h4v8h3z"/></svg>',
           poem: '礁石不言，却为每一朵浪花守住了方向。',
           description: '你稳定、可靠，是朋友们最坚实的依靠。你习惯默默承担，像海中的礁石一样为他人遮风挡浪。你的存在本身，就是一种安心的力量。',
           advice: [
@@ -878,7 +952,7 @@
         },
         'star-collector': {
           name: '星光收集者',
-          icon: '✨',
+          icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
           poem: '你总能在最暗的夜里，捡到最亮的那颗星。',
           description: '你乐观、充满好奇心，总能发现生活中被忽略的小美好。你的眼里有光，你的笑容有温度，身边的人常被你的热情所感染。你是心屿上永远的追光者。',
           advice: [
@@ -889,7 +963,7 @@
         },
         'mist-navigator': {
           name: '迷雾导航员',
-          icon: '🧭',
+          icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
           poem: '迷雾不是终点，它只是还没散去的思考。',
           description: '你偶尔迷茫，但善于在困惑中思考。你适合通过哲学、心理学或深度阅读来找到方向。迷雾对你而言不是障碍，而是一段必经的探索旅程。每一次迷茫，都让你更了解自己。',
           advice: [
@@ -900,7 +974,7 @@
         },
         'warm-current': {
           name: '暖流使者',
-          icon: '☀️',
+          icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>',
           poem: '你是海面下那道温暖的洋流，无声却有力。',
           description: '你擅长社交、给人温暖，朋友遇到困难第一个想到的就是你。你的善意像暖流一样流淌，让周围的人感到被理解和接纳。但别忘了，暖流也需要源头。',
           advice: [
@@ -911,7 +985,7 @@
         },
         'quiet-hermit': {
           name: '静屿隐士',
-          icon: '🏝️',
+          icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/></svg>',
           poem: '最深的岛屿，住在最安静的内心。',
           description: '你喜欢独处，内心世界丰富而深邃。你的安静不是逃避，而是一种选择——在喧嚣中为自己保留一座心屿。你的独立和自足，是最珍贵的品质。',
           advice: [
@@ -1019,7 +1093,7 @@
       function showResult(archetypeKey) {
         var arch = ARCHETYPES[archetypeKey];
 
-        document.getElementById('result-icon').textContent = arch.icon;
+        document.getElementById('result-icon').innerHTML = arch.icon;
         document.getElementById('result-type').textContent = arch.name;
         document.getElementById('result-poem').textContent = arch.poem;
         document.getElementById('result-desc').textContent = arch.description;
@@ -1067,6 +1141,13 @@
         try {
           localStorage.setItem(key, JSON.stringify(history));
         } catch (e) {}
+
+        XinyuApi.quiz.save({
+          archetypeKey: archetypeKey,
+          resultName: name,
+          resultDesc: desc,
+          totalScore: 0
+        }).catch(function () {});
 
         alert('已存放心屿记录');
       }

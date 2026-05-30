@@ -6,17 +6,41 @@
   <title>登录 · 心屿 Xinyu</title>
   <link rel="icon" href="data:,">
   <style>
+    @font-face {
+      font-family: 'Inter';
+      src: local('Inter'), local('-apple-system'), local('Segoe UI'), local('PingFang SC'), local('Microsoft YaHei');
+      font-weight: 300 400;
+      font-display: optional;
+    }
+    @font-face {
+      font-family: 'Playfair Display';
+      src: local('Playfair Display'), local('Georgia'), local('STSong'), local('Songti SC'), local('serif');
+      font-weight: 400 500 600;
+      font-style: normal;
+      font-display: optional;
+    }
+    @font-face {
+      font-family: 'Noto Serif SC';
+      src: local('Noto Serif SC'), local('STSong'), local('SimSun'), local('serif');
+      font-weight: 300 400 500 600;
+      font-display: optional;
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Noto+Serif+SC:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <style>
     :root {
       --color-bg: #F5F5F0;
-      --color-card: #FDFBF7;
-      --color-text: #3C2E2A;
+      --color-card: #FFFFFF;
+      --color-text: #2C2C2C;
       --color-muted: #888888;
       --color-hint: #A89A8A;
-      --color-border: #D0D6DC;
-      --color-accent: #7A8FA6;
-      --color-accent-hover: #6B7F99;
-      --color-green: #9BB88B;
-      --color-error: #C06050;
+      --color-border: #F0F0F0;
+      --color-accent: #8FA88B;
+      --color-accent-hover: #7E9A7B;
+      --color-green: #8FA88B;
+      --color-error: #B8705A;
       --font-sans: 'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
       --font-display: 'Playfair Display', 'Noto Serif SC', 'STSong', 'Songti SC', serif;
     }
@@ -40,6 +64,12 @@
       align-items: center;
       justify-content: center;
       padding: 24px;
+      animation: pageEntry 0.8s ease-out forwards;
+    }
+
+    @keyframes pageEntry {
+      from { opacity: 0; }
+      to   { opacity: 1; }
     }
 
     body::before {
@@ -63,7 +93,9 @@
       width: 100%;
       max-width: 400px;
       background: var(--color-card);
-      border: 1px solid var(--color-border);
+      border: none;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.02);
+      border-radius: 8px;
       padding: 2.5rem 2rem;
       animation: fadeInUp 0.8s ease-out;
     }
@@ -181,13 +213,16 @@
       color: #FFFFFF;
       background: var(--color-accent);
       border: none;
+      border-radius: 999px;
       cursor: pointer;
       letter-spacing: 2px;
-      transition: background 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 2px 8px rgba(143, 168, 139, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .login-submit:hover {
       background: var(--color-accent-hover);
+      box-shadow: 0 4px 12px rgba(143, 168, 139, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15);
     }
 
     .login-submit:active {
@@ -283,13 +318,24 @@
   <div class="login-toast" id="login-toast" aria-live="polite"></div>
 
   <script src="auth.js"></script>
+  <script src="api.js"></script>
   <script>
     (function () {
       'use strict';
 
       if (XinyuAuth.isLoggedIn()) {
-        location.href = 'index.html';
+        var redirect = getRedirect();
+        location.href = redirect;
         return;
+      }
+
+      function getRedirect() {
+        try {
+          var params = new URLSearchParams(location.search);
+          var r = params.get('redirect');
+          if (r && /^[a-zA-Z0-9_\-]+\.html$/.test(r)) return r;
+        } catch (e) {}
+        return 'index.html';
       }
 
       var tabs = document.querySelectorAll('.login-tab');
@@ -324,18 +370,29 @@
         loginError.textContent = '';
         var qq = document.getElementById('login-qq').value.trim();
         var pwd = document.getElementById('login-pwd').value;
+        var btn = e.target.querySelector('.login-submit');
 
         if (!qq) { loginError.textContent = '请输入QQ号'; return; }
         if (!pwd) { loginError.textContent = '请输入密码'; return; }
 
         var result = XinyuAuth.login(qq, pwd);
-        if (result.ok) {
-          XinyuAuth.setCurrentUser(result.user);
-          showToast('欢迎回来，' + result.user.nickname + ' ✦');
-          setTimeout(function () { location.href = 'index.html'; }, 600);
-        } else {
+        if (!result.ok) {
           loginError.textContent = result.msg;
+          return;
         }
+        XinyuApi.auth.login(qq, pwd, btn).then(function (res) {
+          if (res && res.ok && res.token) {
+            XinyuAuth.setCurrentUser(res.user || result.user, res.token);
+            showToast('欢迎回来，' + (res.user ? res.user.nickname : result.user.nickname) + ' ✦');
+            setTimeout(function () { location.href = getRedirect(); }, 300);
+          } else {
+            XinyuAuth.clearCurrentUser();
+            loginError.textContent = (res && res.msg) || '登录失败，请重试';
+          }
+        }).catch(function () {
+          XinyuAuth.clearCurrentUser();
+          loginError.textContent = '网络连接异常';
+        });
       });
 
       registerForm.addEventListener('submit', function (e) {
@@ -344,19 +401,30 @@
         var qq = document.getElementById('reg-qq').value.trim();
         var nick = document.getElementById('reg-nick').value.trim();
         var pwd = document.getElementById('reg-pwd').value;
+        var btn = e.target.querySelector('.login-submit');
 
         if (!/^\d{10,12}$/.test(qq)) { regError.textContent = 'QQ号需为10-12位数字'; return; }
         if (nick.length < 2 || nick.length > 12) { regError.textContent = '昵称需2-12个字符'; return; }
         if (pwd.length < 6) { regError.textContent = '密码至少6位'; return; }
 
         var result = XinyuAuth.register(qq, nick, pwd);
-        if (result.ok) {
-          XinyuAuth.setCurrentUser(result.user);
-          showToast('欢迎来到心屿，' + nick + ' ✦');
-          setTimeout(function () { location.href = 'index.html'; }, 600);
-        } else {
+        if (!result.ok) {
           regError.textContent = result.msg;
+          return;
         }
+        XinyuApi.auth.register(qq, nick, pwd, btn).then(function (res) {
+          if (res && res.ok && res.token) {
+            XinyuAuth.setCurrentUser(res.user || result.user, res.token);
+            showToast('欢迎来到心屿，' + nick + ' ✦');
+            setTimeout(function () { location.href = 'welcome.html'; }, 300);
+          } else {
+            XinyuAuth.clearCurrentUser();
+            regError.textContent = (res && res.msg) || '注册失败，请重试';
+          }
+        }).catch(function () {
+          XinyuAuth.clearCurrentUser();
+          regError.textContent = '网络连接异常';
+        });
       });
     })();
   </script>

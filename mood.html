@@ -6,45 +6,66 @@
   <title>心情日记 · 心屿 Xinyu</title>
   <!--
     若网络可访问 Google Fonts，可取消注释以下三行获得更佳排版效果：
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
   -->
+  <style>
+    @font-face {
+      font-family: 'Inter';
+      src: local('Inter'), local('-apple-system'), local('Segoe UI'), local('PingFang SC'), local('Microsoft YaHei');
+      font-weight: 300 400;
+      font-display: optional;
+    }
+    @font-face {
+      font-family: 'Playfair Display';
+      src: local('Playfair Display'), local('Georgia'), local('STSong'), local('Songti SC'), local('serif');
+      font-weight: 400 500;
+      font-display: optional;
+    }
+    @font-face {
+      font-family: 'Noto Serif SC';
+      src: local('Noto Serif SC'), local('STSong'), local('SimSun'), local('serif');
+      font-weight: 400 500;
+      font-display: optional;
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Noto+Serif+SC:wght@400;500&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <style>
     /* ====== CSS 设计令牌 (Design Tokens) ====== */
     :root {
       /* 色彩 */
       --color-bg:         #F5F5F0;
-      --color-card:       #FDFBF7;
+      --color-card:       #FFFFFF;
       --color-nav-bg:     #F8F7F2;
-      --color-text:       #3C2E2A;
+      --color-text:       #2C2C2C;
       --color-text-nav:   #2C2C2C;
-      --color-subtle:     #7A6A60;
-      --color-muted:      #8A7A6E;
-      --color-hint:       #9A8A7E;
-      --color-border:     #D0D6DC;
+      --color-subtle:     #555555;
+      --color-muted:      #888888;
+      --color-hint:       #A89A8A;
+      --color-border:     #F0F0F0;
       --color-border-sub: #E6E0D8;
       --color-divider:    #D8D0C8;
-      --color-accent:     #7A8FA6;
-      --color-accent-hover: #6B7F99;
-      --color-green:      #9BB88B;
+      --color-accent:     #8FA88B;
+      --color-accent-hover: #7E9A7B;
+      --color-green:      #8FA88B;
       --color-gold:       #B8956A;
-      --color-error:      #C06050;
-      --color-canvas-line: #8B6B5A;
-      --color-canvas-grid: #E0DCD8;
-      --color-canvas-label: #8A7A6E;
-      --color-decorative: #C4B5A5;
+      --color-error:      #B8705A;
+      --color-champagne:  #C9B99A;
+      --color-canvas-line: #8FA88B;
+      --color-canvas-grid: rgba(44, 54, 63, 0.06);
+      --color-canvas-label: #888888;
+      --color-decorative: #C9B99A;
 
       /* 情绪语义色 */
-      --emotion-joy:     rgba(253, 235, 208, 0.25);
-      --emotion-calm:    rgba(226, 230, 223, 0.3);
-      --emotion-sad:     rgba(221, 229, 237, 0.3);
-      --emotion-angry:   rgba(240, 222, 222, 0.25);
-      --emotion-tired:   rgba(232, 224, 240, 0.25);
+      --emotion-joy:     rgba(253, 230, 138, 0.15);
+      --emotion-calm:    rgba(186, 230, 253, 0.15);
+      --emotion-sad:     rgba(221, 229, 237, 0.15);
+      --emotion-angry:   rgba(254, 205, 211, 0.15);
+      --emotion-tired:   rgba(232, 224, 240, 0.15);
 
       /* 排版 */
       --font-sans:  'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
-      --font-serif: 'Crimson Text', 'Playfair Display', 'Noto Serif SC', 'STSong', 'Songti SC', 'SimSun', serif;
+      --font-serif: 'Noto Serif SC', 'Playfair Display', 'STSong', 'Songti SC', 'SimSun', serif;
       --font-display: 'Playfair Display', 'Noto Serif SC', 'STSong', 'Songti SC', serif;
 
       --text-xs:   0.625rem;
@@ -63,11 +84,11 @@
       --space-2xl: 3rem;
 
       /* 阴影层级 */
-      --shadow-card:     0 8px 20px -12px rgba(0,0,0,0.08);
-      --shadow-card-alt: 0 12px 24px -12px rgba(0,0,0,0.12);
-      --shadow-float:    0 1px 2px rgba(0,0,0,0.02);
-      --shadow-glow:     0 0 0 2px rgba(122,143,166,0.2);
-      --shadow-press:    inset 0 1px 2px rgba(0,0,0,0.02);
+      --shadow-card:     none;
+      --shadow-card-alt: none;
+      --shadow-float:    none;
+      --shadow-glow:     0 0 0 2px rgba(122,143,166,0.15);
+      --shadow-press:    none;
 
       /* 过渡 */
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -90,7 +111,7 @@
 
     body {
       min-height: 100vh;
-      background: var(--color-bg);
+      background: #F5F5F0;
       background-attachment: fixed;
       font-family: var(--font-sans);
       font-weight: 300;
@@ -105,9 +126,7 @@
       content: '';
       position: fixed;
       inset: 0;
-      background-image: radial-gradient(#D0C8C0 0.5px, transparent 0.5px);
-      background-size: 24px 24px;
-      opacity: 0.3;
+      opacity: 0;
       pointer-events: none;
       z-index: 0;
     }
@@ -165,28 +184,12 @@
 
     /* 背景呼吸光晕 */
     .bg-glow {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(210, 200, 185, 0.08) 0%, transparent 70%);
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-      z-index: 0;
-      animation: glowRotate 20s linear infinite;
+      display: none;
     }
 
     /* 主卡片呼吸动画 */
     .mood-card::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse at 50% 30%, rgba(245, 205, 185, 0.05) 0%, transparent 70%);
-      pointer-events: none;
-      z-index: 1;
-      animation: bgBreathe 60s ease-in-out infinite;
+      display: none;
     }
 
     /* ====== 全局 Focus-Visible ====== */
@@ -208,125 +211,153 @@
       box-shadow: var(--shadow-glow), var(--shadow-press);
     }
 
-    /* ====== 诗意导航栏 ====== */
+    /* ====== Horizontal Navigation Bar ====== */
     .poetic-nav {
-      position: relative;
+      position: sticky;
+      top: 0;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      padding: 36px 24px 0;
-      background: var(--color-nav-bg);
-      z-index: 1;
+      justify-content: space-between;
+      padding: 0 36px;
+      height: 68px;
+      background: rgba(248, 247, 242, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       animation: fadeInUp 1s ease-out;
-    }
-
-    .poetic-nav__top-line {
-      font-size: var(--text-xs);
-      font-weight: 300;
-      letter-spacing: 3px;
-      color: var(--color-hint);
-      opacity: 0.7;
-      text-transform: lowercase;
-      margin-bottom: 6px;
-      text-align: center;
-    }
-
-    .poetic-nav__brand-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: center;
-      gap: 12px;
-      width: 100%;
-      max-width: 640px;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
     }
 
     .poetic-nav__brand {
-      font-family: var(--font-display);
-      font-size: 28px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .poetic-nav__brand-name {
+      font-family: 'Playfair Display', 'Noto Serif SC', 'STSong', 'Songti SC', serif;
+      font-size: 22px;
       font-weight: 400;
-      color: var(--color-text-nav);
-      letter-spacing: 0.08em;
+      color: #2C2C2C;
+      letter-spacing: 0.06em;
       line-height: 1;
     }
 
-    .poetic-nav__module {
-      font-size: 11px;
+    .poetic-nav__brand-module {
+      font-size: 10px;
       font-weight: 300;
-      color: var(--color-hint);
+      color: #888888;
       opacity: 0.8;
       letter-spacing: 0.1em;
       line-height: 1;
-      padding-bottom: 2px;
+      padding-bottom: 1px;
     }
 
     .poetic-nav__items {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 24px;
-      padding-bottom: 40px;
+      align-items: center;
+      gap: 2px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
     }
 
     .poetic-nav__item {
+      position: relative;
       display: inline-flex;
       flex-direction: column;
       align-items: center;
-      font-size: 13px;
+      justify-content: center;
+      font-size: 12px;
       font-weight: 400;
       letter-spacing: 2px;
-      color: var(--color-subtle);
-      opacity: 0.5;
+      color: #6A6A6A;
+      opacity: 0.55;
       cursor: pointer;
-      padding: 8px 8px;
+      padding: 8px 16px;
       min-height: 44px;
       text-decoration: none;
-      border-left: 3px solid transparent;
+      white-space: nowrap;
       transition: opacity 0.25s ease-out, color 0.25s ease-out;
+    }
+
+    .poetic-nav__item::after {
+      content: '';
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0);
+      width: calc(100% - 32px);
+      height: 2px;
+      background: #9BB88B;
+      transform-origin: center;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .poetic-nav__item:hover {
       opacity: 1;
-      color: var(--color-accent);
+      color: #7A8FA6;
+    }
+
+    .poetic-nav__item:hover::after {
+      transform: translateX(-50%) scaleX(1);
     }
 
     .poetic-nav__item:focus-visible {
-      outline: 2px solid var(--color-accent);
-      outline-offset: 0px;
+      outline: 2px solid #7A8FA6;
+      outline-offset: 2px;
     }
 
     .poetic-nav__item--active {
-      color: var(--color-green);
+      color: #9BB88B;
       opacity: 1;
-      font-weight: 400;
-      border-left: 3px solid var(--color-green);
-      padding-left: 16px;
+      font-weight: 500;
+    }
+
+    .poetic-nav__item--active::after {
+      transform: translateX(-50%) scaleX(1);
+      background: #9BB88B;
     }
 
     .poetic-nav__item--active .poetic-nav__en {
-      color: var(--color-green);
+      color: #9BB88B;
       opacity: 1;
     }
 
     .poetic-nav__item[aria-disabled="true"] {
       opacity: 0.35;
       cursor: default;
+      pointer-events: none;
     }
 
     .poetic-nav__item[aria-disabled="true"]:hover {
       opacity: 0.35;
-      color: var(--color-subtle);
+      color: #6A6A6A;
+    }
+
+    .poetic-nav__item[aria-disabled="true"]:hover::after {
+      transform: translateX(-50%) scaleX(0);
     }
 
     .poetic-nav__en {
+      display: block;
       font-size: 8px;
       font-weight: 300;
       letter-spacing: 1px;
-      color: var(--color-subtle);
-      opacity: 0.55;
+      color: inherit;
+      opacity: 0.6;
       margin-top: 2px;
       text-transform: lowercase;
-      transition: color 0.25s ease-out, opacity 0.25s ease-out;
+      transition: opacity 0.25s ease-out;
+    }
+
+    .poetic-nav__item:hover .poetic-nav__en {
+      opacity: 1;
+    }
+
+    .poetic-nav__top-line {
+      display: none;
     }
 
     /* ====== 主卡片容器 ====== */
@@ -344,41 +375,37 @@
       width: 100%;
       max-width: 720px;
       background: var(--color-card);
-      border: 1px solid var(--color-border);
+      border: none;
+      border-radius: 8px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.02);
       padding: var(--space-xl);
       position: relative;
       z-index: 1;
-      box-shadow: var(--shadow-card), 0 4px 12px rgba(0,0,0,0.02);
       animation: fadeInUp 0.8s ease-out 0.05s both;
     }
 
     .mood-emotions-section {
-      background: rgba(245, 205, 185, 0.06);
-      border: 0.5px solid var(--color-border-sub);
+      background: transparent;
+      border: none;
       padding: 18px 16px;
       margin: 0 -4px;
-      animation: warmShift 18s ease-in-out infinite;
+      animation: none;
     }
 
     .mood-diary-section {
-      border: 0.5px solid var(--color-border-sub);
+      border: none;
       padding: 18px 16px;
       margin: 0 -4px;
     }
 
     .mood-chart-section {
       margin-top: 40px;
-      box-shadow: var(--shadow-card-alt);
+      box-shadow: none;
       animation: fadeInUp 0.8s ease-out 0.2s both;
     }
 
     .mood-chart-section::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: rgba(210, 220, 225, 0.1);
-      pointer-events: none;
-      z-index: 0;
+      display: none;
     }
 
     .mood-chart-section .mood-section-label,
@@ -389,12 +416,13 @@
     }
 
     .mood-chart-title {
-      font-size: var(--text-xs);
+      font-family: 'Inter', var(--font-sans);
+      font-size: 10px;
       font-weight: 300;
-      letter-spacing: 2px;
-      color: var(--color-muted);
+      letter-spacing: 0.15em;
+      color: #8E9CA8;
       margin-bottom: 10px;
-      text-transform: lowercase;
+      text-transform: uppercase;
     }
 
     .mood-card__header {
@@ -411,25 +439,30 @@
     }
 
     .mood-card__title {
-      font-family: var(--font-display);
+      font-family: 'Noto Serif SC', var(--font-display);
       font-size: var(--text-2xl);
       font-weight: 400;
       color: var(--color-text);
       letter-spacing: 0.06em;
+      line-height: 1.8;
     }
 
     .mood-card__date {
-      font-size: var(--text-sm);
+      font-family: 'Inter', var(--font-sans);
+      font-size: 10px;
       font-weight: 300;
-      color: var(--color-subtle);
-      letter-spacing: 0.06em;
+      color: #8E9CA8;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
     }
 
     .mood-card__subtitle {
+      font-family: 'Inter', var(--font-sans);
       font-size: 10px;
       font-weight: 300;
-      color: var(--color-subtle);
-      letter-spacing: 0.12em;
+      color: #8E9CA8;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
       margin-bottom: 28px;
     }
 
@@ -438,11 +471,12 @@
     }
 
     .mood-card__weather {
-      font-size: var(--text-sm);
+      font-family: 'Inter', var(--font-sans);
+      font-size: 10px;
       font-weight: 300;
-      color: var(--color-subtle);
-      opacity: 0.6;
-      letter-spacing: 0.04em;
+      color: #8E9CA8;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
       white-space: nowrap;
     }
 
@@ -461,33 +495,23 @@
     }
 
     .mood-weather-sticker {
-      width: 40px;
-      height: 40px;
-      background: #D4C5B9;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      position: absolute;
-      top: -10px;
-      right: -10px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-      z-index: 2;
+      display: none;
     }
 
     /* ====== 分割线 ====== */
     .mood-divider {
       width: 100%;
-      border-top: 1px dashed var(--color-divider);
+      border-top: 1px solid rgba(44, 54, 63, 0.06);
       margin: 24px 0 20px;
     }
 
     /* ====== 情绪选择模块 ====== */
     .mood-section-label {
-      font-size: 13px;
-      font-weight: 500;
-      color: #5A4A42;
-      letter-spacing: 0.12em;
+      font-family: 'Inter', var(--font-sans);
+      font-size: 10px;
+      font-weight: 300;
+      color: #8E9CA8;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
       margin-bottom: 14px;
     }
@@ -510,46 +534,45 @@
       font-weight: 300;
       color: var(--color-text);
       background: transparent;
-      border: 1px solid var(--color-border);
-      border-radius: 60px;
+      border: none;
+      border-bottom: 1px solid transparent;
       cursor: pointer;
       min-width: 70px;
       min-height: 70px;
       outline: none;
       position: relative;
-      transition: 0.1s transform, background 0.15s, border-color 0.15s, box-shadow 0.15s;
+      transition: background 0.35s ease, border-bottom-color 0.35s ease;
     }
 
     .mood-emotion-btn:hover {
-      border-color: var(--color-gold);
+      background: rgba(186, 230, 253, 0.15);
+      border-bottom-color: rgba(122, 143, 166, 0.3);
     }
 
     .mood-emotion-btn:active {
-      transform: scale(0.93);
+      transform: scale(0.97);
     }
 
     .mood-emotion-btn:disabled {
-      opacity: 0.5;
+      opacity: 0.3;
       cursor: not-allowed;
       pointer-events: none;
-      background: #F8F8F5;
-      border-color: #E0DCD8;
     }
 
     .mood-emotion-btn--selected {
-      background: var(--color-green);
-      color: #FFFFFF;
-      border-color: transparent;
-      transform: scale(1.05);
-      box-shadow: 0 2px 8px rgba(155, 184, 139, 0.3);
+      background: rgba(253, 230, 138, 0.2);
+      color: var(--color-text);
+      border-bottom: 1px solid rgba(184, 149, 106, 0.4);
+      transform: none;
+      box-shadow: none;
     }
 
     .mood-emotion-btn--selected:hover {
-      border-color: transparent;
+      border-bottom-color: rgba(184, 149, 106, 0.6);
     }
 
     .mood-emotion-btn--selected .mood-emotion-label {
-      color: #FFFFFF;
+      color: var(--color-text);
     }
 
     .mood-emotion-emoji {
@@ -558,8 +581,12 @@
     }
 
     .mood-emotion-label {
-      font-size: var(--text-base);
-      letter-spacing: 0.3px;
+      font-family: 'Inter', var(--font-sans);
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #8E9CA8;
       transition: color 0.15s;
     }
 
@@ -571,64 +598,68 @@
     .mood-textarea {
       width: 100%;
       min-height: 72px;
-      padding: 16px 18px;
-      font-family: var(--font-serif);
+      padding: 16px 0;
+      font-family: 'Noto Serif SC', var(--font-serif);
       font-size: 15px;
       font-weight: 400;
       color: var(--color-text);
-      background: var(--color-card);
-      border: 0.5px solid var(--color-border-sub);
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(44, 54, 63, 0.1);
       outline: none;
       resize: vertical;
       line-height: 1.8;
-      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+      transition: border-bottom-color 0.2s ease;
     }
 
     .mood-textarea::placeholder {
-      color: #AAAAAA;
+      color: #B8C4CC;
       font-style: italic;
-      font-family: var(--font-serif);
+      font-family: 'Noto Serif SC', var(--font-serif);
     }
 
     .mood-textarea:hover {
-      border-color: var(--color-gold);
+      border-bottom-color: rgba(44, 54, 63, 0.2);
     }
 
     .mood-textarea:focus {
-      border-color: var(--color-accent);
-      background: rgba(122, 143, 166, 0.02);
-      transform: scale(1.01);
+      border-bottom-color: var(--color-accent);
+      background: transparent;
+      transform: none;
     }
 
     .mood-textarea:focus-visible {
       outline: none;
-      border-color: var(--color-accent);
-      box-shadow: var(--shadow-glow);
+      border-bottom-color: var(--color-accent);
+      box-shadow: none;
     }
 
     .mood-textarea:disabled {
-      opacity: 0.6;
-      background: #F5F5F0;
+      opacity: 0.4;
+      background: transparent;
       cursor: not-allowed;
     }
 
     /* 字数超限错误状态 */
     .mood-textarea--error {
-      border-color: var(--color-error) !important;
-      border-width: 1px !important;
-      background: rgba(192, 96, 80, 0.02) !important;
+      border-bottom-color: var(--color-error) !important;
+      border-bottom-width: 1px !important;
+      background: transparent !important;
     }
 
     .mood-textarea--error:focus,
     .mood-textarea--error:hover {
-      border-color: var(--color-error) !important;
+      border-bottom-color: var(--color-error) !important;
     }
 
     .mood-char-count {
       text-align: right;
+      font-family: 'Inter', var(--font-sans);
       font-size: 10px;
       font-weight: 300;
-      color: var(--color-subtle);
+      color: #8E9CA8;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
       margin-top: 8px;
       transition: color 0.2s ease;
     }
@@ -643,10 +674,11 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-family: var(--font-sans);
-      font-size: 13px;
-      font-weight: 400;
-      letter-spacing: 0.06em;
+      font-family: 'Inter', var(--font-sans);
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
       cursor: pointer;
       outline: none;
       transition: all 0.25s ease-out;
@@ -655,21 +687,27 @@
     .mood-btn--primary {
       width: 80%;
       padding: 14px 0;
-      color: #FFFFFF;
+      color: #fff;
       background: var(--color-accent);
       border: none;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(143, 168, 139, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.15);
       margin-top: 28px;
       margin-left: auto;
       display: flex;
       min-height: 44px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-size: 10px;
     }
 
     .mood-btn--primary:hover {
       background: var(--color-accent-hover);
+      box-shadow: 0 4px 12px rgba(143, 168, 139, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15);
     }
 
     .mood-btn--primary:active {
-      transform: scale(0.97);
+      transform: none;
     }
 
     .mood-btn--primary:focus-visible {
@@ -696,8 +734,8 @@
       width: 12px;
       height: 12px;
       margin-left: 8px;
-      border: 2px solid rgba(255,255,255,0.3);
-      border-top-color: #fff;
+      border: 1.5px solid rgba(122, 143, 166, 0.3);
+      border-top-color: var(--color-accent);
       border-radius: 50%;
       animation: btnSpinner 0.6s linear infinite;
     }
@@ -711,19 +749,21 @@
       width: 100%;
       margin-top: 16px;
       text-align: center;
-      font-size: var(--text-sm);
+      font-family: 'Inter', var(--font-sans);
+      font-size: 10px;
       font-weight: 300;
-      color: var(--color-hint);
-      letter-spacing: 0.04em;
+      color: #8E9CA8;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
     }
 
     /* ====== Canvas 趋势图 ====== */
     .mood-canvas-wrap {
-      background: var(--color-card);
-      box-shadow: var(--shadow-float);
-      padding: 16px;
-      margin-left: -8px;
-      width: calc(100% + 8px);
+      background: transparent;
+      box-shadow: none;
+      padding: 16px 0;
+      margin-left: 0;
+      width: 100%;
       position: relative;
       z-index: 1;
     }
@@ -737,12 +777,13 @@
 
     .mood-chart-signature {
       text-align: right;
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: var(--text-xs);
-      color: var(--color-decorative);
+      font-family: 'Inter', var(--font-sans);
+      font-style: normal;
+      font-size: 10px;
+      color: #8E9CA8;
       margin-top: 8px;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
       position: relative;
       z-index: 1;
     }
@@ -750,12 +791,14 @@
     .mood-canvas-tooltip {
       position: absolute;
       pointer-events: none;
-      background: rgba(60, 46, 42, 0.88);
+      background: rgba(142, 156, 168, 0.9);
       color: #FFF;
-      font-size: 11px;
+      font-family: 'Inter', var(--font-sans);
+      font-size: 10px;
       font-weight: 300;
       padding: 6px 10px;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
       opacity: 0;
       transition: opacity 0.15s ease, transform 0.15s ease;
       z-index: 5;
@@ -775,12 +818,13 @@
       left: 50%;
       transform: translateX(-50%) translateY(-120px);
       padding: 12px 28px;
-      font-family: var(--font-sans);
-      font-size: 13px;
+      font-family: 'Inter', var(--font-sans);
+      font-size: 10px;
       font-weight: 300;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
       color: #FFFFFF;
-      background: rgba(60, 46, 42, 0.9);
+      background: rgba(142, 156, 168, 0.9);
       z-index: 9999;
       opacity: 0;
       pointer-events: none;
@@ -804,7 +848,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(60, 46, 42, 0.3);
+      background: rgba(142, 156, 168, 0.15);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       opacity: 0;
@@ -823,12 +867,14 @@
       width: 90%;
       max-width: 380px;
       padding: 32px 28px 24px;
-      background: var(--color-card);
-      border: 1px solid var(--color-border);
+      background: rgba(255, 255, 255, 0.7);
+      border: none;
       text-align: center;
       opacity: 0;
       transform: translateY(20px);
       transition: opacity 0.3s, transform 0.25s var(--ease-modal);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
 
     .mood-overlay--open .mood-dialog {
@@ -842,17 +888,20 @@
     }
 
     .mood-dialog-title {
-      font-family: var(--font-display);
+      font-family: 'Noto Serif SC', var(--font-display);
       font-size: 1.1rem;
-      font-weight: 500;
+      font-weight: 400;
       color: var(--color-text);
       margin-bottom: 8px;
+      line-height: 1.8;
     }
 
     .mood-dialog-text {
-      font-size: 13px;
+      font-family: 'Inter', var(--font-sans);
+      font-size: 10px;
       font-weight: 300;
-      color: var(--color-hint);
+      color: #8E9CA8;
+      letter-spacing: 0.15em;
       line-height: 1.7;
       margin-bottom: 24px;
     }
@@ -865,35 +914,36 @@
     .mood-dialog-btn {
       flex: 1;
       padding: 10px 0;
-      font-family: var(--font-sans);
-      font-size: 13px;
-      font-weight: 400;
-      letter-spacing: 0.06em;
+      font-family: 'Inter', var(--font-sans);
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
       cursor: pointer;
-      border: 1px solid var(--color-border);
-      transition: background 0.2s, border-color 0.2s, color 0.2s;
+      border: none;
+      border-bottom: 1px solid var(--color-border);
+      transition: background 0.2s, border-bottom-color 0.2s, color 0.2s;
       min-height: 44px;
+      background: transparent;
     }
 
     .mood-dialog-btn--cancel {
       color: var(--color-text);
-      background: transparent;
     }
 
     .mood-dialog-btn--cancel:hover {
-      background: rgba(60, 46, 42, 0.05);
-      border-color: var(--color-gold);
+      background: rgba(122, 143, 166, 0.04);
+      border-bottom-color: var(--color-accent);
     }
 
     .mood-dialog-btn--confirm {
-      color: #FFFFFF;
-      background: var(--color-accent);
-      border-color: var(--color-accent);
+      color: var(--color-accent);
+      border-bottom-color: var(--color-accent);
     }
 
     .mood-dialog-btn--confirm:hover {
-      background: var(--color-accent-hover);
-      border-color: var(--color-accent-hover);
+      background: rgba(122, 143, 166, 0.04);
+      border-bottom-color: var(--color-accent-hover);
     }
 
     body.has-overlay {
@@ -903,11 +953,13 @@
     /* ====== 版本标识 ====== */
     .mood-version {
       text-align: center;
+      font-family: 'Inter', var(--font-sans);
       font-size: 10px;
       font-weight: 300;
-      color: var(--color-hint);
+      color: #8E9CA8;
       opacity: 0.5;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
       margin-top: 48px;
       position: relative;
       z-index: 1;
@@ -953,10 +1005,12 @@
 
     /* ====== 连续记录激励 ====== */
     .mood-streak {
-      font-size: var(--text-sm);
-      font-weight: 400;
+      font-family: 'Inter', var(--font-sans);
+      font-size: 10px;
+      font-weight: 300;
       color: var(--color-gold);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
       white-space: nowrap;
     }
 
@@ -966,7 +1020,7 @@
       bottom: 12px;
       right: 16px;
       font-size: 2.5rem;
-      opacity: 0.12;
+      opacity: 0.06;
       line-height: 1;
       pointer-events: none;
       z-index: 0;
@@ -977,71 +1031,90 @@
     .mood-footprint-section {
       margin-top: 24px;
       padding: 18px 16px;
-      background: var(--color-card);
-      border: 1px solid var(--color-border);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+      background: transparent;
+      border: none;
+      box-shadow: none;
       animation: fadeInUp 0.8s ease-out 0.3s both;
       position: relative;
     }
 
     .mood-footprint-title {
-      font-size: var(--text-xs);
+      font-family: 'Inter', var(--font-sans);
+      font-size: 10px;
       font-weight: 300;
-      letter-spacing: 2px;
-      color: var(--color-muted);
+      letter-spacing: 0.15em;
+      color: #8E9CA8;
       margin-bottom: 14px;
-      text-transform: lowercase;
+      text-transform: uppercase;
     }
 
     .mood-footprint-row {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
+      flex-direction: column;
+      gap: 0;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .mood-footprint-row::before {
+      content: '';
+      position: absolute;
+      left: 4px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: rgba(44, 54, 63, 0.1);
     }
 
     .mood-footprint-item {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 12px;
       cursor: pointer;
-      transition: transform 0.15s ease;
+      transition: opacity 0.15s ease;
+      padding: 8px 0;
+      position: relative;
     }
 
     .mood-footprint-item:hover {
-      transform: scale(1.12);
+      opacity: 0.7;
     }
 
     .mood-footprint-dot {
-      width: 14px;
-      height: 14px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      border: 2px solid transparent;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      border: none;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+      transition: transform 0.2s ease;
     }
 
     .mood-footprint-item:hover .mood-footprint-dot {
-      border-color: rgba(60, 46, 42, 0.2);
-      box-shadow: 0 0 6px rgba(60, 46, 42, 0.1);
+      transform: scale(1.3);
     }
 
     .mood-footprint-date {
-      font-size: 9px;
+      font-family: 'Inter', var(--font-sans);
+      font-size: 10px;
       font-weight: 300;
-      color: var(--color-muted);
-      letter-spacing: 0.3px;
+      color: #8E9CA8;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
     }
 
     .mood-footprint-tooltip {
       position: absolute;
       pointer-events: none;
-      background: rgba(60, 46, 42, 0.88);
+      background: rgba(142, 156, 168, 0.9);
       color: #FFF;
-      font-size: 11px;
+      font-family: 'Inter', var(--font-sans);
+      font-size: 10px;
       font-weight: 300;
       padding: 6px 10px;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
       opacity: 0;
       transition: opacity 0.15s ease;
       z-index: 5;
@@ -1055,10 +1128,12 @@
 
     /* ====== 页码样式 ====== */
     .mood-page-num {
-      font-size: var(--text-xs);
+      font-family: 'Inter', var(--font-sans);
+      font-size: 10px;
       font-weight: 300;
-      color: var(--color-hint);
-      letter-spacing: 1px;
+      color: #8E9CA8;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
       opacity: 0.7;
     }
 
@@ -1070,7 +1145,7 @@
       text-align: center;
       font-size: 6px;
       letter-spacing: 3px;
-      color: #D0C8C0;
+      color: rgba(142, 156, 168, 0.3);
       overflow: hidden;
       position: relative;
       z-index: 1;
@@ -1095,26 +1170,10 @@
 
       .mood-btn--primary {
         width: 95%;
-        font-size: var(--text-sm);
       }
 
       .mood-canvas-wrap {
-        margin-left: -4px;
-        width: calc(100% + 4px);
-        padding: 8px;
-      }
-
-      .bg-glow {
-        width: 200px;
-        height: 200px;
-      }
-
-      .mood-weather-sticker {
-        width: 28px;
-        height: 28px;
-        font-size: 14px;
-        top: -6px;
-        right: -6px;
+        padding: 8px 0;
       }
     }
 
@@ -1132,85 +1191,75 @@
       .mood-btn--primary {
         width: 88%;
       }
-
-      .mood-canvas-wrap {
-        margin-left: -6px;
-        width: calc(100% + 6px);
-      }
-
-      .bg-glow {
-        width: 350px;
-        height: 350px;
-      }
     }
 
     /* 标准手机 / 小平板 640-768px */
-    @media (max-width: 640px) {
+    @media (max-width: 768px) {
       .poetic-nav {
-        padding: 28px 16px 0;
+        padding: 0 16px;
+        height: auto;
+        min-height: 60px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+      }
+
+      .poetic-nav__brand-name {
+        font-size: 18px;
+      }
+
+      .poetic-nav__brand-module {
+        font-size: 9px;
       }
 
       .poetic-nav__items {
-        gap: 4px;
-        padding-bottom: 32px;
+        gap: 0;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
       }
 
       .poetic-nav__item {
         font-size: 11px;
-        letter-spacing: 1px;
-        padding: 8px 6px;
+        letter-spacing: 1.5px;
+        padding: 6px 10px;
         min-height: 44px;
+      }
+
+      .poetic-nav__item::after {
+        width: calc(100% - 20px);
       }
 
       .poetic-nav__en {
         font-size: 7px;
       }
 
-      .poetic-nav__brand {
-        font-size: 22px;
-      }
-
       .mood-emotions {
-        gap: 6px;
+        gap: 4px;
       }
 
       .mood-emotion-btn {
-        padding: 6px 14px;
-        min-width: 56px;
-        min-height: 56px;
+        padding: 6px 12px;
+        min-width: 50px;
+        min-height: 50px;
       }
 
       .mood-emotion-emoji {
-        font-size: 22px;
-      }
-
-      .mood-emotion-label {
-        font-size: var(--text-sm);
+        font-size: 20px;
       }
 
       .mood-textarea {
         font-size: 14px;
         min-height: 60px;
-        padding: 12px 14px;
+        padding: 12px 0;
       }
 
       .mood-emotions-section,
       .mood-diary-section {
-        padding: 14px 10px;
-        margin: 0 -2px;
-      }
-
-      .bg-glow {
-        width: 300px;
-        height: 300px;
-      }
-
-      .mood-weather-sticker {
-        width: 32px;
-        height: 32px;
-        font-size: 16px;
-        top: -8px;
-        right: -8px;
+        padding: 14px 0;
+        margin: 0;
       }
 
       .mood-isle-icon {
@@ -1220,12 +1269,12 @@
       }
 
       .mood-footprint-row {
-        gap: 10px;
+        padding-left: 16px;
       }
 
       .mood-footprint-dot {
-        width: 12px;
-        height: 12px;
+        width: 6px;
+        height: 6px;
       }
     }
 
@@ -1264,31 +1313,30 @@
   <!-- 花瓣飘落容器 -->
   <div class="petal-container" id="petal-container" aria-hidden="true"></div>
 
-  <!-- ====== 诗意导航栏 ====== -->
+  <!-- ====== Horizontal Navigation Bar ====== -->
   <nav class="poetic-nav" aria-label="主导航">
-    <p class="poetic-nav__top-line">where memories find their shore</p>
-    <div class="poetic-nav__brand-row">
-      <span class="poetic-nav__brand">心屿 ·</span>
-      <span class="poetic-nav__module">心情日记</span>
+    <div class="poetic-nav__brand">
+      <span class="poetic-nav__brand-name">心屿</span>
+      <span class="poetic-nav__brand-module">心情日记</span>
     </div>
-    <div class="poetic-nav__items">
-      <a class="poetic-nav__item" href="index.html">
-        / 潮汐书简 /<span class="poetic-nav__en">tides & letters</span>
+    <div class="poetic-nav__items" role="menubar" aria-label="页面导航">
+      <a class="poetic-nav__item" href="index.html" role="menuitem">
+        潮汐书简<span class="poetic-nav__en">tides & letters</span>
       </a>
-      <a class="poetic-nav__item poetic-nav__item--active" href="mood.html">
-        / 心情日记 /<span class="poetic-nav__en">mood diary</span>
+      <a class="poetic-nav__item poetic-nav__item--active" href="mood.html" role="menuitem" aria-current="page">
+        情绪潮汐<span class="poetic-nav__en">mood tides</span>
       </a>
-      <a class="poetic-nav__item" href="treehole.html">
-        / 回声树洞 /<span class="poetic-nav__en">echo hollow</span>
+      <a class="poetic-nav__item" href="treehole.html" role="menuitem">
+        回声树洞<span class="poetic-nav__en">echo hollow</span>
       </a>
-      <a class="poetic-nav__item" href="quiz.html">
-        / 心岛测度 /<span class="poetic-nav__en">isle measure</span>
+      <a class="poetic-nav__item" href="quiz.html" role="menuitem">
+        心岛测度<span class="poetic-nav__en">isle measure</span>
       </a>
-      <a class="poetic-nav__item" href="bottle.html">
-        / 漂流瓶 /<span class="poetic-nav__en">drift bottle</span>
+      <a class="poetic-nav__item" href="bottle.html" role="menuitem">
+        漂流瓶<span class="poetic-nav__en">drift bottle</span>
       </a>
-      <a class="poetic-nav__item" href="profile.html">
-        / 我的港湾 /<span class="poetic-nav__en">my haven</span>
+      <a class="poetic-nav__item" href="profile.html" role="menuitem">
+        我的港湾<span class="poetic-nav__en">my haven</span>
       </a>
     </div>
   </nav>
@@ -1318,27 +1366,27 @@
         <p class="mood-section-label">今天的心情</p>
         <div class="mood-emotions" id="emotion-buttons">
           <button class="mood-emotion-btn" type="button" data-value="5" aria-pressed="false">
-            <span class="mood-emotion-emoji">&#x1F60A;</span>
+            <span class="mood-emotion-emoji">😊</span>
             <span class="mood-emotion-label">愉悦</span>
           </button>
           <button class="mood-emotion-btn mood-emotion-btn--selected" type="button" data-value="4" aria-pressed="true">
-            <span class="mood-emotion-emoji">&#x1F610;</span>
+            <span class="mood-emotion-emoji">😌</span>
             <span class="mood-emotion-label">平静</span>
           </button>
           <button class="mood-emotion-btn" type="button" data-value="3" aria-pressed="false">
-            <span class="mood-emotion-emoji">&#x1F61E;</span>
+            <span class="mood-emotion-emoji">😢</span>
             <span class="mood-emotion-label">低落</span>
           </button>
           <button class="mood-emotion-btn" type="button" data-value="2" aria-pressed="false">
-            <span class="mood-emotion-emoji">&#x1F620;</span>
+            <span class="mood-emotion-emoji">😤</span>
             <span class="mood-emotion-label">烦躁</span>
           </button>
           <button class="mood-emotion-btn" type="button" data-value="1" aria-pressed="false">
-            <span class="mood-emotion-emoji">&#x1F634;</span>
+            <span class="mood-emotion-emoji">😩</span>
             <span class="mood-emotion-label">疲惫</span>
           </button>
         </div>
-        <span class="mood-isle-icon" id="isle-icon">🌊</span>
+        <span class="mood-isle-icon" id="isle-icon">🏝️</span>
       </div>
 
       <div class="mood-divider"></div>
@@ -1407,6 +1455,7 @@
   </div>
 
   <script src="auth.js"></script>
+  <script src="api.js"></script>
   <script>
     (function () {
       'use strict';
@@ -1420,11 +1469,11 @@
       var MAX_CHARS = 200;
 
       var EMOTION_MAP = {
-        5: { name: '愉悦', emoji: '😊', isle: '☀️', color: '#FFD966' },
-        4: { name: '平静', emoji: '😐', isle: '🌊', color: '#9BB88B' },
-        3: { name: '低落', emoji: '😞', isle: '☁️🌧️', color: '#A9C2D9' },
-        2: { name: '烦躁', emoji: '😠', isle: '⚡', color: '#E6A8A8' },
-        1: { name: '疲惫', emoji: '😴', isle: '🌙', color: '#C5B9E6' }
+        5: { name: '愉悦', color: '#FFD966' },
+        4: { name: '平静', color: '#8FA88B' },
+        3: { name: '低落', color: '#A9C2D9' },
+        2: { name: '烦躁', color: '#E6A8A8' },
+        1: { name: '疲惫', color: '#C5B9E6' }
       };
 
       /* ───────── 花瓣飘落动画 ───────── */
@@ -1496,7 +1545,7 @@
         if (!streakEl) return;
         var streak = calcStreak();
         if (streak > 0) {
-          streakEl.textContent = '🔥 连续' + streak + '天';
+          streakEl.textContent = '连续' + streak + '天';
         } else {
           streakEl.textContent = '开始第一天';
         }
@@ -1518,7 +1567,7 @@
         if (!isleEl) return;
         var info = EMOTION_MAP[selectedEmotion];
         if (info) {
-          isleEl.textContent = info.isle;
+          isleEl.style.color = info.color;
         }
       }
 
@@ -1654,7 +1703,7 @@
       /* ───────── 天气渲染 ───────── */
       function renderWeather(data) {
         var info = getWeatherInfo(data.weatherCode);
-        weatherSticker.textContent = info.emoji;
+        weatherSticker.textContent = info.desc;
         weatherSticker.title = info.desc;
 
         weatherText.classList.remove('mood-card__weather--loading');
@@ -1696,8 +1745,11 @@
         return fetch(url, opts).then(function (res) {
           clearTimeout(timer);
           return res;
-        }, function (err) {
+        }).catch(function (err) {
           clearTimeout(timer);
+          if (err.name === 'AbortError' || err.message === 'Failed to fetch') {
+            return null;
+          }
           throw err;
         });
       }
@@ -1706,10 +1758,12 @@
         function tryAPI(url) {
           return fetchWithTimeout(url, null, 8000)
             .then(function (res) {
+              if (!res) return null;
               if (!res.ok) throw new Error('IP API error: ' + res.status);
               return res.json();
             })
             .then(function (json) {
+              if (!json) return null;
               var lat = json.latitude !== undefined ? json.latitude : json.lat;
               var lon = json.longitude !== undefined ? json.longitude : json.lon;
               if (lat === undefined || lon === undefined) {
@@ -1732,10 +1786,12 @@
 
         return fetchWithTimeout(url, null, 8000)
           .then(function (res) {
+            if (!res) return null;
             if (!res.ok) throw new Error('Weather API error: ' + res.status);
             return res.json();
           })
           .then(function (json) {
+            if (!json) return null;
             var cw = json.current_weather;
             if (!cw) throw new Error('Missing current_weather in response');
             return {
@@ -1783,27 +1839,48 @@
         return yyyy + '-' + mm + '-' + dd;
       }
 
+      var _entriesCache = null;
+
       function loadAllEntries() {
+        if (_entriesCache) return _entriesCache;
         try {
           var raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return [];
           var entries = JSON.parse(raw);
           if (!Array.isArray(entries)) return [];
+          _entriesCache = entries;
           return entries;
         } catch (e) {
-          console.error('[心情日记] 读取数据失败:', e);
           return [];
         }
       }
 
+      function refreshEntriesFromAPI() {
+        XinyuApi.mood.list().then(function (res) {
+          if (res && res.ok && Array.isArray(res.data)) {
+            var mapped = res.data.map(function (r) {
+              return { date: r.date, emotion: r.emotion, content: r.content || '', weather: r.weather || '' };
+            });
+            _entriesCache = mapped;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(mapped));
+          }
+        }).catch(function () {});
+      }
+
       function saveAllEntries(entries) {
+        _entriesCache = entries;
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
-          return true;
-        } catch (e) {
-          console.error('[心情日记] 写入数据失败:', e);
-          return false;
+        } catch (e) {}
+        var today = getTodayDateString();
+        var todayEntry = null;
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].date === today) { todayEntry = entries[i]; break; }
         }
+        if (todayEntry) {
+          XinyuApi.mood.save(todayEntry).catch(function () {});
+        }
+        return true;
       }
 
       function findTodayEntry() {
@@ -1979,12 +2056,14 @@
           if (saved) {
             triggerPetals();
             submitBtn.textContent = '✓ 已记录';
-            submitBtn.style.background = 'var(--color-green)';
+            submitBtn.style.color = 'var(--color-green)';
+            submitBtn.style.borderBottomColor = 'var(--color-green)';
             setTimeout(function () {
               submitBtn.textContent = '记录今日心情';
-              submitBtn.style.background = '';
+              submitBtn.style.color = '';
+              submitBtn.style.borderBottomColor = '';
             }, 1500);
-            showToast('今日心情已存入心屿潮汐图 🌊');
+            showToast('今日心情已存入心屿潮汐图');
             updateInfoBar();
             updateStreak();
             updatePageNum();
@@ -2035,7 +2114,7 @@
         var existing = findTodayEntry();
         if (existing !== null) {
           var info = EMOTION_MAP[existing.entry.emotion];
-          infoBar.textContent = '\u2714 今日已记录 \u00B7 ' + (info ? info.emoji + ' ' + info.name : '');
+          infoBar.textContent = '今日已记录 \u00B7 ' + (info ? info.name : '');
         } else {
           infoBar.textContent = '';
         }
@@ -2044,13 +2123,14 @@
       /* ───────── Canvas 趋势图 ───────── */
 
       function getEmotionColor(emotion) {
-        var t;
         if (emotion >= 4) {
-          t = (emotion - 4) / 1;
-          return 'rgba(' + Math.round(139 + 60 * t) + ',' + Math.round(107 + 40 * t) + ',' + Math.round(90 + 20 * t) + ',1)';
+          return 'rgba(155, 184, 139, 1)';
+        } else if (emotion === 3) {
+          return 'rgba(169, 194, 217, 1)';
+        } else if (emotion === 2) {
+          return 'rgba(230, 168, 168, 1)';
         } else {
-          t = (4 - emotion) / 3;
-          return 'rgba(' + Math.round(139 - 40 * t) + ',' + Math.round(107 - 10 * t) + ',' + Math.round(90 + 40 * t) + ',1)';
+          return 'rgba(197, 185, 230, 1)';
         }
       }
 
@@ -2081,8 +2161,8 @@
         var entries = loadAllEntries();
         if (entries.length === 0) {
           chartPointsCache = [];
-          ctx.fillStyle = '#AAAAAA';
-          ctx.font = '13px Crimson Text, Playfair Display, serif';
+          ctx.fillStyle = '#8E9CA8';
+          ctx.font = '10px Inter, Noto Serif SC, serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText('暂无记录', W / 2, H / 2);
@@ -2110,14 +2190,14 @@
         /* 水平网格线 */
         for (var v = yMin; v <= yMax; v++) {
           var gy = margin.top + plotH - ((v - yMin) / (yMax - yMin)) * plotH;
-          ctx.strokeStyle = '#E0DCD8';
+          ctx.strokeStyle = 'rgba(44, 54, 63, 0.06)';
           ctx.lineWidth = 0.5;
           ctx.beginPath();
           ctx.moveTo(margin.left, gy);
           ctx.lineTo(W - margin.right, gy);
           ctx.stroke();
 
-          ctx.fillStyle = '#8A7A6E';
+          ctx.fillStyle = '#8E9CA8';
           ctx.font = '9px Inter, sans-serif';
           ctx.textAlign = 'right';
           ctx.textBaseline = 'middle';
@@ -2137,7 +2217,7 @@
         chartPointsCache = points;
 
         /* X轴标签 */
-        ctx.fillStyle = '#8A7A6E';
+        ctx.fillStyle = '#8E9CA8';
         ctx.font = '9px Inter, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
@@ -2163,20 +2243,20 @@
           ctx.closePath();
 
           var grad = ctx.createLinearGradient(0, margin.top, 0, margin.top + plotH);
-          grad.addColorStop(0, 'rgba(139,107,90,0.08)');
-          grad.addColorStop(1, 'rgba(139,107,90,0.0)');
+          grad.addColorStop(0, 'rgba(122,143,166,0.06)');
+          grad.addColorStop(1, 'rgba(122,143,166,0.0)');
           ctx.fillStyle = grad;
           ctx.fill();
           ctx.restore();
 
           /* 平滑折线 */
           ctx.save();
-          ctx.strokeStyle = '#8B6B5A';
-          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = '#7A8FA6';
+          ctx.lineWidth = 1;
           ctx.lineJoin = 'round';
           ctx.lineCap = 'round';
-          ctx.shadowColor = 'rgba(139,107,90,0.15)';
-          ctx.shadowBlur = 3;
+          ctx.shadowColor = 'rgba(122,143,166,0.1)';
+          ctx.shadowBlur = 2;
 
           ctx.beginPath();
           ctx.moveTo(points[0].x, points[0].y);
@@ -2198,7 +2278,7 @@
             ctx.arc(points[k].x, points[k].y, r, 0, Math.PI * 2);
             ctx.fill();
 
-            ctx.fillStyle = 'rgba(139,107,90,0.12)';
+            ctx.fillStyle = 'rgba(122,143,166,0.08)';
             ctx.beginPath();
             ctx.arc(points[k].x, points[k].y, r + 2, 0, Math.PI * 2);
             ctx.fill();
@@ -2416,6 +2496,7 @@
       });
 
       /* ───────── 初始化 ───────── */
+      refreshEntriesFromAPI();
       titleDate.textContent = formatTitleDate();
       initWeather();
       restoreTodayRecord();

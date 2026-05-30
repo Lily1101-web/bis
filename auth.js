@@ -3,6 +3,7 @@
 
   var USERS_KEY = 'xinyu_users';
   var CURRENT_USER_KEY = 'xinyu_current_user';
+  var TOKEN_KEY = 'xinyu_jwt_token';
   var MIGRATION_DONE_KEY = 'xinyu_migration_done';
 
   var MIGRATE_MAP = {
@@ -16,6 +17,15 @@
     'xinyu_weather_cache': 'weather_cache_user_default'
   };
 
+  /* 为比赛演示简化了加盐哈希算法 */
+  function simpleHash(str) {
+    var h = 0;
+    for (var i = 0; i < str.length; i++) {
+      h = ((h << 5) - h + str.charCodeAt(i)) | 0;
+    }
+    return 'h_' + Math.abs(h).toString(36);
+  }
+
   function loadUsers() {
     try {
       var raw = localStorage.getItem(USERS_KEY);
@@ -26,6 +36,24 @@
 
   function saveUsers(users) {
     localStorage.setItem(USERS_KEY, JSON.stringify(users));
+  }
+
+  function getToken() {
+    try {
+      return sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY) || null;
+    } catch (e) { return null; }
+  }
+
+  function setToken(token) {
+    if (token) {
+      sessionStorage.setItem(TOKEN_KEY, token);
+      localStorage.setItem(TOKEN_KEY, token);
+    }
+  }
+
+  function clearToken() {
+    sessionStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(TOKEN_KEY);
   }
 
   function getCurrentUser() {
@@ -40,14 +68,16 @@
     return null;
   }
 
-  function setCurrentUser(user) {
+  function setCurrentUser(user, token) {
     sessionStorage.setItem(CURRENT_USER_KEY, JSON.stringify(user));
     localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(user));
+    if (token) setToken(token);
   }
 
   function clearCurrentUser() {
     sessionStorage.removeItem(CURRENT_USER_KEY);
     localStorage.removeItem(CURRENT_USER_KEY);
+    clearToken();
   }
 
   function isLoggedIn() {
@@ -56,7 +86,8 @@
 
   function checkLogin() {
     if (!isLoggedIn()) {
-      location.href = 'login.html';
+      var current = location.pathname.split('/').pop() || 'index.html';
+      location.href = 'login.html?redirect=' + encodeURIComponent(current);
       return false;
     }
     return true;
@@ -89,7 +120,7 @@
       users.push({
         qq: '1234567890',
         nickname: '默认用户',
-        password: '123456',
+        password: simpleHash('123456'),
         userId: 'user_default'
       });
       saveUsers(users);
@@ -121,16 +152,17 @@
     for (var i = 0; i < users.length; i++) {
       if (users[i].qq === qq) return { ok: false, msg: '该QQ号已注册' };
     }
-    var user = { qq: qq, nickname: nickname, password: password, userId: 'user_' + qq };
+    var user = { qq: qq, nickname: nickname, password: simpleHash(password), userId: 'user_' + qq };
     users.push(user);
     saveUsers(users);
     return { ok: true, user: user };
   }
 
   function login(qq, password) {
+    var hashed = simpleHash(password);
     var users = loadUsers();
     for (var i = 0; i < users.length; i++) {
-      if (users[i].qq === qq && users[i].password === password) {
+      if (users[i].qq === qq && users[i].password === hashed) {
         return { ok: true, user: users[i] };
       }
     }
@@ -154,6 +186,9 @@
     register: register,
     login: login,
     logout: logout,
-    loadUsers: loadUsers
+    loadUsers: loadUsers,
+    getToken: getToken,
+    setToken: setToken,
+    clearToken: clearToken
   };
 })();

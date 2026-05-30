@@ -32,6 +32,12 @@
       -moz-osx-font-smoothing: grayscale;
       overscroll-behavior-y: contain;
       -webkit-overflow-scrolling: touch;
+      animation: pageEntry 0.8s ease-out forwards;
+    }
+
+    @keyframes pageEntry {
+      from { opacity: 0; }
+      to   { opacity: 1; }
     }
 
     @keyframes fadeInUp {
@@ -55,79 +61,88 @@
       50% { opacity: 1; }
     }
 
-    /* ====== Poetic Navigation ====== */
+    /* ====== Horizontal Navigation Bar ====== */
     .poetic-nav {
-      position: relative;
+      position: sticky;
+      top: 0;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      padding: 36px 24px 0;
-      background: #F8F7F2;
+      justify-content: space-between;
+      padding: 0 36px;
+      height: 68px;
+      background: rgba(248, 247, 242, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       animation: fadeInUp 1s ease-out;
-    }
-
-    .poetic-nav__top-line {
-      font-size: 9px;
-      font-weight: 300;
-      letter-spacing: 3px;
-      color: #888888;
-      opacity: 0.7;
-      text-transform: lowercase;
-      margin-bottom: 6px;
-      text-align: center;
-    }
-
-    .poetic-nav__brand-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: center;
-      gap: 12px;
-      width: 100%;
-      max-width: 640px;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
     }
 
     .poetic-nav__brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .poetic-nav__brand-name {
       font-family: 'Playfair Display', 'Noto Serif SC', 'STSong', 'Songti SC', serif;
-      font-size: 28px;
+      font-size: 22px;
       font-weight: 400;
       color: #2C2C2C;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       line-height: 1;
     }
 
-    .poetic-nav__module {
-      font-size: 11px;
+    .poetic-nav__brand-module {
+      font-size: 10px;
       font-weight: 300;
       color: #888888;
       opacity: 0.8;
       letter-spacing: 0.1em;
       line-height: 1;
-      padding-bottom: 2px;
+      padding-bottom: 1px;
     }
 
     .poetic-nav__items {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 24px;
-      padding-bottom: 40px;
+      align-items: center;
+      gap: 2px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
     }
 
     .poetic-nav__item {
+      position: relative;
       display: inline-flex;
       flex-direction: column;
       align-items: center;
-      font-size: 13px;
+      justify-content: center;
+      font-size: 12px;
       font-weight: 400;
       letter-spacing: 2px;
       color: #6A6A6A;
-      opacity: 0.35;
+      opacity: 0.55;
       cursor: pointer;
-      padding: 6px 4px;
-      transition: opacity 0.2s ease-out, color 0.2s ease-out;
-      text-transform: lowercase;
-      border-left: 3px solid transparent;
+      padding: 8px 16px;
+      min-height: 44px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: opacity 0.25s ease-out, color 0.25s ease-out;
+    }
+
+    .poetic-nav__item::after {
+      content: '';
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0);
+      width: calc(100% - 32px);
+      height: 2px;
+      background: #9BB88B;
+      transform-origin: center;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .poetic-nav__item:hover {
@@ -135,13 +150,24 @@
       color: #7A8FA6;
     }
 
+    .poetic-nav__item:hover::after {
+      transform: translateX(-50%) scaleX(1);
+    }
+
+    .poetic-nav__item:focus-visible {
+      outline: 2px solid #7A8FA6;
+      outline-offset: 2px;
+    }
+
     .poetic-nav__item--active {
       color: #9BB88B;
       opacity: 1;
-      font-weight: 400;
-      border-bottom: none;
-      border-left: 3px solid #9BB88B;
-      padding-left: 12px;
+      font-weight: 500;
+    }
+
+    .poetic-nav__item--active::after {
+      transform: translateX(-50%) scaleX(1);
+      background: #9BB88B;
     }
 
     .poetic-nav__item--active .poetic-nav__en {
@@ -154,16 +180,19 @@
       font-size: 8px;
       font-weight: 300;
       letter-spacing: 1px;
-      color: #6A6A6A;
-      opacity: 0.35;
-      margin-top: 3px;
-      transition: opacity 0.2s ease-out, color 0.2s ease-out;
+      color: inherit;
+      opacity: 0.6;
+      margin-top: 2px;
       text-transform: lowercase;
+      transition: opacity 0.25s ease-out;
     }
 
     .poetic-nav__item:hover .poetic-nav__en {
-      color: #7A8FA6;
       opacity: 1;
+    }
+
+    .poetic-nav__top-line {
+      display: none;
     }
 
     .hero {
@@ -878,37 +907,45 @@
       letter-spacing: 0.06em;
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 768px) {
       .poetic-nav {
-        padding: 28px 20px 0;
+        padding: 0 16px;
+        height: auto;
+        min-height: 60px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        padding-top: 10px;
+        padding-bottom: 10px;
       }
 
-      .poetic-nav__brand {
-        font-size: 22px;
+      .poetic-nav__brand-name {
+        font-size: 18px;
       }
 
-      .poetic-nav__module {
-        font-size: 10px;
+      .poetic-nav__brand-module {
+        font-size: 9px;
       }
 
       .poetic-nav__items {
-        gap: 4px;
-        margin-top: 18px;
+        gap: 0;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
       }
 
       .poetic-nav__item {
         font-size: 11px;
         letter-spacing: 1.5px;
-        padding: 5px 3px;
+        padding: 6px 10px;
+      }
+
+      .poetic-nav__item::after {
+        width: calc(100% - 20px);
       }
 
       .poetic-nav__en {
         font-size: 7px;
-      }
-
-      .poetic-nav__top-line {
-        font-size: 8px;
-        letter-spacing: 2px;
       }
 
       .hero {
@@ -997,31 +1034,30 @@
   </style>
 </head>
 <body>
-  <!-- ====== 顶部诗意导航 ====== -->
+  <!-- ====== Horizontal Navigation Bar ====== -->
   <nav class="poetic-nav" aria-label="主导览">
-    <p class="poetic-nav__top-line">where memories find their shore</p>
-    <div class="poetic-nav__brand-row">
-      <span class="poetic-nav__brand">心屿 ·</span>
-      <span class="poetic-nav__module">今日回声</span>
+    <div class="poetic-nav__brand">
+      <span class="poetic-nav__brand-name">心屿</span>
+      <span class="poetic-nav__brand-module">今日回声</span>
     </div>
-    <div class="poetic-nav__items">
-      <span class="poetic-nav__item poetic-nav__item--active">
-        / 潮汐书简 /<span class="poetic-nav__en">tides & letters</span>
+    <div class="poetic-nav__items" role="menubar" aria-label="页面导航">
+      <span class="poetic-nav__item poetic-nav__item--active" role="menuitem" aria-current="page">
+        潮汐书简<span class="poetic-nav__en">tides & letters</span>
       </span>
-      <a class="poetic-nav__item" href="mood.html">
-        / 情绪潮汐 /<span class="poetic-nav__en">mood tides</span>
+      <a class="poetic-nav__item" href="mood.html" role="menuitem">
+        情绪潮汐<span class="poetic-nav__en">mood tides</span>
       </a>
-      <a class="poetic-nav__item" href="treehole.html">
-        / 回声树洞 /<span class="poetic-nav__en">echo hollow</span>
+      <a class="poetic-nav__item" href="treehole.html" role="menuitem">
+        回声树洞<span class="poetic-nav__en">echo hollow</span>
       </a>
-      <a class="poetic-nav__item" href="quiz.html">
-        / 心岛测度 /<span class="poetic-nav__en">isle measure</span>
+      <a class="poetic-nav__item" href="quiz.html" role="menuitem">
+        心岛测度<span class="poetic-nav__en">isle measure</span>
       </a>
-      <a class="poetic-nav__item" href="bottle.html">
-        / 漂流瓶 /<span class="poetic-nav__en">drift bottle</span>
+      <a class="poetic-nav__item" href="bottle.html" role="menuitem">
+        漂流瓶<span class="poetic-nav__en">drift bottle</span>
       </a>
-      <a class="poetic-nav__item" href="profile.html">
-        / 我的港湾 /<span class="poetic-nav__en">my haven</span>
+      <a class="poetic-nav__item" href="profile.html" role="menuitem">
+        我的港湾<span class="poetic-nav__en">my haven</span>
       </a>
     </div>
   </nav>
@@ -1080,9 +1116,10 @@
     </div>
   </div>
 
+  <script src="auth.js"></script>
+  <script src="api.js"></script>
   <script src="articles.js"></script>
   <script src="notes.js"></script>
-  <script src="auth.js"></script>
   <script>
     (function () {
       'use strict';
