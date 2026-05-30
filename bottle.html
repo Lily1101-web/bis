@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>漂流瓶 · 心屿 Xinyu</title>
+  <link rel="icon" href="data:,">
+  <style>
+    @font-face {
+      font-family: 'Inter';
+      src: local('Inter'), local('-apple-system'), local('Segoe UI'), local('PingFang SC'), local('Microsoft YaHei');
+      font-weight: 300 400;
+      font-display: optional;
+    }
+    @font-face {
+      font-family: 'Playfair Display';
+      src: local('Playfair Display'), local('Georgia'), local('STSong'), local('Songti SC'), local('serif');
+      font-weight: 400 500 600;
+      font-style: normal;
+      font-display: optional;
+    }
+    @font-face {
+      font-family: 'Playfair Display';
+      src: local('Playfair Display Italic'), local('Georgia Italic'), local('STSong'), local('serif');
+      font-weight: 400 500;
+      font-style: italic;
+      font-display: optional;
+    }
+    @font-face {
+      font-family: 'Noto Serif SC';
+      src: local('Noto Serif SC'), local('STSong'), local('SimSun'), local('serif');
+      font-weight: 300 400 500 600;
+      font-display: optional;
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Noto+Serif+SC:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <style>
+    :root {
+      --color-bg:        #F5F5F0;
+      --color-card:      #FFFFFF;
+      --color-nav-bg:    #F8F7F2;
+      --color-text:      #2C2C2C;
+      --color-subtle:    #555555;
+      --color-muted:     #888888;
+      --color-hint:      #A89A8A;
+      --color-border:    #F0F0F0;
+      --color-accent:    #8FA88B;
+      --color-green:     #8FA88B;
+      --color-error:     #B8705A;
+      --color-champagne: #C9B99A;
+      --color-paper:     rgba(180,172,162,0.06);
+      --font-sans:    'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      --font-serif:   'Noto Serif SC', 'STSong', 'Songti SC', serif;
+      --font-display: 'Playfair Display', 'Noto Serif SC', serif;
+      --font-num:     'Playfair Display', 'Georgia', 'STSong', serif;
+
+      --type-xs:   clamp(10px, 1.4vw, 11px);
+      --type-sm:   clamp(12px, 1.8vw, 13px);
+      --type-base: clamp(14px, 2.2vw, 15px);
+      --type-md:   clamp(16px, 2.6vw, 18px);
+      --type-lg:   clamp(20px, 3.4vw, 24px);
+      --type-xl:   clamp(26px, 4.5vw, 32px);
+
+      --lh-tight:  1.35;
+      --lh-base:   1.65;
+      --lh-relax:  1.95;
+      --lh-loose:  2.3;
+
+      --sp-xs:  6px;
+      --sp-sm:  12px;
+      --sp-md:  20px;
+      --sp-lg:  32px;
+      --sp-xl:  52px;
+
+      --touch-min: 44px;
+      --radius-sm: 2px;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overscroll-behavior-y: contain;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #F5F5F0;
+      background-attachment: fixed;
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: var(--type-base);
+      line-height: var(--lh-base);
+      color: var(--color-text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      position: relative;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      line-height: var(--lh-tight);
+      color: #2D363D;
+      letter-spacing: 0.06em;
+    }
+
+    h1 { font-size: var(--type-xl); margin-bottom: var(--sp-sm); }
+    h2 { font-size: var(--type-lg); margin-bottom: var(--sp-xs); }
+    h3 { font-size: var(--type-md); margin-bottom: var(--sp-xs); }
+    h4 { font-size: var(--type-base); margin-bottom: var(--sp-xs); }
+    h5 { font-size: var(--type-sm); margin-bottom: var(--sp-xs); }
+    h6 { font-size: var(--type-xs); margin-bottom: var(--sp-xs); }
+
+    p {
+      font-family: var(--font-serif);
+      font-size: var(--type-base);
+      font-weight: 300;
+      line-height: var(--lh-relax);
+      color: var(--color-text);
+      margin-bottom: var(--sp-md);
+    }
+
+    a {
+      color: var(--color-accent);
+      text-decoration: none;
+      transition: opacity 0.25s ease;
+    }
+
+    a:hover { opacity: 0.72; }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        linear-gradient(
+          -45deg,
+          #F5F5F0 0%,
+          #F4F3EE 25%,
+          #F5F3ED 50%,
+          #F3F2EC 75%,
+          #F5F5F0 100%
+        );
+      background-size: 400% 400%;
+      animation: oceanBreathe 20s ease-in-out infinite;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      opacity: 0.10;
+      background-image: radial-gradient(circle, rgba(185,178,168,0.08) 1px, transparent 1px);
+      background-size: 22px 22px;
+      pointer-events: none;
+    }
+
+    @keyframes oceanBreathe {
+      0%, 100% { background-position: 0% 50%; }
+      33% { background-position: 50% 30%; }
+      66% { background-position: 30% 70%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+
+    :focus-visible {
+      outline: 1px solid var(--color-accent);
+      outline-offset: 3px;
+    }
+
+    /* ====== Page Container ====== */
+    .page {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 52px 28px 120px;
+      max-width: 600px;
+      margin: 0 auto;
+      background: rgba(248, 247, 242, 0.92);
+      animation: pageEntry 1s ease-out forwards;
+    }
+
+    @keyframes pageEntry {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ====== Horizontal Navigation Bar ====== */
+    .poetic-nav {
+      position: sticky;
+      top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 36px;
+      height: 68px;
+      background: rgba(248, 247, 242, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      animation: fadeInUp 0.85s ease-out 0.4s both;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .poetic-nav__brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .poetic-nav__brand-name {
+      font-family: 'Playfair Display', 'Noto Serif SC', 'STSong', 'Songti SC', serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: #2C2C2C;
+      letter-spacing: 0.06em;
+      line-height: 1;
+    }
+
+    .poetic-nav__brand-module {
+      font-size: 10px;
+      font-weight: 300;
+      color: #888888;
+      opacity: 0.8;
+      letter-spacing: 0.1em;
+      line-height: 1;
+      padding-bottom: 1px;
+    }
+
+    .poetic-nav__items {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .poetic-nav__item {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      color: #6A6A6A;
+      opacity: 0.55;
+      cursor: pointer;
+      padding: 8px 16px;
+      min-height: 44px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: opacity 0.25s ease-out, color 0.25s ease-out;
+    }
+
+    .poetic-nav__item::after {
+      content: '';
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0);
+      width: calc(100% - 32px);
+      height: 2px;
+      background: #9BB88B;
+      transform-origin: center;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .poetic-nav__item:hover {
+      opacity: 1;
+      color: #7A8FA6;
+    }
+
+    .poetic-nav__item:hover::after {
+      transform: translateX(-50%) scaleX(1);
+    }
+
+    .poetic-nav__item:focus-visible {
+      outline: 2px solid #7A8FA6;
+      outline-offset: 2px;
+    }
+
+    .poetic-nav__item--active {
+      color: #9BB88B;
+      opacity: 1;
+      font-weight: 500;
+    }
+
+    .poetic-nav__item--active::after {
+      transform: translateX(-50%) scaleX(1);
+      background: #9BB88B;
+    }
+
+    .poetic-nav__item--active .poetic-nav__en {
+      color: #9BB88B;
+      opacity: 1;
+    }
+
+    .poetic-nav__en {
+      display: block;
+      font-size: 8px;
+      font-weight: 300;
+      letter-spacing: 1px;
+      color: inherit;
+      opacity: 0.6;
+      margin-top: 2px;
+      text-transform: lowercase;
+      transition: opacity 0.25s ease-out;
+    }
+
+    .poetic-nav__item:hover .poetic-nav__en {
+      opacity: 1;
+    }
+
+    .poetic-nav__top-line {
+      display: none;
+    }
+
+    /* ====== Tab Navigation ====== */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 36px;
+      margin-top: 42px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(160, 180, 196, 0.18);
+      width: 100%;
+      max-width: 380px;
+      background: rgba(248, 247, 242, 0.92);
+      animation: fadeInUp 0.8s ease-out 0.5s both;
+    }
+
+    .tabs__item {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--color-hint);
+      opacity: 0.35;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 6px 0;
+      min-height: var(--touch-min);
+      display: flex;
+      align-items: center;
+      position: relative;
+      transition: all 0.4s ease;
+      line-height: 1.4;
+    }
+
+    .tabs__item::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0);
+      width: 28px;
+      height: 1px;
+      background: var(--color-accent);
+      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .tabs__item:hover {
+      opacity: 0.68;
+      color: var(--color-subtle);
+    }
+
+    .tabs__item--active {
+      opacity: 0.82;
+      color: var(--color-accent);
+    }
+
+    .tabs__item--active::after {
+      transform: translateX(-50%) scaleX(1);
+    }
+
+    /* ====== Tab Panels ====== */
+    .panel {
+      width: 100%;
+      max-width: 520px;
+      margin-top: 44px;
+      display: none;
+    }
+
+    .panel--visible {
+      display: block;
+      animation: panelEnter 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+    }
+
+    @keyframes panelEnter {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ═══════════════════════════════════════
+       THROW PANEL
+       ═══════════════════════════════════════ */
+    .throw-prompt {
+      font-family: var(--font-serif);
+      font-size: var(--type-base);
+      font-weight: 300;
+      font-style: italic;
+      line-height: var(--lh-loose);
+      color: var(--color-subtle);
+      opacity: 0.55;
+      text-align: center;
+      margin-bottom: var(--sp-lg);
+      animation: fadeInUp 0.7s ease-out 0.15s both;
+    }
+
+    .throw-composer {
+      width: 100%;
+    }
+
+    .throw-composer__input-wrap {
+      position: relative;
+      border-bottom: 1px solid rgba(160, 176, 192, 0.25);
+      transition: border-color 0.5s ease;
+    }
+
+    .throw-composer__input-wrap:focus-within {
+      border-bottom-color: var(--color-accent);
+    }
+
+    .throw-composer__input {
+      width: 100%;
+      min-height: 72px;
+      max-height: 280px;
+      padding: 8px 4px 14px;
+      font-family: var(--font-serif);
+      font-size: var(--type-base);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--color-text);
+      background: transparent;
+      border: none;
+      resize: none;
+      line-height: 2;
+      outline: none;
+      overflow-y: auto;
+    }
+
+    .throw-composer__input::-webkit-scrollbar { display: none; }
+    .throw-composer__input { scrollbar-width: none; -ms-overflow-style: none; }
+
+    .throw-composer__input::placeholder {
+      color: var(--color-hint);
+      opacity: 0.38;
+    }
+
+    .throw-composer__bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: var(--sp-md);
+    }
+
+    .throw-composer__count {
+      font-family: var(--font-sans);
+      font-size: var(--type-xs);
+      font-weight: 300;
+      color: var(--color-hint);
+      letter-spacing: 1px;
+      opacity: 0.38;
+      font-variant-numeric: tabular-nums;
+      transition: color 0.3s ease, opacity 0.3s ease;
+    }
+
+    .throw-composer__count--warn {
+      color: var(--color-accent);
+      opacity: 0.7;
+    }
+
+    .throw-composer__count--over {
+      color: var(--color-error);
+      opacity: 0.7;
+    }
+
+    .throw-composer__btn {
+      min-height: var(--touch-min);
+      min-width: 120px;
+      padding: 10px 28px;
+      font-family: var(--font-sans);
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #fff;
+      background: var(--color-accent);
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(143, 168, 139, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      transition: all 0.35s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .throw-composer__btn:hover:not(:disabled) {
+      background: var(--color-accent-hover, #7E9A7B);
+      box-shadow: 0 4px 12px rgba(143, 168, 139, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    .throw-composer__btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .throw-composer__btn:disabled {
+      opacity: 0.18;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .throw-composer__btn-loading {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border: 1px solid var(--color-hint);
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .throw-success {
+      text-align: center;
+      padding: 56px 24px;
+      animation: fadeInUp 0.8s ease-out both;
+    }
+
+    .throw-success__icon {
+      font-size: 30px;
+      display: block;
+      margin-bottom: var(--sp-md);
+      opacity: 0.3;
+      animation: floatGentle 3s ease-in-out infinite;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .throw-success__text {
+      font-family: var(--font-serif);
+      font-size: var(--type-base);
+      font-weight: 300;
+      line-height: var(--lh-loose);
+      color: var(--color-subtle);
+      opacity: 0.62;
+    }
+
+    .throw-error {
+      text-align: center;
+      padding: 40px 24px;
+      animation: fadeInUp 0.5s ease-out both;
+    }
+
+    .throw-error__text {
+      font-family: var(--font-serif);
+      font-size: var(--type-sm);
+      font-weight: 300;
+      line-height: var(--lh-loose);
+      color: var(--color-hint);
+      opacity: 0.55;
+    }
+
+    .throw-error__btn {
+      margin-top: var(--sp-md);
+      min-height: var(--touch-min);
+      padding: 10px 24px;
+      font-family: var(--font-sans);
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--color-hint);
+      background: transparent;
+      border: 1px solid rgba(160, 176, 192, 0.22);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .throw-error__btn:hover {
+      color: var(--color-accent);
+      border-color: var(--color-accent);
+    }
+
+    /* ═══════════════════════════════════════
+       PICK PANEL
+       ═══════════════════════════════════════ */
+    .pick-idle {
+      text-align: center;
+      padding: 64px 24px;
+      font-family: var(--font-serif);
+      font-size: var(--type-base);
+      font-weight: 300;
+      line-height: var(--lh-loose);
+      color: var(--color-hint);
+      opacity: 0.42;
+      animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+
+    .pick-idle__btn {
+      margin-top: 24px;
+      min-height: var(--touch-min);
+      min-width: 180px;
+      padding: 10px 30px;
+      font-family: var(--font-sans);
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #fff;
+      background: var(--color-accent);
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(143, 168, 139, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      transition: all 0.15s ease;
+      animation: fadeInUp 0.7s ease-out 0.4s both;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pick-idle__btn::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: -100%;
+      width: 200%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      animation: waveSlide 3s ease-in-out infinite;
+    }
+
+    @keyframes waveSlide {
+      0%, 100% { left: -100%; }
+      50% { left: 0%; }
+    }
+
+    .pick-idle__btn:hover {
+      background: var(--color-accent-hover, #7E9A7B);
+      box-shadow: 0 4px 12px rgba(143, 168, 139, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    .pick-idle__btn:disabled {
+      opacity: 0.18;
+      cursor: not-allowed;
+    }
+
+    .pick-idle__btn:active {
+      transform: scale(0.97);
+    }
+
+    .pick-searching {
+      text-align: center;
+      padding: 64px 24px;
+      font-family: var(--font-serif);
+      font-size: var(--type-sm);
+      font-weight: 300;
+      font-style: italic;
+      line-height: var(--lh-loose);
+      color: var(--color-muted);
+      opacity: 0.5;
+      animation: fadeInUp 0.6s ease-out both;
+    }
+
+    .pick-searching-dots {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+      margin-left: 6px;
+    }
+
+    .pick-searching-dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      opacity: 0.4;
+      animation: dotPulse 1.4s ease-in-out infinite;
+    }
+
+    .pick-searching-dot:nth-child(2) { animation-delay: 0.2s; }
+    .pick-searching-dot:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes dotPulse {
+      0%, 100% { opacity: 0.2; transform: scale(0.85); }
+      50% { opacity: 0.8; transform: scale(1.15); }
+    }
+
+    .pick-letter {
+      animation: fadeInUp 0.7s ease-out both;
+    }
+
+    .pick-letter__body {
+      position: relative;
+      font-family: var(--font-serif);
+      font-size: clamp(15px, 2.4vw, 19px);
+      font-weight: 400;
+      line-height: 2.1;
+      color: var(--color-text);
+      padding: 24px 0 8px 32px;
+    }
+
+    .pick-letter__body::before {
+      content: '\201C';
+      position: absolute;
+      left: 0;
+      top: 18px;
+      font-family: var(--font-display);
+      font-size: 48px;
+      font-weight: 400;
+      color: var(--color-hint);
+      opacity: 0.18;
+      line-height: 1;
+    }
+
+    .pick-letter__body::after {
+      content: '\201D';
+      font-family: var(--font-display);
+      font-size: 20px;
+      color: var(--color-hint);
+      opacity: 0.18;
+      margin-left: 4px;
+    }
+
+    .pick-letter__meta {
+      font-family: var(--font-sans);
+      font-size: var(--type-xs);
+      font-weight: 300;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--color-hint);
+      opacity: 0.28;
+      margin-top: 8px;
+      padding-left: 32px;
+    }
+
+    .pick-reply {
+      margin-top: 40px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(160, 176, 192, 0.12);
+    }
+
+    .pick-reply__label {
+      font-family: var(--font-serif);
+      font-size: var(--type-sm);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--color-muted);
+      opacity: 0.5;
+      margin-bottom: 14px;
+    }
+
+    .pick-reply__input-wrap {
+      position: relative;
+      border-bottom: 1px solid rgba(160, 176, 192, 0.25);
+      transition: border-color 0.5s ease;
+    }
+
+    .pick-reply__input-wrap:focus-within {
+      border-bottom-color: var(--color-green);
+    }
+
+    .pick-reply__input {
+      width: 100%;
+      min-height: 60px;
+      max-height: 200px;
+      padding: 6px 4px 12px;
+      font-family: var(--font-serif);
+      font-size: var(--type-base);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--color-text);
+      background: transparent;
+      border: none;
+      resize: none;
+      line-height: 2;
+      outline: none;
+      overflow-y: auto;
+    }
+
+    .pick-reply__input::-webkit-scrollbar { display: none; }
+    .pick-reply__input { scrollbar-width: none; -ms-overflow-style: none; }
+
+    .pick-reply__input::placeholder {
+      color: var(--color-hint);
+      opacity: 0.35;
+    }
+
+    .pick-reply__bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: var(--sp-sm);
+    }
+
+    .pick-reply__count {
+      font-family: var(--font-sans);
+      font-size: var(--type-xs);
+      font-weight: 300;
+      color: var(--color-hint);
+      letter-spacing: 1px;
+      opacity: 0.35;
+      font-variant-numeric: tabular-nums;
+      transition: color 0.3s ease, opacity 0.3s ease;
+    }
+
+    .pick-reply__count--warn {
+      color: var(--color-accent);
+      opacity: 0.7;
+    }
+
+    .pick-reply__count--over {
+      color: var(--color-error);
+      opacity: 0.7;
+    }
+
+    .pick-reply__btn {
+      min-height: var(--touch-min);
+      min-width: 120px;
+      padding: 10px 24px;
+      font-family: var(--font-sans);
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #fff;
+      background: var(--color-accent);
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(143, 168, 139, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      transition: all 0.35s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .pick-reply__btn:hover:not(:disabled) {
+      background: var(--color-accent-hover, #7E9A7B);
+      box-shadow: 0 4px 12px rgba(143, 168, 139, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    .pick-reply__btn:disabled {
+      opacity: 0.18;
+      cursor: not-allowed;
+    }
+
+    .pick-reply__btn-loading {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border: 1px solid var(--color-hint);
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    .pick-replied {
+      text-align: center;
+      padding: 52px 24px;
+      animation: fadeInUp 0.8s ease-out both;
+    }
+
+    .pick-replied__icon {
+      font-size: 28px;
+      display: block;
+      margin-bottom: 18px;
+      opacity: 0.3;
+    }
+
+    .pick-replied__text {
+      font-family: var(--font-serif);
+      font-size: var(--type-base);
+      font-weight: 300;
+      line-height: var(--lh-loose);
+      color: var(--color-subtle);
+      opacity: 0.6;
+    }
+
+    /* ═══════════════════════════════════════
+       MEMORY PANEL
+       ═══════════════════════════════════════ */
+    .memory-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .memory-item {
+      margin-bottom: 4rem;
+      animation: msgRise 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+    }
+
+    @keyframes msgRise {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .memory-item + .memory-item::before {
+      content: '\3030';
+      display: block;
+      text-align: center;
+      font-size: 9px;
+      color: var(--color-hint);
+      opacity: 0.18;
+      margin-bottom: 4rem;
+      letter-spacing: 12px;
+    }
+
+    .memory-item__body {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(15px, 2.4vw, 19px);
+      line-height: 2;
+      color: var(--color-text);
+      padding-left: 4px;
+    }
+
+    .memory-item__reply {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(13px, 2vw, 16px);
+      line-height: 2;
+      color: var(--color-subtle);
+      opacity: 0.55;
+      margin-top: 18px;
+      padding-left: 44px;
+      position: relative;
+    }
+
+    .memory-item__reply::before {
+      content: '';
+      position: absolute;
+      left: 26px;
+      top: 6px;
+      bottom: 4px;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--color-hint), transparent);
+      opacity: 0.25;
+    }
+
+    .memory-item__reply--empty {
+      color: var(--color-muted);
+      opacity: 0.35;
+      cursor: pointer;
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+
+    .memory-item__reply--empty:hover {
+      opacity: 0.65;
+      color: var(--color-accent);
+    }
+
+    .memory-item__reply--empty:active {
+      opacity: 0.9;
+    }
+
+    .memory-item__footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      padding-left: 4px;
+    }
+
+    .memory-item__date {
+      font-family: var(--font-sans);
+      font-size: var(--type-xs);
+      font-weight: 300;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--color-hint);
+      opacity: 0.28;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .memory-item__status {
+      font-family: var(--font-sans);
+      font-size: var(--type-xs);
+      font-weight: 300;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      opacity: 0.32;
+    }
+
+    .memory-item__status--replied {
+      color: var(--color-green);
+      opacity: 0.55;
+    }
+
+    .memory-item__status--drifting {
+      color: var(--color-muted);
+    }
+
+    .memory-empty {
+      text-align: center;
+      padding: 76px 24px;
+      font-family: var(--font-serif);
+      font-size: var(--type-base);
+      font-weight: 300;
+      line-height: var(--lh-loose);
+      color: var(--color-hint);
+      opacity: 0.42;
+      animation: fadeInUp 0.8s ease-out 0.3s both;
+    }
+
+    .memory-empty__icon {
+      font-size: 34px;
+      display: block;
+      margin-bottom: 18px;
+      opacity: 0.25;
+    }
+
+    .panel-loading {
+      text-align: center;
+      padding: 52px 20px;
+      font-family: var(--font-serif);
+      font-size: var(--type-sm);
+      font-style: italic;
+      font-weight: 300;
+      color: var(--color-muted);
+      letter-spacing: 0.5px;
+      opacity: 0.48;
+      animation: fadeInUp 0.5s ease-out both;
+    }
+
+    .panel-loading-dots {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+      margin-left: 6px;
+    }
+
+    .panel-loading-dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      opacity: 0.4;
+      animation: dotPulse 1.4s ease-in-out infinite;
+    }
+
+    .panel-loading-dot:nth-child(2) { animation-delay: 0.2s; }
+    .panel-loading-dot:nth-child(3) { animation-delay: 0.4s; }
+
+    .panel-error {
+      text-align: center;
+      padding: 48px 24px;
+      font-family: var(--font-serif);
+      font-size: var(--type-sm);
+      font-weight: 300;
+      line-height: var(--lh-loose);
+      color: var(--color-hint);
+      opacity: 0.48;
+      animation: fadeInUp 0.5s ease-out both;
+    }
+
+    .panel-error__btn {
+      margin-top: var(--sp-md);
+      min-height: var(--touch-min);
+      padding: 10px 22px;
+      font-family: var(--font-sans);
+      font-size: 9px;
+      font-weight: 300;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--color-hint);
+      background: transparent;
+      border: 1px solid rgba(160, 176, 192, 0.22);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .panel-error__btn:hover {
+      color: var(--color-accent);
+      border-color: var(--color-accent);
+    }
+
+    /* ====== Toast ====== */
+    .toast {
+      position: fixed;
+      bottom: 44px;
+      left: 50%;
+      transform: translateX(-50%) translateY(0);
+      background: rgba(46, 58, 66, 0.86);
+      color: #EEF2F6;
+      padding: 11px 32px;
+      font-family: var(--font-serif);
+      font-size: var(--type-sm);
+      font-weight: 300;
+      letter-spacing: 1.5px;
+      z-index: 100;
+      opacity: 0;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      pointer-events: none;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .toast--visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-10px);
+      pointer-events: auto;
+    }
+
+    /* ====== Footer ====== */
+    .site-footer {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 16px 24px 44px;
+      background: rgba(248, 247, 242, 0.92);
+    }
+
+    .site-footer__text {
+      font-family: var(--font-sans);
+      font-size: 7px;
+      font-weight: 300;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--color-hint);
+      opacity: 0.2;
+    }
+
+    .verse {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: var(--type-sm);
+      font-style: italic;
+      color: var(--color-hint);
+      opacity: 0.22;
+      padding-bottom: 32px;
+      letter-spacing: 0.03em;
+      margin: 0;
+      background: transparent;
+    }
+
+    /* ====== Responsive ====== */
+    @media (max-width: 768px) {
+      .page {
+        padding: 38px 18px 90px;
+      }
+
+      .poetic-nav {
+        padding: 0 16px;
+        height: auto;
+        min-height: 60px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+      }
+
+      .poetic-nav__brand-name { font-size: 18px; }
+      .poetic-nav__brand-module { font-size: 9px; }
+
+      .poetic-nav__items {
+        gap: 0;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+      }
+
+      .poetic-nav__item {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        padding: 6px 10px;
+      }
+
+      .poetic-nav__item::after {
+        width: calc(100% - 20px);
+      }
+
+      .poetic-nav__en { font-size: 7px; }
+      .poetic-nav__top-line { display: none; }
+
+      .tabs {
+        gap: 22px;
+        margin-top: 34px;
+      }
+
+      .tabs__item {
+        font-size: 10px;
+        letter-spacing: 2px;
+      }
+
+      .panel { margin-top: 36px; }
+
+      .throw-composer__input { font-size: 14px; min-height: 64px; }
+      .pick-letter__body { font-size: 14px; padding-left: 24px; padding-top: 18px; }
+      .pick-letter__body::before { font-size: 36px; top: 12px; }
+      .pick-letter__meta { padding-left: 24px; }
+      .pick-reply__input { font-size: 13px; }
+
+      .memory-item { margin-bottom: 3rem; }
+      .memory-item + .memory-item::before { margin-bottom: 3rem; }
+      .memory-item__reply { padding-left: 26px; }
+      .memory-item__reply::before { left: 12px; }
+    }
+
+    @media (max-width: 380px) {
+      .page {
+        padding: 28px 14px 80px;
+      }
+
+      .tabs {
+        gap: 16px;
+      }
+
+      .tabs__item {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+      }
+
+      .throw-composer__btn,
+      .pick-idle__btn,
+      .pick-reply__btn {
+        min-width: 100px;
+        font-size: 8px;
+        letter-spacing: 2px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="poetic-nav" aria-label="主导览">
+    <div class="poetic-nav__brand">
+      <span class="poetic-nav__brand-name">心屿</span>
+      <span class="poetic-nav__brand-module">漂流瓶</span>
+    </div>
+      <div class="poetic-nav__items" role="menubar" aria-label="页面导航">
+        <a class="poetic-nav__item" href="index.html" role="menuitem">潮汐书简<span class="poetic-nav__en">tides & letters</span></a>
+        <a class="poetic-nav__item" href="mood.html" role="menuitem">情绪潮汐<span class="poetic-nav__en">mood tides</span></a>
+        <a class="poetic-nav__item" href="treehole.html" role="menuitem">回声树洞<span class="poetic-nav__en">echo hollow</span></a>
+        <a class="poetic-nav__item" href="quiz.html" role="menuitem">心岛测度<span class="poetic-nav__en">isle measure</span></a>
+        <span class="poetic-nav__item poetic-nav__item--active" role="menuitem" aria-current="page">漂流瓶<span class="poetic-nav__en">drift bottle</span></span>
+        <a class="poetic-nav__item" href="profile.html" role="menuitem">我的港湾<span class="poetic-nav__en">my haven</span></a>
+      </div>
+    </nav>
+
+    <div class="page">
+    <nav class="tabs" role="tablist" aria-label="功能切换">
+      <button class="tabs__item tabs__item--active" data-tab="throw" role="tab" aria-selected="true" type="button">抛掷</button>
+      <button class="tabs__item" data-tab="pick" role="tab" aria-selected="false" type="button">拾取</button>
+      <button class="tabs__item" data-tab="memory" role="tab" aria-selected="false" type="button">记忆</button>
+    </nav>
+
+    <section class="panel panel--visible" id="panel-throw" role="tabpanel">
+      <div id="throw-content"></div>
+    </section>
+
+    <section class="panel" id="panel-pick" role="tabpanel">
+      <div id="pick-content"></div>
+    </section>
+
+    <section class="panel" id="panel-memory" role="tabpanel">
+      <div id="memory-content"></div>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    <p class="site-footer__text">VOL. I — EDITION OF MAY 2026</p>
+    <p class="verse">"every drift finds its shore."</p>
+  </footer>
+  </div>
+
+  <div class="toast" id="bottle-toast" aria-live="polite"></div>
+
+  <script src="auth.js"></script>
+  <script src="api.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      if (!XinyuAuth.checkLogin()) return;
+
+      var currentUser = XinyuAuth.getCurrentUser();
+
+      /* ════════════════════════════════════════════════
+         常量
+         ════════════════════════════════════════════════ */
+      var THROW_MAX = 300;
+      var PICK_REPLY_MAX = 200;
+      var DEBOUNCE_MS = 300;
+      var TOAST_MS = 2600;
+      var STAGGER_MS = 0.15;
+      var PICK_SEARCH_MS = 200;
+      var RESET_DELAY_MS = 3000;
+      var WARN_THRESHOLD = 0.85;
+
+      var CACHE_KEY = 'xinyu_bottle_cache_' + (currentUser ? currentUser.userId : 'anon');
+      var CACHE_TTL = 5 * 60 * 1000;
+
+      var activeTab = 'throw';
+
+      var currentPickBottle = null;
+
+      /* ════════════════════════════════════════════════
+         工具函数
+         ════════════════════════════════════════════════ */
+      function escapeHtml(str) {
+        var d = document.createElement('div');
+        d.appendChild(document.createTextNode(str));
+        return d.innerHTML;
+      }
+
+      function formatTs(isoStr) {
+        try {
+          var d = new Date(isoStr);
+          if (isNaN(d.getTime())) return isoStr || '';
+          return d.getFullYear() + '-' +
+            String(d.getMonth() + 1).padStart(2, '0') + '-' +
+            String(d.getDate()).padStart(2, '0');
+        } catch (e) { return isoStr || ''; }
+      }
+
+      function debounce(fn, ms) {
+        var timer = null;
+        return function () {
+          var ctx = this, args = arguments;
+          clearTimeout(timer);
+          timer = setTimeout(function () { fn.apply(ctx, args); }, ms);
+        };
+      }
+
+      function autoResize(el) {
+        el.style.height = 'auto';
+        el.style.height = el.scrollHeight + 'px';
+      }
+
+      var debouncedResize = debounce(function (el) { autoResize(el); }, DEBOUNCE_MS);
+
+      function getCountClass(len, max) {
+        var ratio = len / max;
+        if (ratio > 1) return '--over';
+        if (ratio >= WARN_THRESHOLD) return '--warn';
+        return '';
+      }
+
+      function updateCount(el, len, max, baseClass) {
+        el.textContent = len + ' / ' + max;
+        el.className = baseClass;
+        var cls = getCountClass(len, max);
+        if (cls) el.classList.add(baseClass + cls);
+      }
+
+      function triggerReflow(el) {
+        el.style.animation = 'none';
+        void el.offsetHeight;
+        el.style.animation = '';
+      }
+
+      /* ════════════════════════════════════════════════
+         Toast
+         ════════════════════════════════════════════════ */
+      function showToast(text) {
+        var t = document.getElementById('bottle-toast');
+        t.textContent = text;
+        t.classList.add('toast--visible');
+        clearTimeout(t._tid);
+        t._tid = setTimeout(function () { t.classList.remove('toast--visible'); }, TOAST_MS);
+      }
+
+      /* ════════════════════════════════════════════════
+         API 封装
+         ════════════════════════════════════════════════ */
+      function throwBottle(content, submitBtn) {
+        return XinyuApi.bottle.save(content, '', submitBtn);
+      }
+
+      function pickBottle() {
+        return XinyuApi.bottle.pick();
+      }
+
+      var AI_API_TIMEOUT_MS = 15000;
+
+      var BOTTLE_SYSTEM_PROMPT = '你是"心屿"漂流瓶的神秘信使，一个温暖、诗意、富有哲理的灵魂。请生成一段30-80字的漂流瓶信件内容，风格可以是：一段温柔的自我独白、一句触动心灵的话、一个小小的愿望、一段关于海和远方的遐想、或是对陌生人的温暖问候。内容要真诚、有温度、像来自远方的信一样自然，避免说教和套话。每次生成不同的内容。';
+
+      async function fetchAIBottle() {
+        var controller = new AbortController();
+        var timeoutId = setTimeout(function () { controller.abort(); }, AI_API_TIMEOUT_MS);
+
+        try {
+          var prompts = [
+            '请写一封漂流瓶信件，给远方未知的陌生人',
+            '生成一段漂流瓶里的话，关于海、远方或思念',
+            '写一段漂流瓶中的独白，温暖而诗意',
+            '请写一句漂流瓶里的话，给正在看海的人',
+            '生成一段漂流瓶信，关于勇气、希望或温柔'
+          ];
+          var randomPrompt = prompts[Math.floor(Math.random() * prompts.length)];
+
+          var response = await fetch('/api/ai/chat', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer ' + (XinyuAuth.getToken() || '')
+            },
+            body: JSON.stringify({
+              messages: [
+                { role: 'system', content: BOTTLE_SYSTEM_PROMPT },
+                { role: 'user', content: randomPrompt }
+              ]
+            }),
+            signal: controller.signal
+          });
+
+          clearTimeout(timeoutId);
+
+          if (!response.ok) {
+            throw new Error('HTTP ' + response.status);
+          }
+
+          var data = await response.json();
+
+          if (data.ok && data.data && data.data.content) {
+            var aiContent = data.data.content.trim();
+            if (aiContent.length > 0) {
+              return {
+                ok: true,
+                data: {
+                  content: aiContent,
+                  created_at: new Date().toISOString(),
+                  _source: 'ai'
+                }
+              };
+            }
+          }
+
+          throw new Error('AI response format unexpected');
+        } catch (err) {
+          clearTimeout(timeoutId);
+          throw err;
+        }
+      }
+
+      function replyBottle(bottleId, reply, submitBtn) {
+        return XinyuApi.bottle.reply(bottleId, reply, submitBtn);
+      }
+
+      function getMemories() {
+        return XinyuApi.bottle.list();
+      }
+
+      /* ════════════════════════════════════════════════
+         本地缓存
+         ════════════════════════════════════════════════ */
+      function saveCache(data) {
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: data })); } catch (e) {}
+      }
+
+      function loadCache() {
+        try {
+          var raw = localStorage.getItem(CACHE_KEY);
+          if (!raw) return null;
+          var p = JSON.parse(raw);
+          if (!p || !p.ts || !Array.isArray(p.data)) return null;
+          if (Date.now() - p.ts > CACHE_TTL) { localStorage.removeItem(CACHE_KEY); return null; }
+          return p.data;
+        } catch (e) { return null; }
+      }
+
+      /* ════════════════════════════════════════════════
+         Tab 切换
+         ════════════════════════════════════════════════ */
+      function switchTab(tabId) {
+        if (tabId === activeTab && tabId !== 'memory') return;
+
+        var btns = document.querySelectorAll('.tabs__item');
+        for (var i = 0; i < btns.length; i++) {
+          var isActive = btns[i].getAttribute('data-tab') === tabId;
+          btns[i].classList.toggle('tabs__item--active', isActive);
+          btns[i].setAttribute('aria-selected', isActive ? 'true' : 'false');
+        }
+
+        var panels = document.querySelectorAll('.panel');
+        for (var j = 0; j < panels.length; j++) {
+          var pid = panels[j].id.replace('panel-', '');
+          if (pid === tabId) {
+            triggerReflow(panels[j]);
+            panels[j].classList.add('panel--visible');
+          } else {
+            panels[j].classList.remove('panel--visible');
+          }
+        }
+
+        activeTab = tabId;
+
+        if (tabId === 'throw') renderThrow();
+        if (tabId === 'pick') renderPick();
+        if (tabId === 'memory') loadMemory();
+      }
+
+      /* ════════════════════════════════════════════════
+         THROW — 抛掷模块
+         ════════════════════════════════════════════════ */
+      function renderThrow() {
+        var c = document.getElementById('throw-content');
+        c.innerHTML =
+          '<p class="throw-prompt">把心事装进玻璃瓶，交给洋流去传递\u2026</p>' +
+          '<div class="throw-composer">' +
+            '<div class="throw-composer__input-wrap">' +
+              '<textarea class="throw-composer__input" id="throw-input" placeholder="写下此刻想寄给海的心事..." maxlength="' + THROW_MAX + '" aria-label="漂流瓶内容输入框"></textarea>' +
+            '</div>' +
+            '<div class="throw-composer__bar">' +
+              '<span class="throw-composer__count" id="throw-count">0 / ' + THROW_MAX + '</span>' +
+              '<button class="throw-composer__btn" id="throw-btn" type="button" disabled>投掷入海</button>' +
+            '</div>' +
+          '</div>';
+
+        var input = document.getElementById('throw-input');
+        var countEl = document.getElementById('throw-count');
+        var btn = document.getElementById('throw-btn');
+
+        autoResize(input);
+
+        input.addEventListener('input', function () {
+          var len = input.value.length;
+          updateCount(countEl, len, THROW_MAX, 'throw-composer__count');
+          btn.disabled = len === 0 || len > THROW_MAX;
+          debouncedResize(input);
+        });
+
+        btn.addEventListener('click', handleThrow);
+
+        input.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+            e.preventDefault();
+            if (!btn.disabled) handleThrow();
+          }
+        });
+      }
+
+      function handleThrow() {
+        var input = document.getElementById('throw-input');
+        var btn = document.getElementById('throw-btn');
+        var msg = input.value.trim();
+        if (!msg || msg.length > THROW_MAX) return;
+
+        btn.innerHTML = '<span class="throw-composer__btn-loading"></span>寄送中';
+        btn.disabled = true;
+
+        throwBottle(msg, btn)
+          .then(function (res) {
+            if (res && res.ok) {
+              showThrowSuccess();
+              showToast('信件已随波逐流');
+            } else {
+              btn.textContent = '投掷入海';
+              btn.disabled = false;
+              showToast(res && res.msg ? res.msg : '洋流有些拥挤，稍后再试');
+            }
+          })
+          .catch(function (err) {
+            console.error('[bottle] throw error:', err);
+            btn.textContent = '投掷入海';
+            btn.disabled = false;
+            showToast('洋流暂时断开了，请检查网络后重试');
+          });
+      }
+
+      function showThrowSuccess() {
+        var c = document.getElementById('throw-content');
+        c.innerHTML =
+          '<div class="throw-success">' +
+            '<span class="throw-success__icon" aria-hidden="true">\u{1F33F}</span>' +
+            '<p class="throw-success__text">信件已随波逐流<br>漂向未知的彼岸，等待被拾起</p>' +
+          '</div>';
+        setTimeout(renderThrow, RESET_DELAY_MS);
+      }
+
+      /* ════════════════════════════════════════════════
+         PICK — 拾取模块（四阶段状态机）
+         ════════════════════════════════════════════════ */
+      var pickState = 'idle';
+
+      function renderPick() {
+        pickState = 'idle';
+        showPickIdle();
+      }
+
+      function showPickIdle() {
+        pickState = 'idle';
+        currentPickBottle = null;
+        var c = document.getElementById('pick-content');
+        c.innerHTML =
+          '<div class="pick-idle">' +
+            '海浪翻涌，沙滩上似乎有个闪光的东西\u2026<br><br>' +
+            '<button class="pick-idle__btn" id="pick-listen-btn" type="button">聆听海螺</button>' +
+          '</div>';
+
+        var listenBtn = document.getElementById('pick-listen-btn');
+        if (listenBtn) {
+          listenBtn.addEventListener('click', startPickSearch);
+        }
+      }
+
+      function startPickSearch() {
+        pickState = 'searching';
+        var c = document.getElementById('pick-content');
+        c.innerHTML =
+          '<div class="pick-searching">' +
+            '正在聆听海的呼吸<span class="pick-searching-dots">' +
+              '<span class="pick-searching-dot"></span>' +
+              '<span class="pick-searching-dot"></span>' +
+              '<span class="pick-searching-dot"></span>' +
+            '</span>' +
+          '</div>';
+
+        pickBottle()
+          .then(function (res) {
+            var letter = (res && res.ok && res.data) ? res.data : null;
+            if (letter && letter.content) {
+              setTimeout(function () {
+                if (pickState !== 'searching') return;
+                currentPickBottle = letter;
+                showPickLetter(letter);
+              }, PICK_SEARCH_MS);
+            } else {
+              return fetchAIBottle().then(function (aiRes) {
+                setTimeout(function () {
+                  if (pickState !== 'searching') return;
+                  var aiLetter = (aiRes && aiRes.ok && aiRes.data) ? aiRes.data : null;
+                  if (aiLetter && aiLetter.content) {
+                    currentPickBottle = aiLetter;
+                    showPickLetter(aiLetter);
+                  } else {
+                    showPickEmpty();
+                  }
+                }, PICK_SEARCH_MS);
+              }).catch(function () {
+                setTimeout(function () {
+                  if (pickState !== 'searching') return;
+                  showPickEmpty();
+                }, PICK_SEARCH_MS);
+              });
+            }
+          })
+          .catch(function (err) {
+            console.error('[bottle] backend pick error, trying AI fallback:', err);
+            fetchAIBottle().then(function (aiRes) {
+              setTimeout(function () {
+                if (pickState !== 'searching') return;
+                var aiLetter = (aiRes && aiRes.ok && aiRes.data) ? aiRes.data : null;
+                if (aiLetter && aiLetter.content) {
+                  currentPickBottle = aiLetter;
+                  showPickLetter(aiLetter);
+                } else {
+                  showPickError();
+                }
+              }, PICK_SEARCH_MS);
+            }).catch(function () {
+              setTimeout(function () {
+                if (pickState !== 'searching') return;
+                showPickError();
+              }, PICK_SEARCH_MS);
+            });
+          });
+      }
+
+      function showPickLetter(letter) {
+        pickState = 'letter';
+        var c = document.getElementById('pick-content');
+        var meta = letter.created_at ? formatTs(letter.created_at) : 'from a stranger';
+
+        c.innerHTML =
+          '<div class="pick-letter">' +
+            '<div class="pick-letter__body">' + escapeHtml(letter.content) + '</div>' +
+            '<div class="pick-letter__meta">' + escapeHtml(meta) + '</div>' +
+            '<div class="pick-reply">' +
+              '<p class="pick-reply__label">留下你的回音 \u2014</p>' +
+              '<div class="pick-reply__input-wrap">' +
+                '<textarea class="pick-reply__input" id="pick-reply-input" placeholder="写下你想对陌生人说的话..." maxlength="' + PICK_REPLY_MAX + '" aria-label="回复输入框"></textarea>' +
+              '</div>' +
+              '<div class="pick-reply__bar">' +
+                '<span class="pick-reply__count" id="pick-reply-count">0 / ' + PICK_REPLY_MAX + '</span>' +
+                '<button class="pick-reply__btn" id="pick-reply-btn" type="button" disabled>送出回音</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+
+        var rInput = document.getElementById('pick-reply-input');
+        var rCount = document.getElementById('pick-reply-count');
+        var rBtn = document.getElementById('pick-reply-btn');
+
+        autoResize(rInput);
+
+        rInput.addEventListener('input', function () {
+          var len = rInput.value.length;
+          updateCount(rCount, len, PICK_REPLY_MAX, 'pick-reply__count');
+          rBtn.disabled = len === 0 || len > PICK_REPLY_MAX;
+          debouncedResize(rInput);
+        });
+
+        rBtn.addEventListener('click', handlePickReply);
+
+        rInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+            e.preventDefault();
+            if (!rBtn.disabled) handlePickReply();
+          }
+        });
+      }
+
+      function showPickEmpty() {
+        pickState = 'empty';
+        var c = document.getElementById('pick-content');
+        c.innerHTML =
+          '<div class="pick-idle">' +
+            '海面一片宁静，暂时没有漂来的瓶子<br><br>' +
+            '<button class="pick-idle__btn" id="pick-listen-btn" type="button">再听一次</button>' +
+          '</div>';
+
+        var listenBtn = document.getElementById('pick-listen-btn');
+        if (listenBtn) {
+          listenBtn.addEventListener('click', startPickSearch);
+        }
+      }
+
+      function showPickError() {
+        pickState = 'error';
+        var c = document.getElementById('pick-content');
+        c.innerHTML =
+          '<div class="pick-idle">' +
+            '海浪声有些嘈杂，没能听清<br><br>' +
+            '<button class="pick-idle__btn" id="pick-listen-btn" type="button">再听一次</button>' +
+          '</div>';
+
+        var listenBtn = document.getElementById('pick-listen-btn');
+        if (listenBtn) {
+          listenBtn.addEventListener('click', startPickSearch);
+        }
+      }
+
+      function handlePickReply() {
+        var rInput = document.getElementById('pick-reply-input');
+        var rBtn = document.getElementById('pick-reply-btn');
+        var replyText = rInput.value.trim();
+        if (!replyText || replyText.length > PICK_REPLY_MAX) return;
+        if (!currentPickBottle || !currentPickBottle.id) {
+          showToast('瓶子已漂走，无法回复');
+          showPickIdle();
+          return;
+        }
+
+        rBtn.innerHTML = '<span class="pick-reply__btn-loading"></span>寄送中';
+        rBtn.disabled = true;
+
+        replyBottle(currentPickBottle.id, replyText, rBtn)
+          .then(function (res) {
+            if (res && res.ok) {
+              showPickReplied();
+              showToast('温柔的回音已送达');
+            } else {
+              rBtn.textContent = '送出回音';
+              rBtn.disabled = false;
+              showToast(res && res.msg ? res.msg : '回音未能传达，请再试一次');
+            }
+          })
+          .catch(function (err) {
+            console.error('[bottle] pick reply error:', err);
+            rBtn.textContent = '送出回音';
+            rBtn.disabled = false;
+            showToast('网络波动，回音暂未送达');
+          });
+      }
+
+      function showPickReplied() {
+        pickState = 'replied';
+        var c = document.getElementById('pick-content');
+        c.innerHTML =
+          '<div class="pick-replied">' +
+            '<span class="pick-replied__icon" aria-hidden="true">\u{1F441}\uFE0F</span>' +
+            '<p class="pick-replied__text">温柔的回音已送达<br>它会随着下一次涨潮，漂向远方</p>' +
+          '</div>';
+        setTimeout(showPickIdle, RESET_DELAY_MS);
+      }
+
+      /* ════════════════════════════════════════════════
+         MEMORY — 记忆模块
+         ════════════════════════════════════════════════ */
+      function loadMemory() {
+        var c = document.getElementById('memory-content');
+        c.innerHTML =
+          '<div class="panel-loading">' +
+            '正在翻阅海的记忆<span class="panel-loading-dots">' +
+              '<span class="panel-loading-dot"></span>' +
+              '<span class="panel-loading-dot"></span>' +
+              '<span class="panel-loading-dot"></span>' +
+            '</span>' +
+          '</div>';
+
+        getMemories()
+          .then(function (res) {
+            var records = null;
+            if (res && res.ok && Array.isArray(res.data)) records = res.data;
+            else if (res && Array.isArray(res.data)) records = res.data;
+
+            if (records && records.length > 0) {
+              saveCache(records);
+              renderMemoryList(records);
+            } else if (records && records.length === 0) {
+              renderMemoryEmpty();
+            } else {
+              var cached = loadCache();
+              if (cached && cached.length > 0) {
+                renderMemoryList(cached);
+                showToast('读取本地记忆，数据可能不是最新');
+              } else {
+                renderMemoryEmpty();
+              }
+            }
+          })
+          .catch(function (err) {
+            console.error('[bottle] memory error:', err);
+            var cached = loadCache();
+            if (cached && cached.length > 0) {
+              renderMemoryList(cached);
+              showToast('网络暂时断开，已读取本地记忆');
+            } else {
+              c.innerHTML =
+                '<div class="panel-error">' +
+                  '<p>记忆的潮汐暂时退去了</p>' +
+                  '<p style="margin-top:8px;font-size:12px;opacity:0.6;">请检查网络连接，或稍后再来</p>' +
+                  '<button class="panel-error__btn" type="button" id="memory-retry-btn">重试</button>' +
+                '</div>';
+              var retryBtn = document.getElementById('memory-retry-btn');
+              if (retryBtn) retryBtn.addEventListener('click', loadMemory);
+            }
+          });
+      }
+
+      function renderMemoryList(records) {
+        var c = document.getElementById('memory-content');
+        if (!records || records.length === 0) { renderMemoryEmpty(); return; }
+
+        records.sort(function (a, b) {
+          var ta = a.created_at || a.date || '';
+          var tb = b.created_at || b.date || '';
+          return ta > tb ? -1 : (ta < tb ? 1 : 0);
+        });
+
+        var html = '';
+        for (var i = 0; i < records.length; i++) {
+          var item = records[i];
+          var body = escapeHtml(item.content || item.message || '');
+          var reply = item.reply;
+          var hasReply = reply && reply.trim().length > 0;
+          var dateStr = formatTs(item.created_at || item.date || '');
+          var delay = (i * STAGGER_MS).toFixed(2);
+
+          var replyCls = 'memory-item__reply' + (hasReply ? '' : ' memory-item__reply--empty');
+          var replyTxt = hasReply ? escapeHtml(reply) : '漂送中\u2026 点击刷新';
+          var statusCls = hasReply ? 'memory-item__status--replied' : 'memory-item__status--drifting';
+          var statusTxt = hasReply ? '已回复' : '漂送中';
+
+          html +=
+            '<article class="memory-item" style="animation-delay:' + delay + 's" data-bottle-id="' + escapeHtml(item.id || '') + '">' +
+              '<div class="memory-item__body">' + body + '</div>' +
+              '<div class="' + replyCls + '"' + (hasReply ? '' : ' data-action="refresh-reply"') + '>' + replyTxt + '</div>' +
+              '<div class="memory-item__footer">' +
+                '<span class="memory-item__date">' + dateStr + '</span>' +
+                '<span class="memory-item__status ' + statusCls + '">' + statusTxt + '</span>' +
+              '</div>' +
+            '</article>';
+        }
+        c.innerHTML = html;
+
+        var refreshEls = c.querySelectorAll('[data-action="refresh-reply"]');
+        for (var r = 0; r < refreshEls.length; r++) {
+          (function (el) {
+            el.addEventListener('click', function () {
+              el.textContent = '正在查询\u2026';
+              el.style.opacity = '0.9';
+              getMemories()
+                .then(function (res) {
+                  if (res && res.ok && res.data) {
+                    renderMemoryList(res.data);
+                  } else {
+                    el.textContent = '查询失败，点击重试';
+                  }
+                })
+                .catch(function () {
+                  el.textContent = '网络异常，点击重试';
+                });
+            });
+          })(refreshEls[r]);
+        }
+      }
+
+      function renderMemoryEmpty() {
+        var c = document.getElementById('memory-content');
+        c.innerHTML =
+          '<div class="memory-empty">' +
+            '<span class="memory-empty__icon" aria-hidden="true">\u{1F41A}</span>' +
+            '海的记忆还是一片空白<br>投下第一个瓶子，开始书写' +
+          '</div>';
+      }
+
+      /* ════════════════════════════════════════════════
+         初始化
+         ════════════════════════════════════════════════ */
+      function init() {
+        renderThrow();
+        renderPick();
+
+        var btns = document.querySelectorAll('.tabs__item');
+        for (var k = 0; k < btns.length; k++) {
+          btns[k].addEventListener('click', function () {
+            switchTab(this.getAttribute('data-tab'));
+          });
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>回声树洞 · 心屿 Xinyu</title>
+  <link rel="icon" href="data:,">
+  <style>
+    @font-face {
+      font-family: 'Inter';
+      src: local('Inter'), local('-apple-system'), local('Segoe UI'), local('PingFang SC'), local('Microsoft YaHei');
+      font-weight: 300 400;
+      font-display: optional;
+    }
+    @font-face {
+      font-family: 'Playfair Display';
+      src: local('Playfair Display'), local('Georgia'), local('STSong'), local('Songti SC'), local('serif');
+      font-weight: 400 500 600;
+      font-style: normal;
+      font-display: optional;
+    }
+    @font-face {
+      font-family: 'Playfair Display';
+      src: local('Playfair Display Italic'), local('Georgia Italic'), local('STSong'), local('serif');
+      font-weight: 400 500;
+      font-style: italic;
+      font-display: optional;
+    }
+    @font-face {
+      font-family: 'Noto Serif SC';
+      src: local('Noto Serif SC'), local('STSong'), local('SimSun'), local('serif');
+      font-weight: 300 400 500 600;
+      font-display: optional;
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Noto+Serif+SC:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <style>
+    :root {
+      --color-bg:        #F5F5F0;
+      --color-card:      #FFFFFF;
+      --color-nav-bg:    #F8F7F2;
+      --color-text:      #2C2C2C;
+      --color-subtle:    #555555;
+      --color-muted:     #888888;
+      --color-hint:      #A89A8A;
+      --color-border:    #F0F0F0;
+      --color-accent:    #8FA88B;
+      --color-green:     #8FA88B;
+      --color-error:     #B8705A;
+      --color-champagne: #C9B99A;
+      --font-sans:   'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      --font-serif:  'Noto Serif SC', 'STSong', 'Songti SC', serif;
+      --font-display:'Playfair Display', 'Noto Serif SC', serif;
+      --font-num:    'Playfair Display', 'Georgia', 'STSong', serif;
+
+      --type-xs:   clamp(10px, 1.4vw, 11px);
+      --type-sm:   clamp(12px, 1.8vw, 13px);
+      --type-base: clamp(14px, 2.2vw, 15px);
+      --type-md:   clamp(16px, 2.6vw, 18px);
+      --type-lg:   clamp(20px, 3.4vw, 24px);
+      --type-xl:   clamp(26px, 4.5vw, 32px);
+
+      --lh-tight:  1.35;
+      --lh-base:   1.65;
+      --lh-relax:  1.95;
+      --lh-loose:  2.3;
+
+      --sp-xs:  6px;
+      --sp-sm:  12px;
+      --sp-md:  20px;
+      --sp-lg:  32px;
+      --sp-xl:  52px;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overscroll-behavior-y: contain;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #F5F5F0;
+      background-attachment: fixed;
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: var(--type-base);
+      line-height: var(--lh-base);
+      color: var(--color-text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      line-height: var(--lh-tight);
+      color: #2D2A27;
+      letter-spacing: 0.06em;
+    }
+
+    h1 { font-size: var(--type-xl); margin-bottom: var(--sp-sm); }
+    h2 { font-size: var(--type-lg); margin-bottom: var(--sp-xs); }
+    h3 { font-size: var(--type-md); margin-bottom: var(--sp-xs); }
+    h4 { font-size: var(--type-base); margin-bottom: var(--sp-xs); }
+    h5 { font-size: var(--type-sm); margin-bottom: var(--sp-xs); }
+    h6 { font-size: var(--type-xs); margin-bottom: var(--sp-xs); }
+
+    p {
+      font-family: var(--font-serif);
+      font-size: var(--type-base);
+      font-weight: 300;
+      line-height: var(--lh-relax);
+      color: var(--color-text);
+      margin-bottom: var(--sp-md);
+    }
+
+    a {
+      color: var(--color-accent);
+      text-decoration: none;
+      transition: opacity 0.25s ease;
+    }
+
+    a:hover {
+      opacity: 0.72;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    @keyframes bgBreath {
+      0%, 100% { background-position: 0% 50%; }
+      33% { background-position: 100% 30%; }
+      66% { background-position: 40% 80%; }
+    }
+
+    @keyframes pageEntry {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+
+    :focus-visible {
+      outline: 1px solid var(--color-accent);
+      outline-offset: 3px;
+    }
+
+    /* ====== Page Container ====== */
+    .page {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 60px 28px 100px;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* ====== Poetic Navigation ====== */
+    .messages {
+      width: 100%;
+      margin-top: 64px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .messages__empty {
+      text-align: center;
+      padding: 80px 24px;
+      color: var(--color-hint);
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 2.2;
+      opacity: 0.5;
+      animation: fadeIn 0.8s ease-out 0.5s both;
+    }
+
+    .messages__empty-icon {
+      font-size: 36px;
+      display: block;
+      margin-bottom: 16px;
+      opacity: 0.35;
+    }
+
+    @keyframes msgRise {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg {
+      margin-bottom: 4.5rem;
+      animation: msgRise 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+    }
+
+    .msg--new {
+      animation: msgRise 0.75s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+    }
+
+    /* User message — large serif */
+    .msg__body {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(16px, 2.6vw, 20px);
+      line-height: 2;
+      color: var(--color-text);
+      padding-left: 4px;
+    }
+
+    /* AI reply — italic, faded, right indent */
+    .msg__reply {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(13px, 2.1vw, 16px);
+      line-height: 2;
+      color: var(--color-subtle);
+      opacity: 0.62;
+      margin-top: 22px;
+      padding-left: 52px;
+      position: relative;
+    }
+
+    .msg__reply::before {
+      content: '';
+      position: absolute;
+      left: 32px;
+      top: 8px;
+      bottom: 4px;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--color-hint), transparent);
+      opacity: 0.3;
+    }
+
+    .msg__reply-mark {
+      font-size: 10px;
+      opacity: 0.35;
+      margin-left: 4px;
+    }
+
+    /* Separator between messages */
+    .msg + .msg::before {
+      content: '\2727';
+      display: block;
+      text-align: center;
+      font-size: 9px;
+      color: var(--color-hint);
+      opacity: 0.2;
+      margin-bottom: 4.5rem;
+      letter-spacing: 14px;
+    }
+
+    .msg__footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      padding-left: 4px;
+    }
+
+    .msg__reactions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .msg__reaction-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: none;
+      border: none;
+      border-bottom: 1px solid transparent;
+      padding: 2px 8px;
+      font-family: var(--font-sans);
+      font-size: 9px;
+      font-weight: 300;
+      color: var(--color-hint);
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      transition: all 0.35s ease;
+      line-height: 1.6;
+      opacity: 0.45;
+    }
+
+    .msg__reaction-btn:hover {
+      border-bottom-color: var(--color-green);
+      color: var(--color-green);
+      opacity: 0.8;
+    }
+
+    .msg__reaction-btn--active {
+      border-bottom-color: var(--color-green);
+      color: var(--color-green);
+      opacity: 0.85;
+    }
+
+    .msg__time {
+      font-size: 8px;
+      color: var(--color-hint);
+      letter-spacing: 1px;
+      opacity: 0.35;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ====== Composer — 底部固定输入区 ====== */
+    .composer {
+      width: 100%;
+      max-width: 520px;
+      margin-top: auto;
+      padding-top: 56px;
+      animation: riseIn 1.1s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.25s both;
+    }
+
+    .composer__input-wrap {
+      position: relative;
+      border-bottom: 1px solid rgba(180, 172, 162, 0.3);
+      transition: border-color 0.5s ease;
+    }
+
+    .composer__input-wrap:focus-within {
+      border-bottom-color: var(--color-accent);
+    }
+
+    .composer__input {
+      width: 100%;
+      min-height: 72px;
+      padding: 8px 4px 14px;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--color-text);
+      background: transparent;
+      border: none;
+      resize: vertical;
+      line-height: 1.95;
+      outline: none;
+    }
+
+    .composer__input::placeholder {
+      color: var(--color-hint);
+      opacity: 0.42;
+    }
+
+    .composer__bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    .composer__count {
+      font-family: var(--font-sans);
+      font-size: 9px;
+      font-weight: 300;
+      color: var(--color-hint);
+      letter-spacing: 1px;
+      opacity: 0.45;
+    }
+
+    .composer__count--over {
+      color: var(--color-error);
+      opacity: 0.75;
+    }
+
+    .composer__btn {
+      padding: 7px 26px;
+      font-family: var(--font-sans);
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #fff;
+      background: var(--color-accent);
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(143, 168, 139, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      transition: all 0.35s ease;
+    }
+
+    .composer__btn:hover {
+      background: var(--color-accent-hover, #7E9A7B);
+      box-shadow: 0 4px 12px rgba(143, 168, 139, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    .composer__btn:active {
+      transform: scale(0.96);
+    }
+
+    .composer__btn:disabled {
+      opacity: 0.2;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* ====== Loading ====== */
+    .composer__loading {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 8px 0;
+      font-family: var(--font-serif);
+      font-size: 12px;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--color-muted);
+      letter-spacing: 0.5px;
+      opacity: 0.55;
+    }
+
+    .composer__loading--visible {
+      display: flex;
+    }
+
+    .composer__loading-dots {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .composer__loading-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      opacity: 0.45;
+      animation: dotPulse 1.5s ease-in-out infinite;
+    }
+
+    .composer__loading-dot:nth-child(2) { animation-delay: 0.2s; }
+    .composer__loading-dot:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes dotPulse {
+      0%, 100% { opacity: 0.25; transform: scale(0.85); }
+      50% { opacity: 0.85; transform: scale(1.15); }
+    }
+
+    /* ====== Toast ====== */
+    .toast {
+      position: fixed;
+      bottom: 44px;
+      left: 50%;
+      transform: translateX(-50%) translateY(0);
+      background: rgba(58, 50, 44, 0.92);
+      color: #F2F0EA;
+      padding: 11px 30px;
+      font-family: var(--font-serif);
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: 1.5px;
+      z-index: 100;
+      opacity: 0;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      pointer-events: none;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .toast--visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-10px);
+      pointer-events: auto;
+    }
+
+    /* ====== Footer ====== */
+    .site-footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 20px 24px 48px;
+    }
+
+    .site-footer__text {
+      font-family: var(--font-sans);
+      font-size: 7px;
+      font-weight: 300;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--color-hint);
+      opacity: 0.3;
+    }
+
+    .verse {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-style: italic;
+      color: var(--color-hint);
+      opacity: 0.3;
+      padding-bottom: 36px;
+      margin: 0;
+      background: transparent;
+      letter-spacing: 0.03em;
+    }
+
+    /* ====== Horizontal Navigation Bar — 全站统一导航 ====== */
+    .poetic-nav {
+      position: sticky;
+      top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 36px;
+      height: 68px;
+      background: rgba(248, 247, 242, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      animation: fadeInUp 0.85s ease-out 0.4s both;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .poetic-nav__brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .poetic-nav__brand-name {
+      font-family: 'Playfair Display', 'Noto Serif SC', 'STSong', 'Songti SC', serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: #2C2C2C;
+      letter-spacing: 0.06em;
+      line-height: 1;
+    }
+
+    .poetic-nav__brand-module {
+      font-size: 10px;
+      font-weight: 300;
+      color: #888888;
+      opacity: 0.8;
+      letter-spacing: 0.1em;
+      line-height: 1;
+      padding-bottom: 1px;
+    }
+
+    .poetic-nav__items {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .poetic-nav__item {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      color: #6A6A6A;
+      opacity: 0.55;
+      cursor: pointer;
+      padding: 8px 16px;
+      min-height: 44px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: opacity 0.25s ease-out, color 0.25s ease-out;
+    }
+
+    .poetic-nav__item::after {
+      content: '';
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0);
+      width: calc(100% - 32px);
+      height: 2px;
+      background: #9BB88B;
+      transform-origin: center;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .poetic-nav__item:hover {
+      opacity: 1;
+      color: #7A8FA6;
+    }
+
+    .poetic-nav__item:hover::after {
+      transform: translateX(-50%) scaleX(1);
+    }
+
+    .poetic-nav__item:focus-visible {
+      outline: 2px solid #7A8FA6;
+      outline-offset: 2px;
+    }
+
+    .poetic-nav__item--active {
+      color: #9BB88B;
+      opacity: 1;
+      font-weight: 500;
+    }
+
+    .poetic-nav__item--active::after {
+      transform: translateX(-50%) scaleX(1);
+      background: #9BB88B;
+    }
+
+    .poetic-nav__item--active .poetic-nav__en {
+      color: #9BB88B;
+      opacity: 1;
+    }
+
+    .poetic-nav__en {
+      display: block;
+      font-size: 8px;
+      font-weight: 300;
+      letter-spacing: 1px;
+      color: inherit;
+      opacity: 0.6;
+      margin-top: 2px;
+      text-transform: lowercase;
+      transition: opacity 0.25s ease-out;
+    }
+
+    .poetic-nav__item:hover .poetic-nav__en {
+      opacity: 1;
+    }
+
+    .poetic-nav__top-line {
+      display: none;
+    }
+
+    /* ====== Responsive ====== */
+    @media (max-width: 640px) {
+      .page {
+        padding: 44px 20px 80px;
+      }
+
+      .page__eyebrow {
+        margin-bottom: 24px;
+        font-size: 8px;
+        letter-spacing: 4px;
+      }
+
+      .page__title--compact {
+        font-size: clamp(12px, 3vw, 15px);
+        margin-top: 20px;
+        padding: 0 16px;
+        letter-spacing: 0.18em;
+      }
+
+      .page__title--compact::before { left: 6px; }
+      .page__title--compact::after { right: 6px; }
+
+    @media (max-width: 768px) {
+      .poetic-nav {
+        padding: 0 16px;
+        height: auto;
+        min-height: 60px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+      }
+
+      .poetic-nav__brand-name { font-size: 18px; }
+      .poetic-nav__brand-module { font-size: 9px; }
+
+      .poetic-nav__items {
+        gap: 0;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+      }
+
+      .poetic-nav__item {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        padding: 6px 10px;
+      }
+
+      .poetic-nav__item::after {
+        width: calc(100% - 20px);
+      }
+
+      .poetic-nav__en { font-size: 7px; }
+      .poetic-nav__top-line { display: none; }
+    }
+
+      .page__title {
+        letter-spacing: 0.08em;
+      }
+
+      .messages {
+        margin-top: 48px;
+      }
+
+      .msg {
+        margin-bottom: 3.5rem;
+      }
+
+      .msg + .msg::before {
+        margin-bottom: 3.5rem;
+      }
+
+      .msg__reply {
+        padding-left: 30px;
+      }
+
+      .msg__reply::before {
+        left: 16px;
+      }
+
+      .composer {
+        margin-top: 44px;
+      }
+
+      .composer__input {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="poetic-nav" aria-label="主导览">
+    <div class="poetic-nav__brand">
+      <span class="poetic-nav__brand-name">心屿</span>
+      <span class="poetic-nav__brand-module">回声树洞</span>
+    </div>
+      <div class="poetic-nav__items" role="menubar" aria-label="页面导航">
+        <a class="poetic-nav__item" href="index.html" role="menuitem">
+          潮汐书简<span class="poetic-nav__en">tides & letters</span>
+        </a>
+        <a class="poetic-nav__item" href="mood.html" role="menuitem">
+          情绪潮汐<span class="poetic-nav__en">mood tides</span>
+        </a>
+        <span class="poetic-nav__item poetic-nav__item--active" role="menuitem" aria-current="page">
+          回声树洞<span class="poetic-nav__en">echo hollow</span>
+        </span>
+        <a class="poetic-nav__item" href="quiz.html" role="menuitem">
+          心岛测度<span class="poetic-nav__en">isle measure</span>
+        </a>
+        <a class="poetic-nav__item" href="bottle.html" role="menuitem">
+          漂流瓶<span class="poetic-nav__en">drift bottle</span>
+        </a>
+        <a class="poetic-nav__item" href="profile.html" role="menuitem">
+          我的港湾<span class="poetic-nav__en">my haven</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="page">
+    <!-- Messages -->
+    <section class="messages" id="treehole-messages" aria-label="留言列表"></section>
+
+    <!-- Composer -->
+    <div class="composer">
+      <div class="composer__input-wrap">
+        <textarea
+          class="composer__input"
+          id="treehole-textarea"
+          placeholder="写下不可言说的情绪..."
+          maxlength="200"
+          aria-label="留言输入框"
+        ></textarea>
+      </div>
+      <div class="composer__bar">
+        <span class="composer__count" id="treehole-char-count">0 / 200</span>
+        <button class="composer__btn" id="treehole-submit" type="button">Whisper</button>
+      </div>
+      <div class="composer__loading" id="treehole-loading">
+        <span>AI 正在倾听...</span>
+        <span class="composer__loading-dots">
+          <span class="composer__loading-dot"></span>
+          <span class="composer__loading-dot"></span>
+          <span class="composer__loading-dot"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p class="site-footer__text">VOL. I — EDITION OF MAY 2026</p>
+    <p class="verse">"every whisper finds its echo."</p>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="treehole-toast" aria-live="polite"></div>
+
+  <script src="auth.js"></script>
+  <script src="api.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      if (!XinyuAuth.checkLogin()) return;
+
+      var _user = XinyuAuth.getCurrentUser();
+
+      var STORAGE_KEY = XinyuAuth.userKey('treehole_messages');
+      var REACTIONS_KEY = XinyuAuth.userKey('treehole_reactions');
+      var REACTIONS_DAILY_KEY = XinyuAuth.userKey('treehole_reactions_daily');
+      var MAX_CHARS = 200;
+      var PLANT_SVGS = [
+        '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8"/><path d="M5 12c0-4.97 3.13-8 7-8s7 3.03 7 8"/><path d="M8 8c0-2.5 1.79-4 4-4s4 1.5 4 4"/></svg>',
+        '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V10"/><path d="M7 10c0-3.5 2.24-6 5-6s5 2.5 5 6"/><path d="M9 6c1-2 2-3 3-3s2 1 3 3"/></svg>',
+        '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12"/><path d="M6 12c0-3 2.68-5 6-5s6 2 6 5"/><path d="M10 7c.5-1.5 1.2-2 2-2s1.5.5 2 2"/></svg>'
+      ];
+
+      var API_TIMEOUT_MS = 15000;
+
+      var SYSTEM_PROMPT = '你是"心屿"树洞的陪伴者，一个温暖、诗意、善解人意的心理陪伴者。请根据用户的留言内容，生成一段50-100字的独特回复，包含共情共鸣、情绪命名、以及一句小而可行的行动建议。回复要真诚、不重复、有个性，像朋友聊天一样自然，避免说教和套话。';
+
+      async function fetchAIReply(userMessage) {
+        var controller = new AbortController();
+        var timeoutId = setTimeout(function () {
+          controller.abort();
+        }, API_TIMEOUT_MS);
+
+        try {
+          var response = await fetch('/api/ai/chat', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer ' + (XinyuAuth.getToken() || '')
+            },
+            body: JSON.stringify({
+              messages: [
+                { role: 'system', content: SYSTEM_PROMPT },
+                { role: 'user', content: userMessage }
+              ]
+            }),
+            signal: controller.signal
+          });
+
+          clearTimeout(timeoutId);
+
+          if (!response.ok) {
+            throw new Error('HTTP ' + response.status);
+          }
+
+          var data = await response.json();
+
+          if (data.ok && data.data && data.data.content) {
+            var aiContent = data.data.content.trim();
+            if (aiContent.length > 0) {
+              return aiContent;
+            }
+          }
+
+          throw new Error('AI 返回格式异常');
+
+        } catch (error) {
+          clearTimeout(timeoutId);
+          throw error;
+        }
+      }
+
+      var KEYWORD_REPLIES = {
+        '失眠': '深夜的清醒并不代表孤独。你的身体只是在用自己的节奏呼吸，不必强迫自己入睡。试着把注意力放在脚趾上，慢慢向上放松每一块肌肉，让思绪像云一样飘过而不停留。今晚试试：泡一杯温热的洋甘菊茶，关掉屏幕，听一段白噪音。',
+        '焦虑': '焦虑是大脑在试图保护你，它提醒你有些事情很重要。但请相信，大多数你担心的事情并不会真的发生。把手放在胸口，感受心跳的节奏，告诉自己"此刻我是安全的"。试试：拿出一张纸，写下所有让你焦虑的事，然后在旁边画一个小太阳。',
+        '孤独': '孤独和独处不同——孤独是一种渴望连接的感觉。世界上有很多人也在寻找同频的回应，你并不奇怪，只是还没有遇到。有些陪伴来自远方的星光，虽然看不见但一直在。试试：今天给一个久未联系的朋友发一条简短的信息，哪怕只是"最近好吗？"',
+        '拖延': '拖延不是懒，而是你的内心在抗拒某件事背后的压力或恐惧。试着把任务拆成最小的第一步——不是"写完报告"，而是"打开文档，写一行标题"。完成微小的一步后，给自己一个认真的肯定。试试：设定一个 5 分钟的计时器，只做五分钟，之后可以停下来。',
+        '压力': '压力像一根绷紧的弦，适当的张力能奏出好听的音乐，但太紧会断裂。你需要找到自己的"松弦时刻"。感受此刻肩膀是否耸起、牙关是否紧咬，然后有意识地放松它们。试试：找一个安静角落，用 4-7-8 呼吸法——吸气 4 秒，屏息 7 秒，呼气 8 秒，重复三次。',
+        '失恋': '失去一段关系的感觉，像是在心里搬走了一件很重的家具——空间空了，但阳光也会照进来。允许自己难过，哭泣也是一种释放，不需要急着"好起来"。每段关系都曾是你的镜子，照见了你能爱多深。试试：写下三件在这段关系里你为自己骄傲的事。',
+        '迷茫': '迷茫不是迷路，而是站在一片开阔地上，拥有选择的自由。不必急着找答案，有时候方向是在行走中慢慢浮现的。很多人在你这个年龄都有同样的困惑，你并不落后于任何人。试试：闭眼想象五年后理想的一天，从早上醒来到晚上入睡，细节越多越好。',
+        '愤怒': '愤怒是一团火，它可以灼伤你，也可以成为照亮边界的光。承认你的愤怒——它是合理的，它告诉你某些东西越界了。深呼吸，把愤怒想象成身体里的一种颜色，观察它而不被它控制。试试：用力捏一个压力球或枕头，把情绪从身体里释放出来。',
+        '自卑': '你看到的"不如别人"，往往是拿自己的日常去对比别人的高光时刻。每个人都有自己看不见的挣扎。你的价值不取决于任何外在标准——你存在，所以你值得。试试：晚上睡前，对着镜子说出三个你欣赏自己的地方，哪怕声音很小。',
+        '内耗': '你的大脑像一台开了太多标签页的电脑，鸣响着消耗能量。过度思考是聪明人的特质，但也需要学会"关机"。把纠缠的念头写下来，让它们从脑海里搬到纸上，你会发现它们并没有那么大。试试：列出此刻占据你内心的三件事，给每件事取一个天气的名字（如"阵雨""多云转晴"）。',
+        '疲惫': '这种疲惫可能不只是身体上的——长期的情绪劳动和隐藏的感受会消耗一个人很多力量。给自己放一个真正的假期，哪怕只有半天，不做"应该"做的事，只做让身体放松的事。试试：今天提前一小时上床，把手机放在另一个房间。',
+        '委屈': '委屈是一种没有被看见的难过。你的感觉是真实且重要的，不需要为它道歉。试着把心里的委屈像讲故事一样说给自己听，你会发现那个讲述者的自己是如此坚强。试试：找一支笔，把"我委屈的是……"写满半页纸，然后把它折成一只纸船。'
+      };
+
+      var GENERIC_REPLY = '听到你的声音了。也许可以试试深呼吸，或者和信任的人聊聊。有些时刻不需要答案，只需要被倾听。记得：你已经做得很好了。试试：给自己倒一杯温水，慢慢喝完它。';
+
+      function fallbackAIReply(message) {
+        var lowerMessage = message.toLowerCase();
+        var keywords = Object.keys(KEYWORD_REPLIES);
+
+        for (var i = 0; i < keywords.length; i++) {
+          if (lowerMessage.indexOf(keywords[i]) !== -1) {
+            return KEYWORD_REPLIES[keywords[i]];
+          }
+        }
+
+        return GENERIC_REPLY;
+      }
+
+      var DEFAULT_MESSAGES = [
+        {
+          id: Date.now() - 172800000,
+          message: '最近总是失眠到凌晨三点，躺在床上脑子停不下来，白天却很疲惫。',
+          reply: '深夜的清醒并不代表孤独。你的身体只是在用自己的节奏呼吸，不必强迫自己入睡。试着把注意力放在脚趾上，慢慢向上放松每一块肌肉，让思绪像云一样飘过而不停留。今晚试试：泡一杯温热的洋甘菊茶，关掉屏幕，听一段白噪音。',
+          timestamp: formatTimestamp(new Date(Date.now() - 172800000))
+        },
+        {
+          id: Date.now() - 86400000,
+          message: '毕业两年了，还是很迷茫，不知道自己要走向哪里。',
+          reply: '迷茫不是迷路，而是站在一片开阔地上，拥有选择的自由。不必急着找答案，有时候方向是在行走中慢慢浮现的。很多人在你这个年龄都有同样的困惑，你并不落后于任何人。试试：闭眼想象五年后理想的一天，从早上醒来到晚上入睡，细节越多越好。',
+          timestamp: formatTimestamp(new Date(Date.now() - 86400000))
+        },
+        {
+          id: Date.now() - 3600000,
+          message: '今天终于完成了搁置很久的绘画，虽然不完美但很开心，想把这个感觉记录下来。',
+          reply: '听到你的声音了。完成一件搁置的事情本身就很了不起——完美是方向，不是目的地。那种"虽然不完美但很开心"的感觉，是最真实的满足。试试：把这幅画贴在你能经常看到的地方，每次经过时都对它微笑一下。',
+          timestamp: formatTimestamp(new Date(Date.now() - 3600000))
+        }
+      ];
+
+      function formatTimestamp(date) {
+        var year = date.getFullYear();
+        var month = String(date.getMonth() + 1).padStart(2, '0');
+        var day = String(date.getDate()).padStart(2, '0');
+        var hours = String(date.getHours()).padStart(2, '0');
+        var minutes = String(date.getMinutes()).padStart(2, '0');
+        return year + '-' + month + '-' + day + ' ' + hours + ':' + minutes;
+      }
+
+      function loadMessages() {
+        var stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+          try {
+            return JSON.parse(stored);
+          } catch (e) {
+            return [];
+          }
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_MESSAGES));
+        return DEFAULT_MESSAGES.slice();
+      }
+
+      function saveMessages(messages) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+      }
+
+      function loadReactions() {
+        var stored = localStorage.getItem(REACTIONS_KEY);
+        if (stored) {
+          try { return JSON.parse(stored); } catch (e) { return {}; }
+        }
+        return {};
+      }
+
+      function saveReactions(reactions) {
+        localStorage.setItem(REACTIONS_KEY, JSON.stringify(reactions));
+      }
+
+      function getTodayKey() {
+        var d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      function loadDailyReactions() {
+        var stored = localStorage.getItem(REACTIONS_DAILY_KEY);
+        if (stored) {
+          try { return JSON.parse(stored); } catch (e) { return {}; }
+        }
+        return {};
+      }
+
+      function saveDailyReactions(daily) {
+        localStorage.setItem(REACTIONS_DAILY_KEY, JSON.stringify(daily));
+      }
+
+      function hasReactedToday(messageId, type) {
+        var daily = loadDailyReactions();
+        var key = messageId + '_' + type + '_' + getTodayKey();
+        return daily[key] === true;
+      }
+
+      function markReactedToday(messageId, type) {
+        var daily = loadDailyReactions();
+        var key = messageId + '_' + type + '_' + getTodayKey();
+        daily[key] = true;
+        saveDailyReactions(daily);
+      }
+
+      function handleReaction(messageId, type) {
+        if (hasReactedToday(messageId, type)) return;
+
+        var reactions = loadReactions();
+        if (!reactions[messageId]) reactions[messageId] = { hugs: 0, resonates: 0 };
+        reactions[messageId][type] = (reactions[messageId][type] || 0) + 1;
+        saveReactions(reactions);
+        markReactedToday(messageId, type);
+
+        var btn = document.querySelector('[data-reaction-msg="' + messageId + '"][data-reaction-type="' + type + '"]');
+        if (btn) {
+          btn.classList.add('msg__reaction-btn--active');
+          var countSpan = btn.querySelector('.reaction-count');
+          if (countSpan) countSpan.textContent = reactions[messageId][type];
+        }
+      }
+
+      function renderMessages(highlightId) {
+        var container = document.getElementById('treehole-messages');
+        var messages = loadMessages();
+        var reactions = loadReactions();
+
+        messages.sort(function (a, b) {
+          return b.id - a.id;
+        });
+
+        if (messages.length === 0) {
+          container.innerHTML =
+            '<div class="messages__empty">' +
+              '<span class="messages__empty-icon" aria-hidden="true">\u{1F41A}</span>' +
+              '还没有回响，来投递第一颗心事吧' +
+            '</div>';
+          return;
+        }
+
+        var html = '';
+        for (var i = 0; i < messages.length; i++) {
+          var msg = messages[i];
+          var escapedMessage = escapeHTML(msg.message);
+          var escapedReply = escapeHTML(msg.reply);
+          var escapedTime = escapeHTML(msg.timestamp);
+          var isNew = highlightId && msg.id === highlightId;
+          var plantSvg = PLANT_SVGS[Math.floor(Math.random() * PLANT_SVGS.length)];
+          var msgReactions = reactions[msg.id] || { hugs: 0, resonates: 0 };
+          var hugsActive = hasReactedToday(msg.id, 'hugs') ? ' msg__reaction-btn--active' : '';
+          var resActive = hasReactedToday(msg.id, 'resonates') ? ' msg__reaction-btn--active' : '';
+
+          html +=
+            '<div class="msg' + (isNew ? ' msg--new' : '') + '" data-msg-id="' + msg.id + '">' +
+              '<div class="msg__body">' + escapedMessage + '</div>' +
+              '<div class="msg__reply">' + escapedReply +
+                ' <span class="msg__reply-mark" aria-hidden="true">' + plantSvg + '</span>' +
+              '</div>' +
+              '<div class="msg__footer">' +
+                '<div class="msg__reactions">' +
+                  '<button class="msg__reaction-btn' + hugsActive + '" data-reaction-msg="' + msg.id + '" data-reaction-type="hugs" type="button" aria-label="抱抱">\u{1F91D} <span class="reaction-count">' + msgReactions.hugs + '</span></button>' +
+                  '<button class="msg__reaction-btn' + resActive + '" data-reaction-msg="' + msg.id + '" data-reaction-type="resonates" type="button" aria-label="共鸣">\u2728 <span class="reaction-count">' + msgReactions.resonates + '</span></button>' +
+                '</div>' +
+                '<span class="msg__time">' + escapedTime + '</span>' +
+              '</div>' +
+            '</div>';
+        }
+
+        container.innerHTML = html;
+
+        if (highlightId) {
+          setTimeout(function () {
+            var newEl = container.querySelector('.msg--new');
+            if (newEl) {
+              newEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          }, 100);
+        }
+      }
+
+      function escapeHTML(str) {
+        var div = document.createElement('div');
+        div.appendChild(document.createTextNode(str));
+        return div.innerHTML;
+      }
+
+      function showToast(text) {
+        var toast = document.getElementById('treehole-toast');
+        toast.textContent = text;
+        toast.classList.add('toast--visible');
+
+        clearTimeout(toast._timeout);
+        toast._timeout = setTimeout(function () {
+          toast.classList.remove('toast--visible');
+        }, 2000);
+      }
+
+      async function submitMessage() {
+        var textarea = document.getElementById('treehole-textarea');
+        var message = textarea.value.trim();
+
+        if (!message) {
+          showToast('请写下一句想说的话 ✦');
+          return;
+        }
+
+        if (message.length > MAX_CHARS) {
+          showToast('倾诉已超过 200 字，请精简一些 ✦');
+          return;
+        }
+
+        var submitBtn = document.getElementById('treehole-submit');
+        var loadingEl = document.getElementById('treehole-loading');
+
+        submitBtn.disabled = true;
+        loadingEl.classList.add('composer__loading--visible');
+
+        var reply;
+        var isFallback = false;
+
+        try {
+          reply = await fetchAIReply(message);
+        } catch (err) {
+          console.error('[submitMessage] API 调用失败，启用本地关键词匹配降级: ' + (err.message || err));
+          reply = fallbackAIReply(message);
+          isFallback = true;
+        }
+
+        var now = new Date();
+        var newMessage = {
+          id: Date.now(),
+          message: message,
+          reply: reply,
+          timestamp: formatTimestamp(now)
+        };
+
+        var messages = loadMessages();
+        messages.push(newMessage);
+        saveMessages(messages);
+
+        renderMessages(newMessage.id);
+        textarea.value = '';
+        updateCharCount();
+
+        if (isFallback) {
+          showToast('AI 暂时走神了，树洞为你准备了一段回声 ✦');
+        } else {
+          showToast('你的声音已飘入树洞，回响将至 ✦');
+        }
+
+        submitBtn.disabled = false;
+        loadingEl.classList.remove('composer__loading--visible');
+      }
+
+      function updateCharCount() {
+        var textarea = document.getElementById('treehole-textarea');
+        var countEl = document.getElementById('treehole-char-count');
+        var submitBtn = document.getElementById('treehole-submit');
+        var current = textarea.value.length;
+
+        countEl.textContent = current + ' / ' + MAX_CHARS;
+
+        if (current > MAX_CHARS) {
+          countEl.classList.add('composer__count--over');
+          submitBtn.disabled = true;
+        } else {
+          countEl.classList.remove('composer__count--over');
+          submitBtn.disabled = false;
+        }
+      }
+
+      function init() {
+        renderMessages();
+
+        var textarea = document.getElementById('treehole-textarea');
+        var submitBtn = document.getElementById('treehole-submit');
+        var messagesContainer = document.getElementById('treehole-messages');
+
+        textarea.addEventListener('input', updateCharCount);
+        submitBtn.addEventListener('click', submitMessage);
+
+        textarea.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+            e.preventDefault();
+            submitMessage();
+          }
+        });
+
+        messagesContainer.addEventListener('click', function (e) {
+          var btn = e.target.closest('.msg__reaction-btn');
+          if (!btn) return;
+          var msgId = btn.getAttribute('data-reaction-msg');
+          var type = btn.getAttribute('data-reaction-type');
+          if (msgId && type) {
+            handleReaction(Number(msgId), type);
+          }
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>

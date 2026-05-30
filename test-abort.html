@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>Abort Test</title></head>
+<body>
+<h1>AbortController Test</h1>
+<div id="status">Testing...</div>
+<script>
+  var el = document.getElementById('status');
+  el.textContent = 'Creating AbortController...';
+  try {
+    var ctrl = new AbortController();
+    el.textContent += ' OK. Starting fetch with signal...';
+    fetch('https://ipapi.co/json/', { signal: ctrl.signal })
+      .then(function(r) { return r.json(); })
+      .then(function(d) {
+        el.textContent += ' OK! City: ' + d.city;
+      })
+      .catch(function(e) {
+        el.textContent += ' ERROR: ' + e.message;
+      });
+  } catch(e) {
+    el.textContent += ' ABORT CONTROLLER NOT AVAILABLE: ' + e.message;
+  }
+</script>
+</body>
+</html>

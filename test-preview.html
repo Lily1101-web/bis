@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>Test</title></head>
+<body>
+<h1>Hello</h1>
+<script>
+  console.log('page loaded');
+  fetch('https://ipapi.co/json/').then(function(r){ return r.json(); }).then(function(d){
+    document.body.innerHTML += '<p>IP: ' + d.city + ' lat=' + d.latitude + '</p>';
+    return fetch('https://api.open-meteo.com/v1/forecast?latitude=' + d.latitude + '&longitude=' + d.longitude + '&current_weather=true&timezone=auto');
+  }).then(function(r){ return r.json(); }).then(function(d){
+    document.body.innerHTML += '<p>Temp: ' + d.current_weather.temperature + 'C code=' + d.current_weather.weathercode + '</p>';
+  }).catch(function(e){
+    document.body.innerHTML += '<p>Error: ' + e.message + '</p>';
+  });
+</script>
+</body>
+</html>
